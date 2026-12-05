@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Công cụ và phần mềm AI THPT</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.tool{display:flex;flex-direction:column;gap:10px}
+.tool .use{font-size:13px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
+.app{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;padding:24px}
+.app + .app{margin-top:16px}
+@media (max-width:820px){.app{grid-template-columns:1fr}}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font:600 12px/1 var(--f-body);padding:6px 9px;border-radius:999px;background:var(--surface-2);color:var(--muted)}
+.app ol{margin:6px 0 0;padding-left:20px}
+.app ol li{margin:4px 0}
+.req{font-size:14px;margin-top:10px}
+.dl{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.dl .meta{font-size:13px;color:var(--muted)}
+.missing{font-size:13.5px;color:var(--warn)}
+</style>
+<script src="assets/chi-xem.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Trang chủ">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="var(--brand)"/><g stroke="var(--on-brand)" stroke-width="1.8" fill="none"><path d="M9 11l8 6 8-6M9 23l8-6 8 6"/></g><g fill="var(--on-brand)"><circle cx="9" cy="11" r="2.6"/><circle cx="9" cy="23" r="2.6"/><circle cx="17" cy="17" r="3"/><circle cx="25" cy="11" r="2.6"/><circle cx="25" cy="23" r="2.6"/></g></svg>
+      <span>Giáo dục AI THPT<small>Kho học liệu lớp 10 · 11 · 12</small></span>
+    </a>
+    <nav class="nav" aria-label="Điều hướng chính">
+      <a href="index.html">Trang chủ</a>
+      <a href="so-do-tu-duy.html">Sơ đồ<span class="nl"> tư duy</span></a>
+      <a href="tai-lieu.html">Tài liệu<span class="nl"> bài giảng</span></a>
+      <a href="bai-tap.html">Bài tập</a>
+      <a href="tro-choi.html">Trò chơi</a>
+      <a href="cong-cu.html" aria-current="page">Công cụ</a>
+      <a href="huong-dan.html">Hướng dẫn</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero page-hero">
+  <div class="wrap">
+    <p class="eyebrow">Công cụ và phần mềm</p>
+    <h1>Công cụ hỗ trợ giờ dạy và phần mềm do AI thiết kế</h1>
+    <p>Hộp công cụ trên web chạy ngay trong trình duyệt, không cần cài đặt. Phần mềm cài trên máy được đóng gói .zip để tải về, giải nén và chạy trên Windows.</p>
+  </div>
+</section>
+
+<main>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="eyebrow">Chạy trên trình duyệt</p><h2>Hộp công cụ dạy học</h2><p>Thiết kế riêng cho các hoạt động trong KHBD: bấm giờ, gọi tên, chia nhóm và luyện viết prompt.</p></div>
+        <a class="btn btn-brand" href="hop-cong-cu.html">Mở hộp công cụ</a>
+      </div>
+      <div class="grid grid-3" id="web"></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head"><div><p class="eyebrow">Do AI thiết kế · chạy trên máy của cô</p><h2>Phần mềm tích hợp do AI thiết kế</h2><p>Trộn đề chạy ngay trên trình duyệt; các phần mềm còn lại bấm “Tải gói .zip”, giải nén rồi làm theo các bước. Tất cả chạy trên máy của cô, không gửi dữ liệu đi đâu.</p></div></div>
+      <!-- Công cụ Trộn đề nằm ở trang gốc của Kho tài nguyên (tron-de.html), dùng chung cho mọi môn, khối -->
+      <article class="card app" id="tron-de" style="border-top:4px solid var(--brand);margin-bottom:16px">
+        <div>
+          <p class="eyebrow">Chạy trên trình duyệt · Kho tài nguyên</p>
+          <h3 style="font-size:20px">Trộn đề trắc nghiệm</h3>
+          <p class="muted">Từ một file Word đề gốc hoặc ngân hàng câu hỏi: tạo nhiều mã đề, đảo câu, đảo phương án, cân bằng đáp án, kèm file đáp án và bảng đối chiếu câu gốc. Hỗ trợ cấu trúc đề từ năm 2025: Phần I nhiều lựa chọn, Phần II đúng/sai, Phần III trả lời ngắn; giữ nguyên hình, công thức, bảng.</p>
+          <div class="tags"><span class="tag">Không cần mạng</span><span class="tag">Không cài đặt</span><span class="tag">Word .docx</span><span class="tag">Lưu thẳng vào Kho</span></div>
+          <div class="dl">
+            <button type="button" class="btn btn-outline" onclick="XEM.mo('cong-cu/Huong-dan-su-dung-Tron-de.docx','Hướng dẫn sử dụng Trộn đề')">Xem hướng dẫn</button>
+            <span class="muted" style="font-size:13.5px">Công cụ này chạy trong Kho tài nguyên trên máy tính của giáo viên, chưa có bản trực tuyến.</span>
+          </div>
+        </div>
+        <div>
+          <p class="eyebrow">Cách dùng</p>
+          <ol>
+            <li>Soạn đề gốc: <b>Câu 1:</b>, phương án <b>A. B. C. D.</b>, đáp án đúng tô đỏ hoặc gạch chân (có file mẫu ngay trên trang).</li>
+            <li>Chọn file, đọc bảng kiểm tra: câu thiếu đáp án được tô đỏ.</li>
+            <li>Điền thông tin đề, số mã đề, cách trộn.</li>
+            <li>Tải về file .zip, hoặc lưu thẳng vào Giảng dạy › Lớp … › Đề kiểm tra.</li>
+          </ol>
+          <p class="muted" style="margin-top:10px;font-size:14px">Dùng Google Chrome hoặc Microsoft Edge. Đề thi được xử lí ngay trên máy, không gửi đi đâu.</p>
+        </div>
+      </article>
+      <div id="apps"></div>
+      <div id="others"></div>
+      <div class="note" style="margin-top:18px">
+        <h3>Thêm phần mềm, công cụ mới</h3>
+        <p>Nén thư mục phần mềm thành file .zip, chép vào <span class="path">cong-cu/phan-mem/</span>, rồi nhấp đúp <span class="path">CAP-NHAT-DANH-MUC.bat</span>. Gói mới sẽ hiện ở mục “Gói phần mềm khác”. Muốn có mô tả và các bước chạy như các phần mềm trên, sửa file <span class="path">data/phan-mem.js</span> (xem <a href="huong-dan.html#phan-mem">Hướng dẫn</a>). Tự viết công cụ dạng file <b>.bat</b>: xem khung mẫu và quy tắc ở <a href="huong-dan.html#cong-cu-bat">Thêm công cụ viết dưới dạng file BAT</a>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer"><div class="wrap"><span>Kho học liệu Giáo dục AI THPT</span><span>Phần mềm chỉ chạy trên Windows; hộp công cụ chạy trên mọi trình duyệt</span></div><div class="wrap tac-gia"><span>Biên soạn: <b>ThS. Dương Thị Thu Hiền</b> · Giáo viên Tin học, Trường THPT Trần Suyền, Phú Hòa 2, Đắk Lắk</span><span>Liên hệ: <a href="tel:0353036999">035.30.36.999</a></span></div></footer>
+
+<script src="data/drive.js"></script>
+<script src="assets/xem-drive.js"></script>
+<script src="data/phan-mem.js"></script>
+<script src="data/phan-mem-file.js"></script>
+<script>
+(function () {
+  const WEB = window.CONG_CU_WEB || [], PM = window.PHAN_MEM || [], FILES = window.PHAN_MEM_FILE || [];
+  const size = kb => kb >= 1024 ? (kb / 1024).toFixed(1).replace('.', ',') + ' MB' : Math.max(1, Math.round(kb)) + ' KB';
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+  const web = document.getElementById('web');
+  WEB.forEach((t, i) => {
+    const a = el('a', 'card card-link tool'); a.href = 'hop-cong-cu.html#' + t.id;
+    a.style.setProperty('--c', ['var(--brand)', 'var(--blue)', 'var(--g12)', 'var(--g10)', 'var(--g11)'][i % 5]);
+    a.append(el('h3', null, t.ten), el('p', null, t.moTa), el('span', 'use', 'Dùng ở: ' + t.dungO), el('span', 'more', 'Mở công cụ →'));
+    web.appendChild(a);
+  });
+
+  const apps = document.getElementById('apps');
+  const used = new Set();
+  PM.forEach(p => {
+    const f = FILES.find(x => x.ten.toLowerCase() === p.file.toLowerCase());
+    if (f) used.add(f.ten);
+    const card = el('article', 'card app');
+    const left = el('div');
+    left.append(el('h3', null, p.ten), el('p', 'muted', p.moTa));
+    const tags = el('div', 'tags'); (p.nhan || []).forEach(n => tags.appendChild(el('span', 'tag', n))); left.appendChild(tags);
+    const req = el('p', 'req'); req.append(el('b', null, 'Yêu cầu: '), document.createTextNode(p.yeuCau)); left.appendChild(req);
+    const dl = el('div', 'dl');
+    /* Nút tải: gói .zip trong site (nếu có) · link Google Drive (trường "link" trong phan-mem.js) · hướng dẫn Word */
+    if (f) { const a = el('a', 'btn btn-brand', 'Tải gói .zip'); a.href = f.url; a.setAttribute('download', ''); dl.appendChild(a); }
+    if (p.link) { const g = el('a', f ? 'btn btn-outline' : 'btn btn-brand', f ? 'Tải từ Google Drive' : 'Tải gói .zip (Google Drive)'); g.href = p.link; g.target = '_blank'; g.rel = 'noopener'; dl.appendChild(g); }
+    if (p.huongDan) dl.appendChild(XEM.nut(p.huongDan, 'Hướng dẫn: ' + p.ten, 'Xem hướng dẫn', 'btn btn-outline'));   /* bản GitHub: chỉ xem */
+    if (f) dl.appendChild(el('span', 'meta', f.ten + ' · ' + size(f.kb) + ' · ' + f.ngay));
+    else if (p.link) dl.appendChild(el('span', 'meta', p.file + ' · lưu trên Google Drive'));
+    else dl.insertBefore(el('span', 'missing', 'Chưa có file ' + p.file + ' trên site.'), dl.firstChild);
+    left.appendChild(dl);
+    const right = el('div'); right.appendChild(el('p', 'eyebrow', 'Cách chạy'));
+    const ol = el('ol'); p.cachChay.forEach(s => ol.appendChild(el('li', null, s))); right.appendChild(ol);
+    if (p.luuY) { const n = el('p', 'muted'); n.style.marginTop = '10px'; n.style.fontSize = '14px'; n.textContent = 'Lưu ý: ' + p.luuY; right.appendChild(n); }
+    card.append(left, right); apps.appendChild(card);
+  });
+
+  const rest = FILES.filter(f => !used.has(f.ten));
+  if (rest.length) {
+    const box = document.getElementById('others');
+    box.appendChild(el('h3', null, 'Gói phần mềm khác')).style.margin = '24px 0 10px';
+    const g = el('div', 'grid grid-3');
+    rest.forEach(f => { const c = el('article', 'card'); c.append(el('h3', null, f.ten), el('p', null, size(f.kb) + ' · ' + f.ngay)); const a = el('a', 'btn btn-outline', 'Tải về'); a.href = f.url; a.setAttribute('download', ''); a.style.marginTop = '10px'; c.appendChild(a); g.appendChild(c); });
+    box.appendChild(g);
+  }
+})();
+</script>
+</body>
+</html>

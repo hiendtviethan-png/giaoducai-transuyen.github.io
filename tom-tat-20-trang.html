@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tóm tắt 20 trang – Kiến thức cốt lõi Giáo dục AI THPT lớp 10, 11, 12</title>
+<style>
+:root{--ink:#1d2433;--muted:#5b6475;--line:#d8dde6;--brand:#0e6e5c;--soft:#eef6f3;--a:#1f6feb;--b:#b4541a;--c:#0e7a4f;--d:#7348cc;--warn:#fff6e5}
+*{box-sizing:border-box}
+html{background:#e9ecf1}
+body{margin:0;font:10.6pt/1.45 "Be Vietnam Pro","Segoe UI",Arial,sans-serif;color:var(--ink)}
+.toolbar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:center;font-size:14px}
+.toolbar button,.toolbar a{font:600 14px/1 inherit;padding:9px 14px;border-radius:8px;border:1px solid var(--brand);background:var(--brand);color:#fff;cursor:pointer;text-decoration:none}
+.toolbar a{background:#fff;color:var(--brand)}
+.trang{width:210mm;min-height:297mm;margin:14px auto;background:#fff;padding:15mm 16mm 14mm;box-shadow:0 2px 10px rgba(0,0,0,.12);position:relative}
+.trang::after{content:"Trang " attr(data-n) " / 20";position:absolute;right:16mm;bottom:7mm;font-size:8.5pt;color:var(--muted)}
+.trang::before{content:"Giáo dục AI THPT · ThS. Dương Thị Thu Hiền – THPT Trần Suyền";position:absolute;left:16mm;bottom:7mm;font-size:8.5pt;color:var(--muted)}
+h1{font-size:22pt;line-height:1.2;margin:0 0 6px;color:var(--brand)}
+h2{font-size:14.5pt;margin:0 0 8px;color:var(--brand);border-bottom:2px solid var(--brand);padding-bottom:4px}
+h3{font-size:11.5pt;margin:12px 0 4px}
+h4{font-size:10.8pt;margin:8px 0 3px}
+p{margin:4px 0}
+ul,ol{margin:3px 0 5px;padding-left:18px}
+li{margin:1.5px 0}
+table{width:100%;border-collapse:collapse;margin:6px 0;font-size:9.6pt}
+th,td{border:1px solid var(--line);padding:4px 6px;vertical-align:top;text-align:left}
+th{background:var(--soft)}
+.chot{background:var(--soft);border-left:4px solid var(--brand);padding:6px 10px;margin:6px 0;border-radius:4px}
+.luu{background:var(--warn);border-left:4px solid #d08a00;padding:6px 10px;margin:6px 0;border-radius:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box{border:1px solid var(--line);border-radius:6px;padding:6px 9px}
+.box h4{margin-top:0}
+.tag{display:inline-block;font-weight:700;color:#fff;border-radius:4px;padding:0 6px;font-size:9pt}
+.A{background:var(--a)}.B{background:var(--b)}.C{background:var(--c)}.D{background:var(--d)}
+.muted{color:var(--muted)}
+.small{font-size:9.4pt}
+.cover{display:flex;flex-direction:column;justify-content:flex-start}
+.motto{font-size:15pt;font-weight:700;text-align:center;padding:12px;border:2px solid var(--brand);border-radius:8px;margin:12px 0;color:var(--brand)}
+@page{size:A4;margin:0}
+@media print{
+  html{background:#fff}
+  .toolbar{display:none}
+  .trang{margin:0;box-shadow:none;break-after:page;min-height:297mm;height:297mm;overflow:hidden}
+  .trang:last-child{break-after:auto}
+}
+@media (max-width:820px){.trang{width:auto;min-height:0;padding:18px 16px 40px;margin:10px}.grid2{grid-template-columns:1fr}}
+</style>
+<script src="assets/chi-xem.js"></script>
+</head>
+<body>
+<div class="toolbar"><a href="so-do-tu-duy.html">← Sơ đồ tư duy</a><button onclick="window.print()">In / Lưu PDF (khổ A4)</button></div>
+
+<!-- ===================== TRANG 1 ===================== -->
+<section class="trang cover" data-n="1">
+  <p class="muted">Tài liệu dành cho giáo viên · Tổng hợp từ Thư viện sơ đồ tư duy (23 bài) trong Kho học liệu Giáo dục AI THPT</p>
+  <h1>KIẾN THỨC CỐT LÕI GIÁO DỤC AI THPT<br>LỚP 10 · 11 · 12</h1>
+  <p><b>Tóm tắt 20 trang</b> + <b>Định hướng dạy khối 11 và khối 12</b> (5 tiết đầu và các bài còn lại)</p>
+  <p style="margin-top:8px"><b>Biên soạn:</b> ThS. Dương Thị Thu Hiền · Giáo viên Tin học, Trường THPT Trần Suyền, Phú Hòa 2, Đắk Lắk · ĐT: 035.30.36.999</p>
+  <div class="motto">Máy gợi ý · Người quyết định · Người chịu trách nhiệm</div>
+  <p><b>Cách dùng:</b> trang 2–8 đọc để nắm “xương sống” kiến thức theo 4 mạch qua ba khối; trang 9–14 dùng khi soạn từng bài (câu chốt, ý trọng tâm ★, số liệu mở bài); trang 15–19 là định hướng dạy khối 11 và khối 12; trang 20 để tự kiểm trước mỗi tiết. Ý có dấu ★ là ý học sinh phải nhớ.</p>
+  <h3>Mục lục</h3>
+  <table class="small">
+    <tr><th style="width:12%">Trang</th><th>Nội dung</th></tr>
+    <tr><td>1</td><td>Bìa, cách dùng, mục lục</td></tr>
+    <tr><td>2</td><td>Bức tranh tổng thể: mục tiêu ba năm, ba bậc năng lực, bốn mạch</td></tr>
+    <tr><td>3</td><td>Bản đồ 23 bài theo khối và theo mạch</td></tr>
+    <tr><td>4</td><td>Mạch A – Con người làm trung tâm: “giữ tay lái”</td></tr>
+    <tr><td>5</td><td>Mạch A (tiếp) – Bền vững, công bằng, giải trình</td></tr>
+    <tr><td>6</td><td>Mạch B – Đạo đức, pháp luật, quyền dữ liệu, rủi ro</td></tr>
+    <tr><td>7</td><td>Mạch C – Loại AI, thuật toán, công nghệ, prompt, AI trong học tập</td></tr>
+    <tr><td>8</td><td>Mạch D – Thiết kế, vận hành, đánh giá, hợp tác</td></tr>
+    <tr><td>9</td><td>Lớp 10: 8 bài (nền tảng)</td></tr>
+    <tr><td>10 – 11</td><td>Lớp 11: 8 bài</td></tr>
+    <tr><td>12 – 13</td><td>Lớp 12: 7 bài + dự án “lá lúa” xuyên suốt</td></tr>
+    <tr><td>14</td><td>Kho số liệu, dẫn chứng thật</td></tr>
+    <tr><td>15</td><td>Nguyên tắc 5 tiết đầu + kịch bản “Bài mở màn” giới thiệu tổng thể</td></tr>
+    <tr><td>16</td><td>Khối 11 – Tiết 1 đến 5</td></tr>
+    <tr><td>17</td><td>Khối 12 – Tiết 1 đến 5</td></tr>
+    <tr><td>18</td><td>Khối 11 – Tiết 6 đến 12 (Bài 4 → 8)</td></tr>
+    <tr><td>19</td><td>Khối 12 – Tiết 6 đến 12 (Bài 4 → 7)</td></tr>
+    <tr><td>20</td><td>Tổng kết, câu hỏi lớn, lỗi hay gặp, danh mục kiểm tra</td></tr>
+  </table>
+  <p class="luu small"><b>Lưu ý:</b> số liệu và căn cứ pháp lí trong tài liệu lấy từ học liệu của Kho. Trước khi trình chiếu, GV nên đối chiếu lại nguồn gốc (nhất là số hiệu văn bản luật, mốc thời gian) để cập nhật.</p>
+</section>
+
+<!-- ===================== TRANG 2 ===================== -->
+<section class="trang" data-n="2">
+  <h2>1. Bức tranh tổng thể chương trình AI THPT</h2>
+  <h3>1.1. Chương trình hướng tới điều gì?</h3>
+  <p>Công cụ AI thay đổi từng năm; điều phải đọng lại ở học sinh là <b>cách nghĩ và thói quen không lỗi thời</b>. Toàn bộ 23 bài (36 tiết: 12 tiết mỗi khối) xoay quanh một câu:</p>
+  <div class="chot"><b>Máy gợi ý · Người quyết định · Người chịu trách nhiệm.</b> Ở mọi bậc, tay lái luôn ở phía con người.</div>
+  <h3>1.2. Ba bậc năng lực qua ba năm</h3>
+  <table>
+    <tr><th style="width:12%">Khối</th><th style="width:22%">Bậc năng lực</th><th>Học sinh làm được gì</th><th style="width:26%">Câu hỏi dẫn đường</th></tr>
+    <tr><td><b>Lớp 10</b></td><td><b>Dùng đúng</b></td><td>Nhận ra vai trò của con người, phân biệt loại AI, viết prompt rõ ràng, nhận diện ảnh/giọng giả, hiểu 5 thành phần của hệ thống AI, nhận diện sự cố.</td><td>AI là gì, làm được gì, dùng thế nào cho đúng?</td></tr>
+    <tr><td><b>Lớp 11</b></td><td><b>Phân tích và thiết kế</b></td><td>Lập quy trình dùng AI có kiểm soát, đánh giá bền vững – công bằng, biết quyền dữ liệu, thiết kế tính năng AI học tập, prompt nâng cao, hiểu phân lớp/phân cụm/nơ-ron, thiết kế và vẽ luồng vận hành hệ thống.</td><td>Một hệ thống AI vận hành ra sao, có ích cho ai, ai kiểm soát?</td></tr>
+    <tr><td><b>Lớp 12</b></td><td><b>Ra quyết định và chịu trách nhiệm</b></td><td>Phân định trách nhiệm trong vòng đời AI, áp dụng nguyên tắc đạo đức, chấm ma trận rủi ro, chọn ý tưởng – công cụ – phương án bằng tiêu chí, đánh giá bằng dữ liệu chưa học, phân vai hợp tác (RACI).</td><td>Nên làm gì, chọn phương án nào, ai chịu trách nhiệm khi sai?</td></tr>
+  </table>
+  <h3>1.3. Bốn mạch nội dung (đi suốt 3 khối)</h3>
+  <div class="grid2">
+    <div class="box"><h4><span class="tag A">A</span> Tư duy lấy con người làm trung tâm – “Giữ tay lái”</h4>
+      <p>Biết mình đang kiểm soát AI ở đâu và chặt đến mức nào. Kiểm soát ở 4 điểm: <i>trước khi dùng · đầu vào · đầu ra · quyết định</i>. Hậu quả càng lớn, kiểm tra càng chặt.</p></div>
+    <div class="box"><h4><span class="tag B">B</span> Đạo đức AI – “Giữ chuẩn mực”</h4>
+      <p>Phân biệt “làm được” – “nên làm” – “được phép làm”. Tách bạch đạo đức, quy tắc trường, pháp luật. Quyền chủ thể dữ liệu. Dừng – kiểm tra nguồn – xác minh.</p></div>
+    <div class="box"><h4><span class="tag C">C</span> Kĩ thuật và ứng dụng AI – “Dùng đúng việc”</h4>
+      <p>Chọn đúng loại AI cho đúng việc (tạo sinh, phân loại, dự đoán…), hỏi đúng cách (prompt), biết máy “nghĩ” bằng gì; dùng AI để học: AI gợi ý, em tự làm, em tự kiểm chứng.</p></div>
+    <div class="box"><h4><span class="tag D">D</span> Thiết kế hệ thống AI – “Nghĩ như người thiết kế”</h4>
+      <p>Bắt đầu từ nhu cầu con người; thấy chuỗi dữ liệu → mô hình → đầu ra → phản hồi; chọn phương án bằng tiêu chí; đo bằng dữ liệu chưa học; làm việc nhóm rõ vai.</p></div>
+  </div>
+  <h3>1.4. Ba câu tự hỏi trước khi dùng AI (học sinh mang theo mỗi ngày)</h3>
+  <ol class="small">
+    <li><b>Việc này em có cần tự làm để học không?</b> Nếu có: dùng AI để được gợi ý, không để làm thay. <span class="muted">(điểm “trước khi dùng”)</span></li>
+    <li><b>Em sắp đưa dữ liệu gì vào – có của ai khác không?</b> Không nhập thông tin cá nhân, ảnh, giọng nói người khác khi chưa được phép. <span class="muted">(điểm “đầu vào”)</span></li>
+    <li><b>Nếu AI sai, hậu quả là gì – em kiểm tra bằng cách nào?</b> Hậu quả càng lớn càng cần nguồn chính thống và người có trách nhiệm. <span class="muted">(điểm “đầu ra và quyết định”)</span></li>
+  </ol>
+</section>
+
+<!-- ===================== TRANG 3 ===================== -->
+<section class="trang" data-n="3">
+  <h2>2. Bản đồ 23 bài học</h2>
+  <table class="small">
+    <tr><th style="width:5%">Bài</th><th style="width:31%">Lớp 10 (12 tiết)</th><th style="width:32%">Lớp 11 (12 tiết)</th><th style="width:32%">Lớp 12 (12 tiết)</th></tr>
+    <tr><td>1</td><td><span class="tag A">A</span> Vai trò kiểm soát của con người và rủi ro của sản phẩm AI <i>(2t)</i></td><td><span class="tag A">A</span> Quy trình sử dụng AI và vai trò kiểm soát của con người <i>(2t)</i></td><td><span class="tag A">A</span> Quyền kiểm soát và trách nhiệm của con người trong vòng đời AI <i>(2t)</i></td></tr>
+    <tr><td>2</td><td><span class="tag B">B</span> Luật pháp, quy định và đạo đức trong sử dụng, sáng tạo AI <i>(1t)</i></td><td><span class="tag A">A</span> AI bền vững, công bằng và có ích cho xã hội <i>(2t)</i></td><td><span class="tag A">A</span><span class="tag B">B</span> Nguyên tắc đạo đức và trách nhiệm công dân trong xã hội AI <i>(2t)</i></td></tr>
+    <tr><td>3</td><td><span class="tag C">C</span> Ứng dụng AI trong thực tiễn Việt Nam và học tập <i>(2t)</i></td><td><span class="tag B">B</span> Quyền dữ liệu và phòng tránh rủi ro vi phạm khi dùng AI <i>(1t)</i></td><td><span class="tag B">B</span> Đánh giá rủi ro, quyền và trách nhiệm trong hệ sinh thái AI <i>(1t)</i></td></tr>
+    <tr><td>4</td><td><span class="tag C">C</span> Thiết kế prompt phù hợp với mục tiêu <i>(2t)</i></td><td><span class="tag C">C</span> Thiết kế tính năng AI hỗ trợ học tập <i>(1t)</i></td><td><span class="tag C">C</span> Lựa chọn ý tưởng công cụ AI cho học tập và cuộc sống <i>(2t)</i></td></tr>
+    <tr><td>5</td><td><span class="tag C">C</span> Phân biệt AI tạo sinh, phân loại và dự đoán <i>(1t)</i></td><td><span class="tag C">C</span> Prompt nâng cao và các công nghệ AI cơ bản <i>(2t)</i></td><td><span class="tag C">C</span> Công cụ phát triển AI và cách đánh giá hiệu quả hệ thống <i>(2t)</i></td></tr>
+    <tr><td>6</td><td><span class="tag B">B</span><span class="tag C">C</span> Hiểu biết về hình ảnh và giọng nói do AI tạo ra <i>(1t)</i></td><td><span class="tag C">C</span> Ứng dụng mạng nơ-ron, phân cụm và phân lớp <i>(1t)</i></td><td><span class="tag D">D</span> Lựa chọn phương án thiết kế và vận hành hệ thống AI <i>(1t)</i></td></tr>
+    <tr><td>7</td><td><span class="tag D">D</span> Từ mục tiêu đến cấu trúc một hệ thống AI <i>(2t)</i></td><td><span class="tag D">D</span> Thiết kế tổng thể một hệ thống AI <i>(1t)</i></td><td><span class="tag D">D</span> Vai trò và hợp tác trong phát triển sản phẩm AI <i>(2t)</i></td></tr>
+    <tr><td>8</td><td><span class="tag D">D</span> Vấn đề phát sinh và ý nghĩa của việc tối ưu hoá AI <i>(1t)</i></td><td><span class="tag D">D</span> Vận hành công nghệ và liên kết các thành phần trong hệ thống AI <i>(2t)</i></td><td>—</td></tr>
+  </table>
+  <h3>2.1. Quy luật sắp xếp cần thấy</h3>
+  <ul class="small">
+    <li><b>Cả ba khối đều mở đầu bằng mạch A/B</b> (con người, đạo đức, pháp luật), sau đó mới tới mạch C (kĩ thuật) và kết thúc ở mạch D (thiết kế hệ thống). Đây là chủ ý: <i>thái độ và trách nhiệm đặt trước công cụ</i>.</li>
+    <li><b>Ở khối 11 và 12, 5 tiết đầu tiên đúng bằng Bài 1 (2t) + Bài 2 (2t) + Bài 3 (1t)</b>: toàn bộ phần nền “con người – đạo đức – dữ liệu – rủi ro”. 7 tiết còn lại là kĩ thuật và thiết kế.</li>
+    <li><b>Lớp 12 có một ca xuyên suốt</b> từ Bài 4 đến Bài 7: hệ thống phát hiện bệnh đạo ôn trên lá lúa cho HTX Vạn Phúc (giả lập): chọn ý tưởng → chọn công cụ, đánh giá → chọn phương án vận hành → phân vai, hợp tác.</li>
+  </ul>
+  <h3>2.2. Cùng một ý, nâng dần qua ba năm</h3>
+  <table class="small">
+    <tr><th style="width:18%">Chủ đề</th><th>Lớp 10</th><th>Lớp 11</th><th>Lớp 12</th></tr>
+    <tr><td>Kiểm soát</td><td>3 vai: sử dụng, vận hành, tùy chỉnh</td><td>4 điểm giữ tay lái + quy trình 6 bước + 3 mức hậu quả</td><td>Vòng đời 8 giai đoạn × 4 câu hỏi; giải trình không phải đổ lỗi</td></tr>
+    <tr><td>Đạo đức – pháp luật</td><td>Sơ đồ ba vòng tròn; 4 “lá chắn” luật</td><td>6 nhóm quyền chủ thể dữ liệu; rủi ro ≠ sự cố</td><td>6 nguyên tắc làm ra AI; 4 ý trách nhiệm công dân; ma trận rủi ro</td></tr>
+    <tr><td>Kĩ thuật</td><td>Tạo sinh / phân loại / dự đoán; prompt 5 thành phần</td><td>Phân lớp / phân cụm / nơ-ron; 4 công nghệ; prompt nâng cao</td><td>Công cụ phát triển (Teachable Machine, ML5.js, TensorFlow.js, App Inventor); đánh giá hiệu quả</td></tr>
+    <tr><td>Thiết kế</td><td>Tuyên bố mục tiêu; 5 thành phần; 5 nhóm sự cố</td><td>4 bước thiết kế; vòng khép kín; lỗi lan theo chuỗi</td><td>Ma trận trọng số; chọn phương án; RACI</td></tr>
+    <tr><td>Học tập với AI</td><td>Cách A/B/C dùng AI; kịch bản học tập</td><td>Thiết kế tính năng AI học tập (5 nguyên tắc)</td><td>Chọn ý tưởng công cụ AI cho học tập, cuộc sống</td></tr>
+  </table>
+</section>
+
+<!-- ===================== TRANG 4 ===================== -->
+<section class="trang" data-n="4">
+  <h2>3. Mạch A – Con người làm trung tâm: “Giữ tay lái”</h2>
+  <h3>3.1. Lớp 10 – Ba vai của con người trong hệ thống AI</h3>
+  <table class="small">
+    <tr><th style="width:18%">Vai</th><th>Làm gì</th><th style="width:36%">Ví dụ hệ thống đề xuất video</th></tr>
+    <tr><td><b>Sử dụng</b></td><td>Đưa yêu cầu, dữ liệu vào; đọc kết quả; quyết định có làm theo không</td><td>Người xem bấm xem, chấm sao, “Không quan tâm”, tạm dừng nhật kí xem</td></tr>
+    <tr><td><b>Vận hành</b></td><td>Theo dõi chất lượng; tiếp nhận khiếu nại; xử lí sự cố</td><td>Người đánh giá được huấn luyện xếp loại thông tin</td></tr>
+    <tr><td><b>Tùy chỉnh</b></td><td>Cài đặt, chọn/xoá dữ liệu; đặt quy tắc, ngưỡng, mục tiêu (2 tầng: người dùng và nhà vận hành)</td><td>Đội ngũ nền tảng thêm “thời gian xem” (2012), kiểm tra công bằng (2017)</td></tr>
+  </table>
+  <p>★ Con người đặt mục tiêu và tiêu chí; AI tối ưu theo mục tiêu đó. Tiêu chí thiếu hoặc không được kiểm tra → kết quả sai, có hại, bất công. Ba giá trị cần bảo vệ: <b>an toàn · công bằng · quyền lợi con người</b>. Rủi ro có 3 cấp: cá nhân → nhóm người → xã hội.</p>
+  <div class="chot">★ Kết quả AI chưa chắc chắn <b>không được tự quyết</b> việc gây thiệt hại cho người khác (ca video mờ biển số: phải có nhân viên xem lại, nghe tài xế trình bày).</div>
+
+  <h3>3.2. Lớp 11 – Quy trình 6 bước và 4 điểm giữ tay lái</h3>
+  <div class="grid2">
+    <div class="box"><h4>Quy trình 6 bước</h4>
+      <ol class="small">
+        <li>Xác định việc: mục tiêu, kết quả cho ai, mức hậu quả.</li>
+        <li><b>Có nên dùng AI?</b> Không → làm cách khác. (Luôn đứng TRƯỚC bước dùng AI.)</li>
+        <li>Chuẩn bị đầu vào: bỏ dữ liệu cá nhân không cần.</li>
+        <li>Dùng AI bằng một công cụ cụ thể.</li>
+        <li>Kiểm chứng độc lập: không đạt → quay lại hoặc dừng.</li>
+        <li>Phê duyệt, khai báo: ghi rõ ai chịu trách nhiệm.</li>
+      </ol></div>
+    <div class="box"><h4>4 điểm giữ tay lái</h4>
+      <ul class="small">
+        <li><b>Trước khi dùng:</b> quyết định có dùng AI không.</li>
+        <li><b>Đầu vào:</b> chọn dữ liệu, bỏ thông tin cá nhân không cần.</li>
+        <li><b>Đầu ra:</b> kiểm chứng bằng nguồn chính thức / người có chuyên môn.</li>
+        <li><b>Quyết định:</b> người có thẩm quyền duyệt và chịu trách nhiệm.</li>
+      </ul>
+      <p class="small">★ Hỏi lại chính AI “có đúng không?” <b>không phải</b> là kiểm chứng.</p></div>
+  </div>
+  <table class="small">
+    <tr><th style="width:14%">Mức hậu quả</th><th>Đặc điểm</th><th>Ví dụ (dịch bằng AI)</th></tr>
+    <tr><td>Thấp</td><td>Sai thì tự sửa, chỉ ảnh hưởng mình</td><td>Dịch câu hỏi ôn tập cho bản thân</td></tr>
+    <tr><td>Vừa</td><td>Ảnh hưởng người khác, còn sửa được</td><td>Thư mời gửi trường kết nghĩa, có cô giáo duyệt</td></tr>
+    <tr><td>Cao</td><td>Sức khoẻ, tiền bạc, quyền lợi; khó sửa</td><td>Tờ hướng dẫn thuốc để bà uống theo → hỏi dược sĩ</td></tr>
+  </table>
+  <p>Hai hồ sơ đối chiếu: <b>H1 Thuỵ Điển</b> – AI hỗ trợ đọc phim tuyến vú, phát hiện ung thư 5,0 → 6,4/1.000, giảm 44,2% số lần đọc, <i>mọi phim vẫn có bác sĩ đọc</i>; <b>H2 Mĩ 2023</b> – luật sư nộp 6 bản án không có thật do chatbot bịa, <i>bị phạt vì bỏ bước kiểm tra, không phải vì dùng AI</i>.</p>
+  <div class="chot">★ Năng lực tăng chỉ an toàn khi con người còn giữ kiểm soát. Quy trình tốt là quy trình biết <b>khi nào không dùng AI</b> (nấm lạ, đau ngực lúc nửa đêm → gọi 115).</div>
+</section>
+
+<!-- ===================== TRANG 5 ===================== -->
+<section class="trang" data-n="5">
+  <h2>3. Mạch A (tiếp) – Bền vững, công bằng, trách nhiệm giải trình</h2>
+  <h3>3.3. Lớp 11 – AI có ích lâu dài: 4 điều kiện và 2 lăng kính</h3>
+  <p><b>4 điều kiện lợi ích lâu dài:</b> dữ liệu được cập nhật · có người vận hành · có người chịu chi phí sau thí điểm · người dùng tiếp tục dùng được (điện thoại, mạng, ngôn ngữ, kĩ năng). ★ Tiện lợi một lần khác lợi ích lâu dài.</p>
+  <div class="grid2">
+    <div class="box"><h4>Lăng kính 1 – Bền vững</h4>
+      <ul class="small">
+        <li>Năng lượng: điện trung tâm dữ liệu 415 → 945 TWh (2024 → 2030, IEA), gần 3% điện thế giới.</li>
+        <li>Môi trường: AI giúp giảm gì (thuốc phun, đi lại), làm tăng gì (rác điện tử)?</li>
+        <li>Duy trì: ai trả tiền, ai cập nhật sau thí điểm; sai thì ai bị hại?</li>
+        <li>★ “Hiệu quả hơn từng lượt” chưa chắc tổng điện giảm khi số lượt tăng.</li>
+      </ul></div>
+    <div class="box"><h4>Lăng kính 2 – Công bằng</h4>
+      <ul class="small">
+        <li>Chiều cần xét: giới tính, địa vị, vùng miền, kinh tế, tuổi, ngôn ngữ, khuyết tật.</li>
+        <li>Dữ liệu đại diện: sai 34,7% với phụ nữ da sẫm so với 0,8% với nam da sáng (Gender Shades, 2018).</li>
+        <li>Tiếp cận: 2,6 tỉ người chưa dùng Internet (ITU, 2024).</li>
+        <li>★ Con số chung che nhóm bị bỏ lại → <b>tách số liệu theo nhóm</b>. Miễn phí chưa chắc đã công bằng.</li>
+      </ul></div>
+  </div>
+  <p><b>Ra quyết định có căn cứ – 3 câu hỏi:</b> Có ích cho ai? Duy trì được mà không gây hại? Có ai bị bỏ lại? Hội đồng xét nhân rộng chọn: <i>ngay · có điều kiện · chưa nhân rộng</i>; mỗi nhận định kèm dữ kiện, chưa biết thì ghi “chưa đủ căn cứ, cần hỏi…”.</p>
+
+  <h3>3.4. Lớp 12 – Vòng đời AI và trách nhiệm</h3>
+  <p><b>Vòng đời 8 giai đoạn:</b> xác định vấn đề → chuẩn bị dữ liệu → thiết kế → thử nghiệm → triển khai → giám sát → xử lí sự cố → kết thúc sử dụng. Lỗ hổng có thể nằm ở bất kì giai đoạn nào.</p>
+  <table class="small">
+    <tr><th style="width:26%">4 câu hỏi ở mỗi giai đoạn</th><th>Nội dung</th></tr>
+    <tr><td>Điểm kiểm soát</td><td>Ai có quyền dừng, sửa?</td></tr>
+    <tr><td>Trách nhiệm</td><td>Ai chịu? Ghi <b>chức danh</b>, không ghi “hệ thống”.</td></tr>
+    <tr><td>Quyền phản đối</td><td>Người bị ảnh hưởng đề nghị xem lại ở đâu?</td></tr>
+    <tr><td>Phương án dừng</td><td>Dừng thì làm gì thay?</td></tr>
+  </table>
+  <p>★ <b>Ô bỏ trống chính là lỗ hổng.</b> Dẫn chứng: Hà Lan ~26.000 phụ huynh bị quy gian lận trợ cấp (chính phủ từ chức 1/2021); Úc – Robodebt ~470.000 khoản nợ tính tự động, phần lớn sai. Điểm chung: <i>kết quả có hiệu lực ngay, không ai xem lại, người dân khó khiếu nại</i>.</p>
+  <p><b>Các vai (Luật Trí tuệ nhân tạo):</b> nhà phát triển/nhà cung cấp · bên triển khai · người sử dụng · người bị ảnh hưởng. ★ Người không có quyền dừng, sửa thì không bị quy trách nhiệm.</p>
+  <p><b>AI gợi ý hay AI quyết định?</b> Việc ảnh hưởng lớn (việc học, kết quả thi, tiền bạc) → người có thẩm quyền xem trước khi có hiệu lực. Việc nhỏ có thể để AI tự quyết, nhưng con người quyết định có trao quyền không và luôn có đường xem lại.</p>
+  <div class="chot">★ <b>Giải trình không phải đổ lỗi.</b> “Do hệ thống tự xếp” là chưa đạt. Giải trình đạt = giải thích + cung cấp thông tin + chịu trách nhiệm; kiểm bằng nhật kí (Có · Chưa · Không rõ). Dùng AI <b>không chuyển giao</b> thẩm quyền và trách nhiệm.</div>
+</section>
+
+<!-- ===================== TRANG 6 ===================== -->
+<section class="trang" data-n="6">
+  <h2>4. Mạch B – Đạo đức, pháp luật, quyền dữ liệu, rủi ro</h2>
+  <h3>4.1. Lớp 10 – Ba vòng tròn: đạo đức · quy tắc trường · pháp luật</h3>
+  <ul class="small">
+    <li>Ba câu hỏi: Có trái quy tắc trường? Có <b>nguy cơ</b> vi phạm luật? Có làm hại ai, thiếu trung thực, thiếu tôn trọng?</li>
+    <li>Bốn “lá chắn” pháp luật: Luật An ninh mạng (chống giả mạo video, ảnh, giọng nói) · Luật Dữ liệu (thu hồi, xoá dữ liệu) · Luật Bảo vệ dữ liệu cá nhân (cấm mua bán; quyền biết, đồng ý, sửa, xoá) · Luật Trí tuệ nhân tạo (công bằng, minh bạch; chatbot phải cho biết mình là máy).</li>
+    <li>Ba vấn đề đạo đức: thiên vị dữ liệu · thiếu minh bạch · vi phạm quyền riêng tư – phát sinh ngay từ khi làm ra.</li>
+  </ul>
+  <div class="chot small">★ Luôn dùng chữ <b>“có nguy cơ”</b>; việc kết luận vi phạm là của cơ quan có thẩm quyền. Đạo đức có thể đòi hỏi cả khi luật không nhắc tới. Số hiệu văn bản để nhận diện, không bắt HS học thuộc.</div>
+
+  <h3>4.2. Lớp 10 – Ảnh, giọng nói do AI tạo: kiểm chứng 4 bước</h3>
+  <p class="small"><b>1. Dừng lại</b> (không tin ngay, không chia sẻ vội) → <b>2. Quan sát</b> chi tiết và nguồn đăng → <b>3. Đối chiếu kênh chính thức</b> (gọi lại số đã lưu) → <b>4. Hỏi người có trách nhiệm</b>. ★ Không chuyển tiền, không đưa OTP, mật khẩu khi chưa kiểm chứng.</p>
+
+  <h3>4.3. Lớp 11 – Quyền dữ liệu</h3>
+  <div class="grid2">
+    <div class="box small"><h4>Ba khâu của dữ liệu</h4>
+      <p><b>Thu thập</b> (lấy gì) → <b>Sử dụng</b> (để làm gì: trả lời, huấn luyện, quảng cáo, chia sẻ) → <b>Lưu giữ</b> (bao lâu, ở đâu, xoá được không). Ở mỗi khâu người dùng đều có quyền tương ứng.</p>
+      <p>Luật BVDLCN 2025 (số 91/2025/QH15, hiệu lực 01/01/2026): ★ nghiêm cấm mua bán dữ liệu cá nhân.</p></div>
+    <div class="box small"><h4>Sáu nhóm quyền (Điều 4)</h4>
+      <ol><li>Được biết</li><li>Đồng ý hoặc rút lại</li><li>Xem, chỉnh sửa</li><li>Yêu cầu cung cấp, xoá, hạn chế, phản đối xử lí</li><li>Khiếu nại, tố cáo, khởi kiện, bồi thường</li><li>Yêu cầu bảo vệ</li></ol>
+      <p>★ Bấm “Đồng ý tất cả” không xoá các quyền này.</p></div>
+  </div>
+  <p class="small"><b>Rủi ro = chưa xảy ra · Sự cố = đã xảy ra.</b> Bốn nhóm quy định: NT (nhà trường) · RT (riêng tư) · AT (an toàn thông tin) · PL (pháp luật khác). <b>5 bước khi gặp sự cố:</b> Dừng → Giữ bằng chứng → Báo → Khắc phục (gọi đúng quyền) → Rút kinh nghiệm.</p>
+
+  <h3>4.4. Lớp 12 – Sáu nguyên tắc làm ra AI, bốn ý trách nhiệm dùng AI</h3>
+  <div class="grid2">
+    <div class="box small"><h4>6 nguyên tắc (người làm ra AI)</h4>
+      <p>An toàn · Công bằng · Minh bạch · Quyền riêng tư · Trách nhiệm · Lợi ích xã hội.</p>
+      <p>Ca “Chấm Nhanh”: sai lệch trung bình 0,6 điểm ★ <i>chưa đủ</i> kết luận công bằng → cần số liệu theo nhóm.</p></div>
+    <div class="box small"><h4>4 ý trách nhiệm (người dùng AI)</h4>
+      <p>An toàn, trung thực · Tôn trọng dữ liệu người khác · Không lan truyền sai lệch · Xây môi trường số tích cực.</p>
+      <p>★ Chỉ chuyển tiếp ảnh giả cũng là góp phần gây hại. Tin sai lan nhanh hơn tin thật ~6 lần.</p></div>
+  </div>
+  <h3>4.5. Lớp 12 – Ma trận rủi ro</h3>
+  <table class="small">
+    <tr><th>Điểm = Khả năng (1–3) × Hậu quả (1–3)</th><th>Mức</th><th>Hành động</th></tr>
+    <tr><td>1 – 2</td><td>Thấp</td><td>Tự kiểm soát được</td></tr>
+    <tr><td>3 – 4</td><td>Trung bình</td><td>Cần biện pháp, xin phép</td></tr>
+    <tr><td>6 – 9, hoặc hành vi pháp luật cấm</td><td>Cao</td><td>Dừng, báo cáo</td></tr>
+  </table>
+  <p class="small">★ Không thể nói “chatbot tự nói”: bên triển khai chịu trách nhiệm về điều AI nói (Canada 2/2024). Trách nhiệm chia theo vai: người phát triển · bên triển khai · người sử dụng · người hỗ trợ giám sát · cơ quan quản lí. Học sinh có quyền góp ý quy định dùng AI của trường.</p>
+</section>
+
+<!-- ===================== TRANG 7 ===================== -->
+<section class="trang" data-n="7">
+  <h2>5. Mạch C – Kĩ thuật và ứng dụng AI: “Dùng đúng việc”</h2>
+  <h3>5.1. Nhận diện loại AI – phân biệt dựa vào ĐẦU RA</h3>
+  <table class="small">
+    <tr><th style="width:16%">Loại</th><th>Đầu vào</th><th>Đầu ra</th><th>Rủi ro điển hình</th></tr>
+    <tr><td><b>Phân loại</b> (L10)</td><td>Văn bản, ảnh, âm thanh</td><td>Nhãn / nhóm có sẵn</td><td>Gắn nhãn nhầm do dữ liệu lệch</td></tr>
+    <tr><td><b>Dự đoán</b> (L10)</td><td>Số liệu lịch sử, chuỗi thời gian</td><td>Con số, xu hướng tương lai</td><td>Lệch khi dữ liệu thiếu, bối cảnh đổi</td></tr>
+    <tr><td><b>Tạo sinh</b> (L10)</td><td>Prompt, đề bài</td><td>Nội dung mới</td><td>Ảo giác: bịa nghe hợp lí</td></tr>
+    <tr><td><b>Phân lớp</b> (L11)</td><td colspan="2">Dữ liệu <b>đã có nhãn</b> → gán nhãn cho dữ liệu mới (VD lọc thư rác; thuật toán KNN)</td><td rowspan="3">Detroit 2020: người vô tội bị tạm giữ 30 giờ vì nhận diện khuôn mặt ghép nhầm</td></tr>
+    <tr><td><b>Phân cụm</b> (L11)</td><td colspan="2">Dữ liệu <b>chưa có nhãn</b> → máy tự gom nhóm (VD gom khách theo thói quen; K-means)</td></tr>
+    <tr><td><b>Mạng nơ-ron</b> (L11)</td><td colspan="2">Đầu vào → lớp ẩn tự học đặc trưng → đầu ra; nhận dạng ảnh, tiếng nói, dịch máy, khuyến nghị</td></tr>
+  </table>
+  <p class="small"><b>Năm nhóm chức năng AI (L10):</b> nhận dạng · dự đoán · gợi ý · tạo nội dung · xử lí ngôn ngữ. <b>Bốn công nghệ cơ bản (L11):</b> chatbot · xử lí ngôn ngữ tự nhiên · thị giác máy tính · cảm biến – đều theo khuôn <b>Đầu vào → Xử lí → Đầu ra</b>. ★ Không dùng AI tạo sinh để tính thống kê, không dùng mô hình dự đoán để sáng tác.</p>
+  <p class="small"><b>6 câu hỏi “có nên dùng AI?” (L10):</b> lặp lại nhiều lần? có dữ liệu hợp pháp? việc cần làm thuộc chức năng nào? lợi ích cho ai? sai thì hậu quả gì, ai kiểm tra? có cách đơn giản hơn không? ★ Đường ngập vì thiếu cống thì phải xây cống.</p>
+
+  <h3>5.2. Prompt – từ cơ bản (L10) đến nâng cao (L11)</h3>
+  <div class="grid2">
+    <div class="box small"><h4>L10 – 5 thành phần, 4 bước, 2 vòng</h4>
+      <p><b>Mục tiêu · Bối cảnh · Nhiệm vụ · Yêu cầu đầu ra · Giới hạn.</b> Thiếu thành phần nào, đầu ra chung chung ở chỗ đó.</p>
+      <p>Tinh chỉnh: chạy bản 1 → chẩn đoán (lỗi đầu vào / dữ liệu huấn luyện / thuật toán) → thêm ràng buộc, viết bản 2.</p>
+      <p>An toàn: không ghi tên thật, SĐT, địa chỉ; dùng dữ liệu giả lập; khai báo dùng AI.</p></div>
+    <div class="box small"><h4>L11 – Kĩ thuật nâng cao</h4>
+      <p>★ <b>Câu lệnh tốt = mục tiêu rõ + chia nhỏ nhiệm vụ + ràng buộc đầu ra.</b></p>
+      <p>Ràng buộc định dạng (bảng, số dòng, giờ 24h, “thiếu thì ghi ‘chưa rõ’”). Chia nhỏ: xác định → chia bước → ràng buộc → kiểm tra. Bổ trợ: ví dụ mẫu, lập luận từng bước, tiêu chí tự kiểm tra.</p>
+      <p>Kiểm soát ảo giác: yêu cầu nêu nguồn <i>và tự mở nguồn</i>, không chắc thì ghi “chưa rõ”, con người quyết định.</p></div>
+  </div>
+
+  <h3>5.3. AI trong học tập – ranh giới “ai là người suy nghĩ?”</h3>
+  <p class="small"><b>L10 – ba cách dùng:</b> A. xin đáp án rồi chép (không nên) · B. xin gợi ý từng bước, tự làm (nên) · C. nhờ tạo bài tương tự để luyện (nên khi đã hiểu bài).</p>
+  <p class="small"><b>L11 – bằng chứng:</b> thí nghiệm ~1.000 HS THPT (PNAS 2025): chatbot thường làm điểm luyện tập +48% nhưng bài kiểm tra không có AI <b>−17%</b>; gia sư AI chỉ gợi ý: luyện tập +127%, kiểm tra không giảm. 5 khâu học: đặt mục tiêu → tiếp nhận → luyện tập → kiểm tra, phản hồi → ôn tập, tự điều chỉnh.</p>
+  <p class="small"><b>5 nguyên tắc thiết kế tính năng AI học tập:</b> N1 Hỏi trước, gợi ý sau · N2 Phản hồi cụ thể · N3 Người học điều khiển (mức gợi ý 1–2–3) · N4 Minh bạch, bảo vệ dữ liệu · N5 Ai cũng dùng được. ★ Lời dặn trong câu lệnh chưa đủ: bị năn nỉ đến lần 2 máy vẫn đưa lời giải → N1 phải nằm trong <b>thiết kế công cụ</b>.</p>
+  <div class="chot small">★ AI gợi ý – em tự làm – em tự kiểm chứng – em khai báo phần AI hỗ trợ.</div>
+</section>
+
+<!-- ===================== TRANG 8 ===================== -->
+<section class="trang" data-n="8">
+  <h2>6. Mạch D – Thiết kế hệ thống AI: “Nghĩ như người thiết kế”</h2>
+  <h3>6.1. Nền tảng lớp 10</h3>
+  <div class="grid2">
+    <div class="box small"><h4>Tuyên bố mục tiêu – 5 yếu tố</h4>
+      <p>Người dùng · Mục tiêu · Đầu vào · Đầu ra · Tiêu chí thành công (con số đo được).</p>
+      <p><i>Chưa tốt:</i> “Làm một AI phân loại rác tốt hơn.” <i>Tốt:</i> “Nhân viên vệ sinh chụp ảnh rác; trong vài giây hệ thống báo giấy hay nhựa, đúng ít nhất 9/10 ảnh.”</p></div>
+    <div class="box small"><h4>5 thành phần của hệ thống AI</h4>
+      <p><b>Dữ liệu · Thuật toán · Mô hình · Đầu ra · Phản hồi.</b></p>
+      <p>Thuật toán = <i>cách học</i>, có trước; mô hình = <i>quy tắc học được</i>, có sau huấn luyện (Teachable Machine: ảnh mẫu = dữ liệu; bấm Train = thuật toán chạy; kết quả = mô hình).</p></div>
+  </div>
+  <p class="small"><b>5 nhóm sự cố:</b> lỗi dữ liệu · kết quả sai · thiên vị · phản hồi không phù hợp · suy giảm hiệu quả. <b>4 hướng khắc phục:</b> xử lí dữ liệu · cập nhật mô hình · thêm kiểm soát con người · quy trình phản hồi. Tối ưu hoá để: hiệu quả · an toàn · công bằng · độ tin cậy. ★ AI không tự sửa mình. Mục tiêu đổi → đầu ra, dữ liệu, loại bài toán, phản hồi đều đổi.</p>
+
+  <h3>6.2. Lớp 11 – Thiết kế và vận hành</h3>
+  <table class="small">
+    <tr><th style="width:24%">4 bước thiết kế</th><th>Nội dung (ca mẫu: suất ăn căng tin)</th></tr>
+    <tr><td>1. Xác lập mục tiêu</td><td>Gợi ý số suất ăn mỗi ngày cho cô chú căng tin; tiêu chí: thừa/thiếu dưới mức đặt ra</td></tr>
+    <tr><td>2. Dữ liệu, thành phần</td><td>Số suất đã bán, thứ, thời tiết, lịch thi, sự kiện; mô hình dự đoán; đầu ra 1 con số mỗi sáng; phản hồi = số thực bán</td></tr>
+    <tr><td>3. Quy trình vận hành</td><td>Sáng gợi ý → cô căng tin điều chỉnh → nấu bán → cuối ngày nhập thực tế → cuối tuần cập nhật</td></tr>
+    <tr><td>4. Vẽ sơ đồ, kiểm tra</td><td>Vòng khép kín; 3 câu hỏi: dữ liệu đủ? đầu ra đúng dạng? đã có điểm kiểm soát con người?</td></tr>
+  </table>
+  <p class="small">★ <b>Bước đầu tiên là mục tiêu, không phải viết chương trình.</b> <b>Chuỗi vận hành:</b> dữ liệu → mô hình → đầu ra → phản hồi ↺. ★ <b>Một mắt xích lệch, cả chuỗi lệch:</b> camera bụi → ảnh mờ → nhận dạng sai → mở nhầm ngăn → phản hồi sai. Dữ liệu lạ (pin cũ) → đầu ra “cần người kiểm tra”: <b>không chắc thì chuyển cho người</b>. Sơ đồ luồng tốt trả lời: dữ liệu từ đâu, mô hình xử lí gì, đầu ra đi đâu, ai kiểm soát.</p>
+
+  <h3>6.3. Lớp 12 – Chọn, đánh giá, hợp tác</h3>
+  <div class="grid2">
+    <div class="box small"><h4>Chọn ý tưởng (Bài 4)</h4>
+      <p>Mô tả ý tưởng 6 dòng: người dùng, đầu vào, chức năng AI, đầu ra, cách nhận kết quả, điểm con người kiểm soát.</p>
+      <p>Ma trận trọng số: Hữu ích ×3 · Khả thi ×2 · An toàn ×2 · Công bằng ×1. ★ An toàn = 0 → loại ngay. ★ Ai đặt trọng số, người đó quyết định.</p></div>
+    <div class="box small"><h4>Công cụ và đánh giá (Bài 5)</h4>
+      <p>Chọn công cụ bắt đầu từ <b>loại dữ liệu</b>; hỏi: cần viết mã? cần mạng? cần tài khoản? mô hình chạy ở đâu?</p>
+      <p>★ Đo bằng <b>dữ liệu chưa học</b>. Hai loại sai: bỏ sót ≠ báo nhầm → đặt ngưỡng theo hậu quả. Kết luận: dùng · sửa · không dùng.</p></div>
+    <div class="box small"><h4>Phương án vận hành (Bài 6)</h4>
+      <p>5 câu hỏi: người dùng, mạng, tài khoản, thiết bị, ai bảo trì. Ma trận 6 tiêu chí (0–2). ★ Đổi trọng số mà kết quả không đổi → lựa chọn vững. Giải trình: 3 lí do + nhược điểm + điều kiện + dự phòng.</p></div>
+    <div class="box small"><h4>Vai trò và hợp tác (Bài 7)</h4>
+      <p>5 vai: quản lí sản phẩm · kĩ sư dữ liệu · lập trình viên · kĩ sư kiểm thử · chuyên gia lĩnh vực. Kiểm thử phải độc lập. <b>RACI:</b> R thực hiện · A chịu trách nhiệm chính · C tham vấn · I được thông báo. ★ Mỗi việc chỉ một chữ A.</p></div>
+  </div>
+</section>
+
+<!-- ===================== TRANG 9 ===================== -->
+<section class="trang" data-n="9">
+  <h2>7. Lớp 10 – Nền tảng (8 bài, 12 tiết)</h2>
+  <p class="luu small">GV dạy 11, 12 cần nắm trang này: nếu học sinh <b>chưa được học lớp 10</b> (năm đầu triển khai), những khái niệm in đậm dưới đây phải được “bù nền” nhanh trong tiết mở màn và lồng vào các bài.</p>
+  <table class="small">
+    <tr><th style="width:21%">Bài</th><th style="width:33%">Câu chốt</th><th>Ý trọng tâm ★</th></tr>
+    <tr><td><b>B1.</b> Vai trò kiểm soát, rủi ro (2t)</td><td>AI hỗ trợ, nhưng con người phải hiểu, kiểm soát và chịu trách nhiệm.</td><td><b>3 vai</b> sử dụng – vận hành – tùy chỉnh; 3 giá trị an toàn – công bằng – quyền lợi; rủi ro 3 cấp; kết quả chưa chắc chắn không tự quyết việc gây thiệt hại. Ca “Đơn Nhanh”, Foodinho bị phạt 2,6 triệu €.</td></tr>
+    <tr><td><b>B2.</b> Luật pháp, đạo đức (1t)</td><td>Phân biệt đạo đức, quy tắc trường, pháp luật; dùng chữ “có nguy cơ”.</td><td><b>4 lá chắn luật</b>; quy tắc AI của trường; 3 vấn đề đạo đức (thiên vị, thiếu minh bạch, riêng tư); <b>sơ đồ 3 vòng tròn</b>; ca “Ảnh biên bản cho vui”.</td></tr>
+    <tr><td><b>B3.</b> Ứng dụng AI thực tiễn (2t)</td><td>AI đúng chỗ giải bài toán thiết thực, con người giữ quyền kiểm chứng, trung thực.</td><td><b>6 câu hỏi có nên dùng AI</b>; <b>5 nhóm chức năng</b>; cách dùng A/B/C khi học; kịch bản dùng AI học tập 6 mục; đề xuất AI cho địa phương.</td></tr>
+    <tr><td><b>B4.</b> Thiết kế prompt (2t)</td><td>Prompt rõ ràng, đầy đủ cho đầu ra phù hợp; con người kiểm chứng.</td><td><b>5 thành phần</b> (mục tiêu, bối cảnh, nhiệm vụ, đầu ra, giới hạn); quy trình 4 bước; tinh chỉnh 2 vòng; mẫu câu “Nếu không kiểm tra khâu… thì có nguy cơ…”.</td></tr>
+    <tr><td><b>B5.</b> Tạo sinh, phân loại, dự đoán (1t)</td><td>Tạo sinh tạo nội dung mới, phân loại gán nhãn, dự đoán ước lượng tương lai.</td><td><b>Phân biệt dựa vào đầu ra</b>; lỗi chọn nhầm công cụ; quy trình chọn loại AI 4 bước.</td></tr>
+    <tr><td><b>B6.</b> Ảnh, giọng nói do AI tạo (1t)</td><td>Dừng lại, kiểm tra nguồn, xác minh qua kênh chính thức.</td><td>Dấu hiệu ảnh, giọng nghi ngờ; <b>kiểm chứng 4 bước</b>; không chuyển tiền/OTP; không dùng ảnh, giọng người khác khi chưa đồng ý.</td></tr>
+    <tr><td><b>B7.</b> Mục tiêu → cấu trúc AI (2t)</td><td>Thiết kế bắt đầu từ nhu cầu con người, kết thúc bằng trách nhiệm kiểm soát.</td><td><b>Tuyên bố mục tiêu 5 yếu tố</b>; <b>5 thành phần hệ thống</b>; thuật toán ≠ mô hình; mô phỏng “dạy máy phân loại rác” (lon nhôm bị xếp nhầm vì chưa học kim loại).</td></tr>
+    <tr><td><b>B8.</b> Sự cố và tối ưu hoá (1t)</td><td>AI không hoàn hảo; giá trị nằm ở việc con người phát hiện, khắc phục, chịu trách nhiệm.</td><td><b>5 nhóm sự cố</b>; phân biệt thiên vị/kết quả sai, suy giảm/lỗi dữ liệu; chẩn đoán 4 bước; 4 hướng khắc phục; 4 ý nghĩa tối ưu hoá.</td></tr>
+  </table>
+  <h3>Bộ khái niệm “bù nền” tối thiểu cho HS lớp 11, 12 (dạy trong ~15 phút)</h3>
+  <ol class="small">
+    <li>Ba vai của con người (sử dụng – vận hành – tùy chỉnh).</li>
+    <li>Ba loại AI theo đầu ra (phân loại – dự đoán – tạo sinh) và hiện tượng <b>ảo giác</b>.</li>
+    <li>Năm thành phần hệ thống (dữ liệu – thuật toán – mô hình – đầu ra – phản hồi).</li>
+    <li>Prompt 5 thành phần; kiểm chứng 4 bước (dừng – quan sát – đối chiếu – hỏi người có trách nhiệm).</li>
+    <li>Ba vòng tròn: đạo đức – quy tắc trường – pháp luật.</li>
+  </ol>
+</section>
+
+<!-- ===================== TRANG 10 ===================== -->
+<section class="trang" data-n="10">
+  <h2>8. Lớp 11 – Tóm tắt từng bài (Bài 1 → 4)</h2>
+  <h3>Bài 1. Quy trình sử dụng AI và vai trò kiểm soát của con người (2 tiết · Mạch A)</h3>
+  <p class="chot small"><b>Câu chốt:</b> AI giúp ta giỏi hơn khi ta giữ tay lái ở 4 điểm: trước khi dùng, đầu vào, đầu ra và quyết định. Hậu quả càng cao, kiểm tra càng chặt.</p>
+  <ul class="small">
+    <li>Mở bài bằng số liệu: 66% người từng dựa vào AI mà không kiểm tra; 1.300+ vụ ở toà có trích dẫn AI bịa; 25 triệu USD bị lừa qua video giả “sếp” (Arup 2024).</li>
+    <li>Đối chiếu H1 (Thuỵ Điển – AI hỗ trợ, bác sĩ vẫn đọc) với H2 (Mĩ – luật sư bỏ bước kiểm tra).</li>
+    <li>Ba mức hậu quả · quy trình 6 bước · 4 điểm giữ tay lái · khi nào KHÔNG dựa vào AI.</li>
+    <li>★ Hỏi lại AI “có đúng không?” không phải kiểm chứng. ★ Bước “có nên dùng AI?” luôn đứng trước.</li>
+  </ul>
+  <h3>Bài 2. AI bền vững, công bằng và có ích cho xã hội (2 tiết · Mạch A)</h3>
+  <p class="chot small"><b>Câu chốt:</b> Ứng dụng AI có ích lâu dài khi giải quyết vấn đề thật, chạy được lâu mà không gây hại, và không bỏ ai lại phía sau.</p>
+  <ul class="small">
+    <li>Ví dụ AI có ích: sâu hại lúa (An Giang), X-quang sàng lọc lao, dự báo lũ, hỗ trợ người khiếm thị, dịch ~200 ngôn ngữ, giảm ~40% điện làm mát.</li>
+    <li>4 điều kiện lâu dài · lăng kính Bền vững (năng lượng, môi trường, duy trì) · lăng kính Công bằng (các chiều, dữ liệu đại diện, tiếp cận).</li>
+    <li>Ca xã Tân Hoà: “một phần ba số hộ đã dùng” nhưng dưới 45 tuổi 60%, từ 45 tuổi 15% → ★ tách số liệu theo nhóm.</li>
+    <li>Hội đồng xét nhân rộng: ngay / có điều kiện / chưa; biên bản có căn cứ bền vững + căn cứ công bằng + điều kiện cần làm trước.</li>
+  </ul>
+  <h3>Bài 3. Quyền dữ liệu và phòng tránh rủi ro vi phạm (1 tiết · Mạch A3, B2)</h3>
+  <p class="chot small"><b>Câu chốt:</b> Em là chủ thể dữ liệu: có quyền được biết, đồng ý hoặc rút lại, yêu cầu xoá. Rủi ro là có thể xảy ra, sự cố là đã xảy ra.</p>
+  <ul class="small">
+    <li>Dẫn chứng: Samsung 2023 (dán mã nguồn vào chatbot), Ý 12/2024 phạt 15 triệu €, Hà Lan 9/2024 phạt 30,5 triệu €.</li>
+    <li>3 khâu dữ liệu · 6 nhóm quyền · ghép tình huống với quyền · 4 nhóm quy định NT/RT/AT/PL · 5 bước khi gặp sự cố.</li>
+    <li>★ Kiểm tra câu trả lời chatbot về luật: có thể <b>thiếu ý</b> (quên quyền rút lại) và <b>bịa ý</b> (“tự động bồi thường 10 triệu”) → đối chiếu văn bản gốc.</li>
+  </ul>
+  <h3>Bài 4. Thiết kế tính năng AI hỗ trợ học tập (1 tiết · Mạch C2)</h3>
+  <p class="chot small"><b>Câu chốt:</b> Tính năng AI học tập tốt bắt đầu từ nhu cầu thật, giúp đúng khâu, luôn để phần suy nghĩ cho người học. AI gợi ý, người học tự làm.</p>
+  <ul class="small">
+    <li>Số liệu PNAS 2025 (−17% khi bỏ AI) và ca Minh – Lan (9,2/5,0 so với 7,8/7,5).</li>
+    <li>5 khâu học × 4 câu hỏi (việc của người học, AI hỗ trợ gì, người học giữ quyền gì, rủi ro) · 4 bước thiết kế · 5 nguyên tắc N1–N5.</li>
+    <li>Thử “gia sư gợi ý từng bước” với bài cấp số cộng u₃ = 7, u₇ = 19 → quan sát máy “vỡ” khi bị năn nỉ.</li>
+    <li>Sản phẩm: bản mô tả tính năng, góp ý theo 4 tiêu chí hữu ích – khả thi – an toàn – giữ tính chủ động.</li>
+  </ul>
+</section>
+
+<!-- ===================== TRANG 11 ===================== -->
+<section class="trang" data-n="11">
+  <h2>8. Lớp 11 – Tóm tắt từng bài (Bài 5 → 8)</h2>
+  <h3>Bài 5. Prompt nâng cao và các công nghệ AI cơ bản (2 tiết · Mạch C3)</h3>
+  <p class="chot small"><b>Câu chốt:</b> Câu lệnh tốt = mục tiêu rõ + chia nhỏ nhiệm vụ + ràng buộc đầu ra. Mỗi công nghệ AI xử lí một loại dữ liệu khác nhau. Kiểm chứng trước khi dùng.</p>
+  <ul class="small">
+    <li>Mở bài: 800 triệu người dùng chatbot mỗi tuần; ~100 tỉ USD giá trị cổ phiếu mất vì chatbot trả lời sai một chi tiết thiên văn (2/2023).</li>
+    <li>Kĩ thuật 1 – ràng buộc định dạng; Kĩ thuật 2 – chia nhỏ nhiệm vụ (lịch ôn của Minh 4 bước); kĩ thuật bổ trợ.</li>
+    <li>4 công nghệ: chatbot, NLP, thị giác máy tính, cảm biến (Vào – Xử lí – Ra).</li>
+    <li>Chẩn đoán lỗi 3 loại (đầu vào · dữ liệu · quy tắc): ca chatbot nhắc sai giờ, ca cảm biến ánh sáng lệch gần cửa sổ.</li>
+    <li>★ Kiểm soát ảo giác: nêu nguồn và <i>tự mở nguồn</i>; “không chắc thì ghi ‘chưa rõ’”.</li>
+  </ul>
+  <h3>Bài 6. Ứng dụng mạng nơ-ron, phân cụm và phân lớp (1 tiết · Mạch C5)</h3>
+  <p class="chot small"><b>Câu chốt:</b> Phân lớp gán nhãn cho dữ liệu mới, phân cụm tự gom nhóm dữ liệu chưa có nhãn, mạng nơ-ron học đặc trưng để nhận dạng và dự đoán. Con người quyết định cuối cùng.</p>
+  <ul class="small">
+    <li>★ Bí kíp: có nhãn sẵn → PHÂN LỚP; chưa có nhãn, máy tự gom → PHÂN CỤM; nhận dạng ảnh, tiếng nói, chữ từ rất nhiều dữ liệu → MẠNG NƠ-RON.</li>
+    <li>Cấu trúc mạng nơ-ron: đầu vào – lớp ẩn – đầu ra; tự tìm đặc trưng, không do người lập trình từng bước.</li>
+    <li>Khi AI phân loại sai: Detroit 2020 tạm giữ nhầm 30 giờ. Chọn kĩ thuật 3 câu hỏi: dạng bài? vì sao? con người kiểm soát gì?</li>
+  </ul>
+  <h3>Bài 7. Thiết kế tổng thể một hệ thống AI (1 tiết · Mạch D1)</h3>
+  <p class="chot small"><b>Câu chốt:</b> Hệ thống AI tốt bắt đầu từ mục tiêu rõ ràng, chọn dữ liệu phục vụ mục tiêu, vận hành theo vòng khép kín và có con người kiểm soát.</p>
+  <ul class="small">
+    <li>Mở bài: 1,05 tỉ tấn thực phẩm lãng phí (UNEP 2024); công ty lỗ ~300 triệu USD vì mô hình định giá nhà sai khi thị trường đổi.</li>
+    <li>4 bước thiết kế qua ca suất ăn căng tin; vòng khép kín; 3 câu hỏi kiểm tra bước 4.</li>
+    <li>Dữ liệu không cần thì không thu; dữ liệu học tập phải nêu cách xin phép và ai được xem.</li>
+    <li>Luyện tập nhóm: phòng tập, lịch ôn cá nhân hoá, thư viện, phân loại rác căng tin, tưới cây vườn trường.</li>
+  </ul>
+  <h3>Bài 8. Vận hành công nghệ và liên kết các thành phần (2 tiết · Mạch D2)</h3>
+  <p class="chot small"><b>Câu chốt:</b> Hệ thống AI vận hành như một chuỗi: dữ liệu → mô hình → đầu ra → phản hồi. Một mắt xích lỗi ảnh hưởng mọi mắt xích phía sau. Kiểm tra định kì, không chắc thì chuyển cho người.</p>
+  <ul class="small">
+    <li>Mở bài: xe tự lái thử nghiệm (Mĩ 2018) thấy người đi bộ trước 5,6 giây nhưng phân loại sai liên tục; chỉ 22,3% rác điện tử được tái chế đúng.</li>
+    <li>4 thành phần chuỗi (ca thùng rác camera) · lỗi lan theo chuỗi · dữ liệu lạ (pin cũ) chuyển cho người.</li>
+    <li>Vẽ sơ đồ luồng: điểm danh khuôn mặt, thùng rác thông minh, trợ lí gợi ý tài liệu. ★ Khuôn mặt, điểm số là dữ liệu cá nhân.</li>
+  </ul>
+</section>
+
+<!-- ===================== TRANG 12 ===================== -->
+<section class="trang" data-n="12">
+  <h2>9. Lớp 12 – Tóm tắt từng bài (Bài 1 → 4)</h2>
+  <h3>Bài 1. Quyền kiểm soát và trách nhiệm của con người trong vòng đời AI (2 tiết · A1)</h3>
+  <p class="chot small"><b>Câu chốt:</b> Ở mỗi giai đoạn: ai dừng, sửa; ai chịu; phản đối ở đâu; dừng thì làm gì. Máy gợi ý, người chịu trách nhiệm.</p>
+  <ul class="small">
+    <li>Mở bài: bê bối trợ cấp Hà Lan (~26.000 phụ huynh), Robodebt Úc (~470.000 khoản nợ). Ca giả định “Lộ Trình”: AI xếp Ngân vào nhóm Củng cố dù hai bài Toán gần nhất đều 8 điểm, gửi thẳng cho phụ huynh.</li>
+    <li>Vòng đời 8 giai đoạn × 4 câu hỏi (bảng “ô trống = lỗ hổng”); 4 vai theo Luật Trí tuệ nhân tạo.</li>
+    <li>AI gợi ý hay AI quyết định: 5 bước ra quyết định; được (tốc độ) và mất (khả năng sửa sai kịp thời).</li>
+    <li>Sản phẩm: <b>thư giải trình</b> gửi phụ huynh – trung thực với nhật kí, có người chịu trách nhiệm, có kênh đề nghị xem lại, tôn trọng người nhận.</li>
+  </ul>
+  <h3>Bài 2. Nguyên tắc đạo đức và trách nhiệm công dân trong xã hội AI (2 tiết · A2, A3)</h3>
+  <p class="chot small"><b>Câu chốt:</b> Sáu nguyên tắc để làm ra AI; bốn ý trách nhiệm để dùng AI. Kiểm chứng trước khi chia sẻ.</p>
+  <ul class="small">
+    <li>Tin sai lan nhanh hơn ~6 lần (Science 2018); 193 quốc gia thông qua Khuyến nghị đạo đức AI của UNESCO (2021).</li>
+    <li>Ví dụ/phản ví dụ “camera thư viện” để nhận diện 6 nguyên tắc; rà soát ứng dụng “Chấm Nhanh”.</li>
+    <li>Kiểm chứng trước khi chia sẻ: nguồn gốc → nguồn chính thống → tìm ảnh gốc → chi tiết bất thường → kết luận 3 mức (sai / chưa kiểm chứng được / đúng).</li>
+    <li>Sản phẩm: <b>bộ khuyến nghị của lớp</b> – gắn nguyên tắc, hành động cụ thể, có cách kiểm tra, tối đa 20 chữ.</li>
+  </ul>
+  <h3>Bài 3. Đánh giá rủi ro, quyền và trách nhiệm trong hệ sinh thái AI (1 tiết · B2, B3)</h3>
+  <p class="chot small"><b>Câu chốt:</b> Xếp mức rủi ro để biết việc nào tự làm, việc nào xin phép, việc nào phải dừng. Trách nhiệm chia theo vai, không đổ cho “máy”.</p>
+  <ul class="small">
+    <li>Canada 2/2024 (hãng bay bồi thường vì chatbot sai); EU AI Act phạt tới 35 triệu € hoặc 7% doanh thu.</li>
+    <li>Ma trận Khả năng × Hậu quả; chấm thử 4 tình huống (trợ lí trả lời phụ huynh = 6 cao; phụ đề có GV duyệt = 2 thấp; lưu lịch sử mượn sách 5 năm = 4 trung bình; ảnh “hiện trường cháy” = cấm).</li>
+    <li>Ca trợ lí tuyển sinh: lỗi thường do nhiều bên. Sản phẩm: <b>góp ý quy định dùng AI của trường</b> (điều khoản · vấn đề, mức rủi ro · đề xuất · căn cứ).</li>
+  </ul>
+  <h3>Bài 4. Lựa chọn ý tưởng công cụ AI cho học tập và cuộc sống (2 tiết · C2)</h3>
+  <p class="chot small"><b>Câu chốt:</b> Chọn ý tưởng bắt đầu từ công việc và người dùng thật. Có căn cứ, có điều kiện, có người quyết định.</p>
+  <ul class="small">
+    <li>&gt;80% dự án AI thất bại, nguyên nhân hàng đầu là hiểu sai bài toán (RAND 2024).</li>
+    <li>Đơn đặt hàng HTX Vạn Phúc: bà Năm 68 tuổi (điện thoại bàn phím), anh Tài khuyến nông (300 hộ), chị Hạnh; ràng buộc 40% hộ không có smartphone, 1/3 ruộng sóng yếu, ~15 triệu đồng.</li>
+    <li>3 ý tưởng I1 ảnh lá · I2 cảm biến + SMS · I3 chatbot. Ma trận trọng số → I3 bị loại (an toàn = 0), I1 = 18, I2 = 17; đổi trọng số công bằng ×3 thì I2 vượt.</li>
+  </ul>
+</section>
+
+<!-- ===================== TRANG 13 ===================== -->
+<section class="trang" data-n="13">
+  <h2>9. Lớp 12 – Tóm tắt từng bài (Bài 5 → 7) và dự án “lá lúa”</h2>
+  <h3>Bài 5. Công cụ phát triển AI và cách đánh giá hiệu quả hệ thống (2 tiết · C3)</h3>
+  <p class="chot small"><b>Câu chốt:</b> Chọn công cụ theo dữ liệu và điều kiện thật; đo hiệu quả bằng dữ liệu chưa học. Dùng, sửa hay không dùng: con người quyết định.</p>
+  <table class="small">
+    <tr><th>Công cụ</th><th>Dữ liệu</th><th>Đặc điểm</th><th>Hạn chế</th></tr>
+    <tr><td>Teachable Machine</td><td>Ảnh, âm thanh, dáng người</td><td>Không cần mã; mô hình xuất chạy không cần mạng</td><td>Chỉ phân loại, khó tuỳ biến</td></tr>
+    <tr><td>ML5.js</td><td>Ảnh, âm thanh, giọng nói</td><td>Viết JavaScript</td><td>Phải biết lập trình</td></tr>
+    <tr><td>TensorFlow.js</td><td>Ảnh, văn bản, số liệu</td><td>Viết JavaScript</td><td>Khó với người mới</td></tr>
+    <tr><td>MIT App Inventor</td><td>—</td><td>Ứng dụng điện thoại bằng ghép khối</td><td>Cần mạng và tài khoản Google</td></tr>
+  </table>
+  <ul class="small">
+    <li>Vòng đánh giá: tiêu chí đo được → tách dữ liệu kiểm thử → chạy, đối chiếu, kết luận (dùng · sửa · không dùng). ★ Kiểm tra bằng chính ảnh đã huấn luyện cho kết quả đẹp hơn thật (294 bài báo bị “rò rỉ dữ liệu”).</li>
+    <li>Bỏ sót (bệnh nói khoẻ → mất mùa) nặng hơn báo nhầm (khoẻ nói bệnh → đi xem thừa) → ngưỡng theo hậu quả.</li>
+    <li>Sản phẩm: kế hoạch đánh giá 6 dòng; ngưỡng do HTX, khuyến nông đặt, không do nhóm tự đặt.</li>
+  </ul>
+  <h3>Bài 6. Lựa chọn phương án thiết kế và vận hành hệ thống AI (1 tiết · D1)</h3>
+  <p class="chot small"><b>Câu chốt:</b> Không có phương án tốt nhất tuyệt đối, chỉ có phương án phù hợp. Chọn bằng tiêu chí, kèm điều kiện và dự phòng.</p>
+  <ul class="small">
+    <li>Cùng một mô hình, 3 cách vận hành: PA1 điện thoại từng hộ · PA2 máy tính tại trạm khuyến nông · PA3 máy chủ HTX.</li>
+    <li>Ma trận 6 tiêu chí (mục tiêu, dữ liệu, công nghệ 0,2; nguồn lực 0,2; rủi ro, hiệu quả 0,1). PA3 bị loại (công nghệ = 0, ruộng không mạng). PA2 dẫn đầu 2,0 so với 1,3.</li>
+    <li>★ Đổi trọng số (rủi ro ×2) để thử độ vững. Nhóm đề xuất; HTX và cán bộ khuyến nông quyết định.</li>
+  </ul>
+  <h3>Bài 7. Vai trò và hợp tác trong phát triển sản phẩm AI (2 tiết · D2)</h3>
+  <p class="chot small"><b>Câu chốt:</b> Sản phẩm AI là kết quả hợp tác của nhiều chuyên môn. Rõ vai, rõ bàn giao, rõ người chịu trách nhiệm.</p>
+  <ul class="small">
+    <li>62 triệu USD dự án AI ung thư dừng vì chưa dùng được (2017); mô hình cảnh báo nhiễm trùng huyết bỏ sót 67% khi kiểm thử độc lập (2021).</li>
+    <li>5 vai trò; luồng bàn giao Ý tưởng → Dữ liệu → Lập trình → Kiểm thử → Sử dụng, có vòng phản hồi ngược.</li>
+    <li>Xử lí sự cố nghiệm thu (nhận nhầm lá có đốm nhỏ là đạo ôn): tìm nguyên nhân theo luồng → phân công khắc phục → người chịu trách nhiệm chính cho dùng lại. Ma trận RACI.</li>
+  </ul>
+  <h3>Dự án “lá lúa” – sợi chỉ nối Bài 4 → 7</h3>
+  <table class="small">
+    <tr><th>Bài 4</th><th>Bài 5</th><th>Bài 6</th><th>Bài 7</th></tr>
+    <tr><td>Chọn ý tưởng (I1 ảnh lá)</td><td>Chọn công cụ (Teachable Machine, chạy không mạng) + kế hoạch đánh giá</td><td>Chọn cách vận hành (PA2 máy tại trạm)</td><td>Phân vai, RACI, xử lí sự cố nghiệm thu</td></tr>
+  </table>
+  <p class="small">Gợi ý: giữ nguyên nhóm và một “hồ sơ dự án” chung từ Bài 4 đến Bài 7 để học sinh thấy một sản phẩm AI được hình thành trọn vẹn.</p>
+</section>
+
+<!-- ===================== TRANG 14 ===================== -->
+<section class="trang" data-n="14">
+  <h2>10. Kho số liệu, dẫn chứng thật để mở bài</h2>
+  <p class="small muted">Mỗi bài nên mở bằng một con số gây bất ngờ, rồi hỏi “vì sao?”. Bảng dưới gom các dẫn chứng có trong học liệu.</p>
+  <table class="small">
+    <tr><th style="width:17%">Con số</th><th>Nội dung</th><th style="width:11%">Dùng ở</th></tr>
+    <tr><td>66%</td><td>Người được hỏi từng dựa vào kết quả AI mà không kiểm tra (KPMG & ĐH Melbourne, 2025)</td><td>11·B1</td></tr>
+    <tr><td>1.300+</td><td>Vụ việc ở toà án có trích dẫn do AI bịa (tính đến 4/2026)</td><td>11·B1</td></tr>
+    <tr><td>25 triệu USD</td><td>Bị lừa sau cuộc gọi video với “sếp” do AI giả mạo (Arup, 2024)</td><td>11·B1, 10·B6</td></tr>
+    <tr><td>5,0 → 6,4 / 1.000</td><td>Ca ung thư vú phát hiện khi AI hỗ trợ bác sĩ; giảm 44,2% số lần đọc (Thuỵ Điển)</td><td>11·B1</td></tr>
+    <tr><td>415 → 945 TWh</td><td>Điện trung tâm dữ liệu 2024 → 2030 (IEA)</td><td>11·B2</td></tr>
+    <tr><td>34,7% / 0,8%</td><td>Tỉ lệ nhận diện sai: phụ nữ da sẫm / nam da sáng (Gender Shades, 2018)</td><td>11·B2</td></tr>
+    <tr><td>2,6 tỉ</td><td>Người chưa dùng Internet (ITU, 2024)</td><td>11·B2, 12·B6</td></tr>
+    <tr><td>15 triệu € · 30,5 triệu €</td><td>Ý phạt nhà phát triển chatbot (12/2024) · Hà Lan phạt thu ảnh mặt trái phép (9/2024)</td><td>11·B3</td></tr>
+    <tr><td>+48% / −17%</td><td>Chatbot thường: điểm luyện tập tăng, kiểm tra không AI giảm (PNAS, 2025)</td><td>11·B4</td></tr>
+    <tr><td>92% / 36%</td><td>Sinh viên Anh dùng AI / được trường hỗ trợ kĩ năng (HEPI, 2025)</td><td>11·B4</td></tr>
+    <tr><td>~100 tỉ USD</td><td>Giá trị cổ phiếu mất trong một ngày vì chatbot trả lời sai (2/2023)</td><td>11·B5</td></tr>
+    <tr><td>30 giờ</td><td>Người vô tội bị tạm giữ vì nhận diện khuôn mặt sai (Detroit, 2020)</td><td>11·B6</td></tr>
+    <tr><td>1,05 tỉ tấn</td><td>Thực phẩm lãng phí năm 2022 (UNEP, 2024)</td><td>11·B7</td></tr>
+    <tr><td>5,6 giây</td><td>Xe tự lái thử nghiệm thấy người đi bộ trước va chạm nhưng phân loại sai (Mĩ, 2018)</td><td>11·B8</td></tr>
+    <tr><td>~26.000 · ~470.000</td><td>Phụ huynh bị quy gian lận (Hà Lan) · khoản nợ tính tự động (Robodebt, Úc)</td><td>12·B1</td></tr>
+    <tr><td>~6 lần · 193</td><td>Tin sai lan nhanh hơn (Science, 2018) · quốc gia thông qua khuyến nghị UNESCO (2021)</td><td>12·B2</td></tr>
+    <tr><td>35 triệu € / 7%</td><td>Mức phạt tối đa Đạo luật AI châu Âu; Canada 2/2024 buộc hãng bay bồi thường vì chatbot</td><td>12·B3</td></tr>
+    <tr><td>&gt;80% · ≥30%</td><td>Dự án AI thất bại (RAND, 2024) · dự án AI tạo sinh bị bỏ sau thử nghiệm (Gartner)</td><td>12·B4</td></tr>
+    <tr><td>&gt;1/5 · 294</td><td>Ảnh mắt bị AI sàng lọc từ chối ở Thái Lan (2020) · bài báo bị rò rỉ dữ liệu (2023)</td><td>12·B5</td></tr>
+    <tr><td>62 triệu USD · 67%</td><td>Dự án AI ung thư dừng (2017) · ca nhiễm trùng huyết bị bỏ sót khi kiểm thử độc lập (2021)</td><td>12·B7</td></tr>
+  </table>
+  <p class="luu small">Nguyên tắc dùng số liệu: nói rõ <b>nguồn và năm</b>; với ca giả định (Đơn Nhanh, Lộ Trình, HTX Vạn Phúc, xã Tân Hoà…) phải nói rõ là <b>giả định</b> để học sinh không nhầm thành tin thật – chính là thực hành điều bài học dạy.</p>
+</section>
+
+<!-- ===================== TRANG 15 ===================== -->
+<section class="trang" data-n="15">
+  <h2>11. Năm tiết đầu: nguyên tắc chung và kịch bản giới thiệu tổng thể</h2>
+  <h3>11.1. Vì sao 5 tiết đầu quan trọng nhất?</h3>
+  <ul class="small">
+    <li>Ở <b>cả khối 11 và khối 12</b>, 5 tiết đầu = Bài 1 (2t) + Bài 2 (2t) + Bài 3 (1t): đây là <b>toàn bộ phần “nền thái độ”</b> (mạch A, B). Nếu học sinh chưa thấm phần này, các bài kĩ thuật – thiết kế phía sau chỉ còn là “học dùng công cụ”.</li>
+    <li>Các khung tư duy dạy ở 5 tiết đầu (4 điểm giữ tay lái, mức hậu quả, quyền dữ liệu, vòng đời, ma trận rủi ro) sẽ được <b>gọi lại</b> ở mọi bài sau như “công cụ kiểm tra”.</li>
+  </ul>
+  <h3>11.2. Nguyên tắc tổ chức</h3>
+  <ol class="small">
+    <li><b>Mở bằng câu hỏi, không mở bằng định nghĩa.</b> Dùng 6 câu hỏi lớn và số liệu thật để tạo tranh luận 3–5 phút.</li>
+    <li><b>Mỗi tiết một sản phẩm nhỏ</b> (phiếu, bảng, thư, biên bản) để HS mang vào hồ sơ học tập.</li>
+    <li><b>Thiết lập quy ước dùng AI ngay tiết 1</b>: dòng khai báo sử dụng AI, không nhập dữ liệu cá nhân, ba câu tự hỏi.</li>
+    <li><b>Phân tích sâu bằng ca:</b> mỗi bài có 1 ca thật + 1 ca giả định; HS điền vào khung (bảng 4 câu hỏi, ma trận…) chứ không chỉ nghe kể.</li>
+  </ol>
+  <h3>11.3. Kịch bản “Mở màn” – giới thiệu tổng thể (20 phút đầu của Tiết 1)</h3>
+  <p class="small muted">Dùng chung cho khối 11 và 12, đổi ví dụ cho hợp khối. Nếu nhà trường cho thêm một tiết riêng, kéo dài thành 45 phút và thêm phần “bù nền lớp 10” (trang 9).</p>
+  <table class="small">
+    <tr><th style="width:12%">Thời gian</th><th style="width:26%">Hoạt động</th><th>Nội dung, câu hỏi gợi ý</th></tr>
+    <tr><td>0 – 5'</td><td>Khởi động: “Em đã dùng AI vào việc gì tuần này?”</td><td>HS viết 1 việc lên giấy nhớ, GV phân thành 3 nhóm: <i>học tập · giải trí · việc thật có hậu quả</i>. Hỏi: việc nào nếu AI sai thì có hại?</td></tr>
+    <tr><td>5 – 10'</td><td>Câu chốt ba năm</td><td>Trình chiếu “Máy gợi ý · Người quyết định · Người chịu trách nhiệm”. Nêu ba bậc: lớp 10 dùng đúng → lớp 11 phân tích, thiết kế → lớp 12 quyết định, chịu trách nhiệm. Chỉ cho HS biết năm nay mình ở bậc nào.</td></tr>
+    <tr><td>10 – 15'</td><td>Bản đồ 4 mạch và các bài trong năm</td><td>Mở sơ đồ tư duy tổng hợp (tab “Theo khối”). Giới thiệu A – giữ tay lái, B – giữ chuẩn mực, C – dùng đúng việc, D – nghĩ như người thiết kế. Nói trước sản phẩm cuối năm (11: sơ đồ luồng hệ thống; 12: hồ sơ dự án lá lúa).</td></tr>
+    <tr><td>15 – 20'</td><td>Quy ước lớp học với AI</td><td>Phát thẻ “Ba câu tự hỏi”; thống nhất dòng khai báo: <i>“Công cụ: … · AI làm phần: … · Em tự làm phần: … · Em kiểm chứng bằng: …”</i>. Chọn 1 câu hỏi lớn để cả lớp trả lời lại vào cuối học kì.</td></tr>
+  </table>
+  <h3>11.4. Sáu câu hỏi lớn dùng để mở và khép chương trình</h3>
+  <ol class="small">
+    <li>AI có thay thế con người không? → AI thay thế từng việc, không thay thế trách nhiệm.</li>
+    <li>Khi nào thì tin được AI? → Chỉ tin điều đã kiểm chứng; hậu quả càng lớn, kiểm chứng càng chặt.</li>
+    <li>Dùng AI làm bài có phải gian lận? → Ranh giới: ai là người suy nghĩ? Khai báo phần AI hỗ trợ.</li>
+    <li>Dữ liệu của em đáng giá thế nào? → Em là chủ của dữ liệu về mình; đã đưa lên mạng thì khó lấy về.</li>
+    <li>AI tốt hay xấu? → AI không có đạo đức, người làm và người dùng thì có.</li>
+    <li>Em cần chuẩn bị gì? → Năng lực không lỗi thời: đặt câu hỏi, tư duy hệ thống, kiểm chứng, hợp tác, tự học.</li>
+  </ol>
+</section>
+
+<!-- ===================== TRANG 16 ===================== -->
+<section class="trang" data-n="16">
+  <h2>12. Khối 11 – Kế hoạch 5 tiết đầu</h2>
+  <p class="small"><b>Trục xuyên suốt 5 tiết:</b> <i>“AI giúp ta giỏi hơn – nhưng ai giữ tay lái, có ích cho ai, và dữ liệu của ai?”</i></p>
+  <table class="small">
+    <tr><th style="width:11%">Tiết</th><th style="width:30%">Nội dung</th><th>Phân tích sâu vào</th><th style="width:20%">Sản phẩm</th></tr>
+    <tr><td><b>Tiết 1</b><br>Bài 1 (1/2)</td><td>Mở màn 20' (trang 15) + Vì sao phải giữ kiểm soát? Hai hồ sơ H1 – H2.</td><td><b>So sánh H1 và H2 bằng câu hỏi:</b> AI giống nhau ở chỗ nào, khác nhau ở chỗ nào? Ai giữ bước kiểm tra? Kết luận: bị phạt vì <i>bỏ bước kiểm tra</i>, không phải vì dùng AI. Khái niệm <b>ảo giác AI</b>.</td><td>Phiếu so sánh H1/H2</td></tr>
+    <tr><td><b>Tiết 2</b><br>Bài 1 (2/2)</td><td>3 mức hậu quả · quy trình 6 bước · 4 điểm giữ tay lái · khi nào KHÔNG dùng AI.</td><td>(1) Xếp 3 ví dụ “dịch bằng AI” vào mức thấp/vừa/cao. (2) Vì sao bước 2 “có nên dùng AI?” đứng trước. (3) <b>Vì sao hỏi lại AI không phải kiểm chứng</b> (máy vẫn trả lời “có”). (4) Tình huống nấm lạ, đau ngực nửa đêm, tờ thuốc mất chữ “không”.</td><td>Sơ đồ quy trình 6 bước cho một việc thật của HS</td></tr>
+    <tr><td><b>Tiết 3</b><br>Bài 2 (1/2)</td><td>AI có ích cho xã hội; 4 điều kiện lâu dài; lăng kính Bền vững.</td><td>(1) “Tiện lợi một lần” khác “lợi ích lâu dài”: hết thí điểm ai trả tiền, ai cập nhật? (2) <b>Nghịch lí hiệu quả</b>: mỗi lượt tốn ít điện hơn nhưng tổng điện vẫn tăng. (3) AI chạy trên điện thoại hay máy chủ, có cần mạng?</td><td>Bảng 4 điều kiện cho 1 ứng dụng (VD nhận diện sâu hại lúa)</td></tr>
+    <tr><td><b>Tiết 4</b><br>Bài 2 (2/2)</td><td>Lăng kính Công bằng; ra quyết định có căn cứ; hội đồng xét nhân rộng.</td><td>(1) <b>Con số chung che nhóm bị bỏ lại</b>: ca xã Tân Hoà 1/3 → 60% và 15%. (2) Dữ liệu đại diện (Gender Shades). (3) “Miễn phí chưa chắc công bằng”. (4) Đóng vai hội đồng: mỗi nhận định kèm dữ kiện; chưa biết thì ghi “chưa đủ căn cứ”.</td><td>Biên bản hội đồng: ngay / có điều kiện / chưa</td></tr>
+    <tr><td><b>Tiết 5</b><br>Bài 3</td><td>Quyền dữ liệu: 3 khâu, 6 nhóm quyền, rủi ro và sự cố, 5 bước xử lí.</td><td>(1) Dữ liệu đưa vào AI đi xa hơn em nghĩ (Samsung). (2) <b>Ghép tình huống với quyền</b> (6 ca). (3) Phân biệt rủi ro ≠ sự cố và 4 nhóm NT/RT/AT/PL. (4) Bắt lỗi chatbot giải thích luật: thiếu ý, bịa ý.</td><td>Thẻ “Quyền của em” + 5 bước khi gặp sự cố</td></tr>
+  </table>
+  <h3>Ba vấn đề cần “đóng đinh” sau 5 tiết (kiểm tra nhanh cuối tiết 5)</h3>
+  <ol class="small">
+    <li>Nêu đúng <b>4 điểm giữ tay lái</b> và chỉ ra điểm nào bị bỏ trong một ca cho trước.</li>
+    <li>Giải thích vì sao <b>một con số trung bình/tổng</b> có thể che giấu bất công – và cách khắc phục (tách theo nhóm).</li>
+    <li>Gọi đúng <b>quyền dữ liệu</b> cho một tình huống và phân biệt được rủi ro với sự cố.</li>
+  </ol>
+  <div class="luu small"><b>Lưu ý sư phạm:</b> Tiết 1–2 thường bị “kể chuyện” quá nhiều. Hãy để HS tự điền bảng H1/H2 trước khi GV kết luận. Tiết 5 chỉ có 1 tiết nên dùng hoạt động ghép thẻ (tình huống ↔ quyền) thay vì giảng 6 nhóm quyền.</div>
+  <p class="small"><b>Liên kết với phần sau:</b> 4 điểm giữ tay lái → dùng lại ở Bài 4 (người học giữ quyền gì), Bài 5 (kiểm soát ảo giác), Bài 7–8 (điểm kiểm soát con người trong sơ đồ). Quyền dữ liệu → dùng lại ở Bài 4 (N4), Bài 7 (dữ liệu không cần thì không thu), Bài 8 (khuôn mặt, điểm số).</p>
+</section>
+
+<!-- ===================== TRANG 17 ===================== -->
+<section class="trang" data-n="17">
+  <h2>13. Khối 12 – Kế hoạch 5 tiết đầu</h2>
+  <p class="small"><b>Trục xuyên suốt 5 tiết:</b> <i>“Máy có thể gợi ý. Ai quyết định, ai chịu trách nhiệm, và rủi ro đến mức nào thì phải dừng?”</i> Học sinh lớp 12 sắp trưởng thành về mặt pháp lí: nhấn vào <b>vai công dân</b> và <b>trách nhiệm giải trình</b>.</p>
+  <table class="small">
+    <tr><th style="width:11%">Tiết</th><th style="width:28%">Nội dung</th><th>Phân tích sâu vào</th><th style="width:20%">Sản phẩm</th></tr>
+    <tr><td><b>Tiết 1</b><br>Bài 1 (1/2)</td><td>Mở màn 20' + “Khi không ai giữ tay lái”: Hà Lan, Robodebt, ca “Lộ Trình”.</td><td>(1) Tìm <b>điểm chung</b> của các vụ: có hiệu lực ngay, không ai xem lại, khó khiếu nại. (2) Giới thiệu vòng đời 8 giai đoạn; cho nhóm định vị lỗ hổng của ca Lộ Trình ở giai đoạn nào (triển khai: gửi thẳng phụ huynh).</td><td>Sơ đồ vòng đời có đánh dấu lỗ hổng</td></tr>
+    <tr><td><b>Tiết 2</b><br>Bài 1 (2/2)</td><td>4 câu hỏi mỗi giai đoạn; các vai theo luật; AI gợi ý hay quyết định; giải trình.</td><td>(1) Điền bảng 8 × 4: <b>ô trống là lỗ hổng</b>; trách nhiệm ghi chức danh, không ghi “hệ thống”. (2) Tranh luận: việc nào cho AI tự quyết, đổi lại mất gì? (3) So sánh thư “Do hệ thống tự xếp…” với thư đạt chuẩn.</td><td>Thư giải trình gửi phụ huynh em Ngân</td></tr>
+    <tr><td><b>Tiết 3</b><br>Bài 2 (1/2)</td><td>Vì sao cần đạo đức AI; 6 nguyên tắc làm ra AI; rà soát “Chấm Nhanh”.</td><td>(1) Ví dụ/phản ví dụ camera thư viện → gọi tên nguyên tắc. (2) <b>“Sai lệch trung bình 0,6 điểm”</b> chưa đủ kết luận công bằng: cần số liệu theo nhóm, công khai cách chấm, người chịu trách nhiệm (nối với 11·B2). (3) Kết luận: chưa dùng cho bài kiểm tra giữa kì.</td><td>Phiếu rà soát 6 nguyên tắc</td></tr>
+    <tr><td><b>Tiết 4</b><br>Bài 2 (2/2)</td><td>4 ý trách nhiệm công dân; kiểm chứng trước khi chia sẻ; bộ khuyến nghị của lớp.</td><td>(1) “Chỉ chuyển tiếp” cũng là góp phần gây hại. (2) Thực hành kiểm chứng một ảnh lan truyền theo 4 bước, kết luận 3 mức. (3) Vì sao hỏi chatbot “ảnh này có phải AI tạo?” không phải bằng chứng duy nhất.</td><td>Bộ khuyến nghị (≤ 20 chữ/khuyến nghị)</td></tr>
+    <tr><td><b>Tiết 5</b><br>Bài 3</td><td>Ma trận rủi ro; các bên trong hệ sinh thái; góp ý quy định AI của trường.</td><td>(1) Chấm Khả năng × Hậu quả cho 4 tình huống; đề xuất cách hạ mức. (2) <b>“Không thể nói chatbot tự nói”</b> (Canada 2024). (3) Ca trợ lí tuyển sinh: chia trách nhiệm theo vai. (4) HS có quyền góp ý chính sách.</td><td>Phiếu góp ý 1 điều khoản quy định dùng AI của trường</td></tr>
+  </table>
+  <h3>Ba vấn đề cần “đóng đinh” sau 5 tiết</h3>
+  <ol class="small">
+    <li>Với một hệ thống bất kì, trả lời được <b>4 câu hỏi</b>: ai dừng/sửa · ai chịu · phản đối ở đâu · dừng thì làm gì.</li>
+    <li>Phân biệt <b>nguyên tắc cho người làm ra AI</b> (6) và <b>trách nhiệm của người dùng AI</b> (4).</li>
+    <li>Chấm được điểm rủi ro, xếp mức và nêu <b>hành động tương ứng</b> (tự kiểm soát · xin phép · dừng, báo cáo).</li>
+  </ol>
+  <div class="luu small"><b>Lưu ý sư phạm:</b> Lớp 12 có áp lực thi, nên gắn sản phẩm với tình huống sát đời HS (xếp nhóm học, chấm bài, tuyển sinh). Tránh kết luận pháp lí thay cơ quan có thẩm quyền; giữ cách nói “có nguy cơ”. Khuyến nghị UNESCO là quốc tế, <b>không phải luật bắt buộc</b>.</div>
+  <p class="small"><b>Liên kết với phần sau:</b> ma trận rủi ro → tiêu chí “An toàn” ở Bài 4, “Rủi ro” ở Bài 6; vòng đời + vai trách nhiệm → RACI ở Bài 7; “ai đặt trọng số, người đó quyết định” nối thẳng với “máy gợi ý, người quyết định”.</p>
+</section>
+
+<!-- ===================== TRANG 18 ===================== -->
+<section class="trang" data-n="18">
+  <h2>14. Khối 11 – Các bài còn lại (Tiết 6 → 12)</h2>
+  <p class="small">Chuyển từ “thái độ” sang “kĩ thuật và thiết kế”. Câu hỏi dẫn: <i>“Hỏi đúng cách, hiểu đúng máy, và thiết kế một hệ thống có người kiểm soát.”</i></p>
+  <table class="small">
+    <tr><th style="width:10%">Tiết</th><th style="width:20%">Bài</th><th>Vấn đề trọng tâm cần phân tích</th><th style="width:22%">Lỗi HS hay mắc</th></tr>
+    <tr><td>6</td><td><b>B4.</b> Thiết kế tính năng AI hỗ trợ học tập</td><td>Bằng chứng PNAS: điểm luyện tập tăng nhưng năng lực thật giảm. 5 khâu học, 5 nguyên tắc N1–N5. Thử gia sư AI “không đưa đáp án” rồi năn nỉ để thấy câu lệnh chưa đủ → nguyên tắc phải nằm trong thiết kế.</td><td>Thiết kế tính năng làm thay HS; quên bảo vệ dữ liệu bài làm, điểm số.</td></tr>
+    <tr><td>7 – 8</td><td><b>B5.</b> Prompt nâng cao và công nghệ AI cơ bản</td><td>T7: ràng buộc định dạng + chia nhỏ nhiệm vụ + kĩ thuật bổ trợ (thực hành viết lại prompt “lịch ôn”). T8: 4 công nghệ (Vào – Xử lí – Ra), chẩn đoán 3 loại lỗi qua 2 ca, kiểm soát ảo giác.</td><td>Nghĩ prompt càng dài càng tốt; tin nguồn chatbot đưa mà không mở ra xem.</td></tr>
+    <tr><td>9</td><td><b>B6.</b> Mạng nơ-ron, phân cụm, phân lớp</td><td>Bí kíp “có nhãn – chưa nhãn – rất nhiều dữ liệu”. Phân loại 5 ứng dụng thật. Ca Detroit: kết quả phân loại ảnh hưởng con người → kiểm chứng.</td><td>Nhầm phân lớp với phân cụm; nghĩ mạng nơ-ron “hiểu” như người.</td></tr>
+    <tr><td>10</td><td><b>B7.</b> Thiết kế tổng thể hệ thống AI</td><td>4 bước thiết kế qua ca suất ăn căng tin; vòng khép kín và cập nhật định kì; 3 câu hỏi kiểm tra; dữ liệu không cần thì không thu. Nhóm chọn 1 trong 5 đề tài luyện tập.</td><td>Bắt đầu bằng “dùng công nghệ gì”; thiếu phản hồi nên vòng không khép.</td></tr>
+    <tr><td>11 – 12</td><td><b>B8.</b> Vận hành và liên kết các thành phần</td><td>T11: chuỗi 4 thành phần, lỗi lan theo chuỗi (camera bụi), dữ liệu lạ chuyển cho người. T12: nhóm vẽ sơ đồ luồng cho hệ thống đã thiết kế ở T10 → trình bày, phản biện chéo.</td><td>Sơ đồ thiếu mũi tên hướng dữ liệu, thiếu điểm kiểm soát con người.</td></tr>
+  </table>
+  <h3>Sản phẩm cuối học phần khối 11 (gợi ý đánh giá)</h3>
+  <p class="small"><b>Hồ sơ thiết kế một hệ thống AI cho trường em</b>, gồm: (1) tuyên bố mục tiêu có tiêu chí đo được; (2) sơ đồ 4 bước + vòng khép kín; (3) sơ đồ luồng vận hành có điểm kiểm soát con người; (4) phân tích bền vững – công bằng (Bài 2); (5) ghi chú quyền dữ liệu, cách xin phép (Bài 3); (6) khai báo sử dụng AI.</p>
+  <table class="small">
+    <tr><th>Tiêu chí đánh giá</th><th>Gắn với bài</th></tr>
+    <tr><td>Mục tiêu rõ, người dùng thật, tiêu chí đo được</td><td>B7</td></tr>
+    <tr><td>Luồng đủ 4 thành phần, có phản hồi, có xử lí dữ liệu lạ</td><td>B8</td></tr>
+    <tr><td>Có ít nhất 2 điểm con người kiểm soát, đúng vị trí</td><td>B1, B4</td></tr>
+    <tr><td>Xét được nhóm có thể bị bỏ lại và chi phí duy trì</td><td>B2</td></tr>
+    <tr><td>Chỉ thu dữ liệu cần thiết, nêu rõ ai được xem</td><td>B3</td></tr>
+    <tr><td>Chọn đúng loại kĩ thuật AI và giải thích được</td><td>B5, B6</td></tr>
+  </table>
+</section>
+
+<!-- ===================== TRANG 19 ===================== -->
+<section class="trang" data-n="19">
+  <h2>15. Khối 12 – Các bài còn lại (Tiết 6 → 12)</h2>
+  <p class="small">Toàn bộ 7 tiết đi theo <b>một dự án xuyên suốt</b>: hệ thống phát hiện sớm bệnh đạo ôn trên lá lúa cho HTX Vạn Phúc (giả lập). Câu hỏi dẫn: <i>“Ý tưởng nào, công cụ nào, vận hành thế nào, ai làm gì – và ai quyết định?”</i></p>
+  <table class="small">
+    <tr><th style="width:10%">Tiết</th><th style="width:20%">Bài</th><th>Vấn đề trọng tâm cần phân tích</th><th style="width:22%">Lỗi HS hay mắc</th></tr>
+    <tr><td>6 – 7</td><td><b>B4.</b> Lựa chọn ý tưởng công cụ AI</td><td>T6: phân tích “đơn đặt hàng”, người dùng thật (bà Năm, anh Tài, chị Hạnh), ràng buộc; viết ý tưởng 6 dòng. T7: ma trận trọng số; <b>an toàn = 0 thì loại</b>; thử đổi trọng số công bằng → thấy “ai đặt trọng số, người đó quyết định”.</td><td>Chọn ý tưởng “xịn” nhất (chatbot) mà bỏ qua người dùng không có smartphone, không có mạng.</td></tr>
+    <tr><td>8 – 9</td><td><b>B5.</b> Công cụ phát triển và đánh giá hiệu quả</td><td>T8: so sánh 4 công cụ, chọn theo loại dữ liệu và điều kiện (không mạng). Nếu có phòng máy: huấn luyện thử mô hình ảnh lá trên Teachable Machine. T9: vòng đánh giá, tách dữ liệu kiểm thử, hai loại sai (bỏ sót / báo nhầm), lập kế hoạch đánh giá 6 dòng.</td><td>Kiểm tra bằng chính ảnh đã huấn luyện; chỉ nhìn “độ chính xác chung”; tự đặt ngưỡng thay người dùng.</td></tr>
+    <tr><td>10</td><td><b>B6.</b> Lựa chọn phương án vận hành</td><td>Cùng một mô hình, 3 phương án PA1/PA2/PA3; 5 câu hỏi; ma trận 6 tiêu chí; điều kiện loại (PA3); thử đổi trọng số; giải trình 3 lí do + nhược điểm + điều kiện + dự phòng.</td><td>Dùng lí do “nổi tiếng”, “dễ dùng”; không nêu nhược điểm của phương án mình chọn.</td></tr>
+    <tr><td>11 – 12</td><td><b>B7.</b> Vai trò và hợp tác</td><td>T11: 5 vai, luồng bàn giao có vòng phản hồi, vì sao kiểm thử phải độc lập. T12: mô phỏng sự cố nghiệm thu (đốm nhỏ bị nhận nhầm là đạo ôn) → tìm nguyên nhân theo luồng, phân công sửa, lập ma trận RACI (mỗi việc một chữ A).</td><td>Đổ lỗi cho một vai (thường là “lập trình viên”); để nhiều chữ A hoặc không có chữ A.</td></tr>
+  </table>
+  <h3>Sản phẩm cuối học phần khối 12: “Hồ sơ dự án lá lúa”</h3>
+  <ol class="small">
+    <li>Bản đề xuất ý tưởng: 3 lí do gắn tiêu chí · 1 điểm yếu và cách bù · ý tưởng để giai đoạn sau (B4).</li>
+    <li>Kế hoạch đánh giá 6 dòng + bảng kết quả thử (B5).</li>
+    <li>Ma trận phương án vận hành + giải trình lựa chọn (B6).</li>
+    <li>Ma trận RACI + biên bản xử lí một sự cố (B7).</li>
+    <li>Phụ lục trách nhiệm: bảng vòng đời 8 × 4 cho chính hệ thống này (B1) và chấm rủi ro (B3).</li>
+  </ol>
+  <div class="chot small">★ Điểm khép lại của cả chương trình: trong mọi bảng, ma trận của học sinh, luôn có một dòng <b>“Ai quyết định?”</b> và câu trả lời là <b>một con người cụ thể</b> (HTX, cán bộ khuyến nông, người chịu trách nhiệm chính) – không phải “hệ thống”, không phải “nhóm em”.</div>
+  <p class="small"><b>Gợi ý phân bổ nếu thiếu thời gian:</b> gộp T8 – T9 thành 1 tiết lí thuyết + giao kế hoạch đánh giá về nhà; dành thời gian cho T12 (sự cố + RACI) vì đây là phần tổng hợp trách nhiệm của cả năm.</p>
+</section>
+
+<!-- ===================== TRANG 20 ===================== -->
+<section class="trang" data-n="20">
+  <h2>16. Tổng kết cho giáo viên</h2>
+  <h3>16.1. Sợi chỉ xuyên suốt 10 → 11 → 12</h3>
+  <table class="small">
+    <tr><th>Câu hỏi</th><th>Lớp 10 trả lời bằng</th><th>Lớp 11 trả lời bằng</th><th>Lớp 12 trả lời bằng</th></tr>
+    <tr><td>Ai kiểm soát?</td><td>3 vai</td><td>4 điểm giữ tay lái</td><td>Vòng đời 8 × 4, RACI</td></tr>
+    <tr><td>Khi nào phải chặt hơn?</td><td>Rủi ro 3 cấp</td><td>3 mức hậu quả</td><td>Ma trận Khả năng × Hậu quả</td></tr>
+    <tr><td>Đúng/sai thế nào?</td><td>3 vòng tròn</td><td>6 nhóm quyền dữ liệu</td><td>6 nguyên tắc + 4 trách nhiệm</td></tr>
+    <tr><td>Dùng AI gì?</td><td>Tạo sinh/phân loại/dự đoán</td><td>Phân lớp/phân cụm/nơ-ron</td><td>Công cụ phát triển, đánh giá</td></tr>
+    <tr><td>Thiết kế thế nào?</td><td>Mục tiêu + 5 thành phần</td><td>4 bước + vòng khép kín + chuỗi</td><td>Ma trận trọng số + phương án + hợp tác</td></tr>
+  </table>
+  <h3>16.2. Những hiểu sai thường gặp cần chủ động xử lí</h3>
+  <ul class="small">
+    <li><b>“Hỏi lại AI là kiểm chứng.”</b> → Không. Kiểm chứng phải độc lập: nguồn chính thức, người có chuyên môn.</li>
+    <li><b>“Dùng AI là gian lận”</b> hoặc <b>“dùng thoải mái”</b>. → Ranh giới: ai là người suy nghĩ, có khai báo không.</li>
+    <li><b>“Trung bình tốt là công bằng.”</b> → Phải tách theo nhóm người.</li>
+    <li><b>“Độ chính xác cao là dùng được.”</b> → Phải đo bằng dữ liệu chưa học, trong điều kiện thật, và xét loại sai nào nặng hơn.</li>
+    <li><b>“Hệ thống tự quyết, không ai chịu.”</b> → Dùng AI không chuyển giao trách nhiệm; trách nhiệm ghi bằng chức danh.</li>
+    <li><b>“Vấn đề nào cũng nên dùng AI.”</b> → Có cách đơn giản hơn thì làm cách đó.</li>
+    <li><b>“Kết luận ngay là vi phạm pháp luật.”</b> → Nói “có nguy cơ”; kết luận là việc của cơ quan có thẩm quyền.</li>
+  </ul>
+  <h3>16.3. Danh mục kiểm tra cho mỗi tiết dạy</h3>
+  <table class="small">
+    <tr><th style="width:6%">✓</th><th>Câu hỏi tự kiểm của GV</th></tr>
+    <tr><td>☐</td><td>Tiết học có mở bằng một câu hỏi/con số thật, có nêu nguồn và năm?</td></tr>
+    <tr><td>☐</td><td>Ca giả định đã được nói rõ là giả định?</td></tr>
+    <tr><td>☐</td><td>HS có tự điền vào một khung tư duy (bảng, ma trận, sơ đồ) chứ không chỉ nghe?</td></tr>
+    <tr><td>☐</td><td>Có ít nhất một chỗ HS phải chỉ ra “điểm kiểm soát của con người”?</td></tr>
+    <tr><td>☐</td><td>Có nhắc quy ước dữ liệu: không nhập tên thật, ảnh, điểm số của người khác?</td></tr>
+    <tr><td>☐</td><td>Sản phẩm của HS có dòng khai báo sử dụng AI?</td></tr>
+    <tr><td>☐</td><td>Cuối tiết, HS nói lại được <b>câu chốt</b> của bài bằng lời của mình?</td></tr>
+  </table>
+  <h3>16.4. Thay đổi thói quen – thước đo thật của chương trình</h3>
+  <p class="small">Hỏi AI để lấy đáp án → <b>hỏi để hiểu, rồi tự làm và tự kiểm chứng</b> · “AI nói vậy mà” → <b>“Nguồn nào? Đã đối chiếu chưa?”</b> · Thấy ảnh, nghe giọng quen là tin → <b>dừng – kiểm tra nguồn – xác minh</b> · Dán mọi thứ vào chatbot → <b>không nhập dữ liệu cá nhân, của người khác, đề kiểm tra</b> · Sợ hoặc mặc kệ AI → <b>giao việc rõ ràng, kiểm tra, chịu trách nhiệm</b> · Chỉ là người dùng → <b>nhìn vấn đề quanh mình: AI giúp khâu nào, ai lợi, ai chịu rủi ro?</b></p>
+  <div class="motto" style="font-size:13pt;margin-top:10px">Máy gợi ý · Người quyết định · Người chịu trách nhiệm</div>
+</section>
+
+</body>
+</html>

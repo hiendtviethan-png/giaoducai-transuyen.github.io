@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hộp công cụ dạy học AI</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.tabbar{display:flex;gap:6px;overflow-x:auto;padding:6px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow)}
+.tabbar a{white-space:nowrap;text-decoration:none;color:var(--muted);font:600 14px/1 var(--f-body);padding:11px 14px;border-radius:10px}
+.tabbar a:hover{color:var(--fg);background:var(--surface-2)}
+.tabbar a[aria-current="true"]{background:var(--brand);color:var(--on-brand)}
+.panel{margin-top:18px}
+.panel > .card{padding:24px}
+.panel h2{margin-bottom:4px}
+.lead{color:var(--muted);margin:0 0 18px}
+label.f{display:flex;flex-direction:column;gap:6px;font:600 13.5px/1.3 var(--f-body);min-width:0}
+label.f small{font-weight:400;color:var(--muted)}
+input[type=text],input[type=number],textarea,select{font:400 15px/1.5 var(--f-body);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb, var(--blue) 20%, transparent)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+@media (max-width:860px){.two{grid-template-columns:1fr}}
+/* đồng hồ */
+.clock{font:600 clamp(72px,16vw,180px)/1 var(--f-display);text-align:center;font-variant-numeric:tabular-nums;letter-spacing:.02em;margin:10px 0 6px}
+.clock.done{color:#D9381E}
+.bar{height:12px;border-radius:999px;background:var(--surface-2);overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--brand),var(--blue));transform-origin:left;transition:transform .25s linear}
+.clock-label{text-align:center;color:var(--muted);min-height:1.5em}
+/* gọi tên */
+.pick{font:600 clamp(34px,6vw,64px)/1.15 var(--f-display);text-align:center;padding:26px 10px;border-radius:16px;background:var(--surface-2);min-height:120px;display:grid;place-items:center;overflow-wrap:anywhere}
+.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:10px;margin-top:14px}
+.group{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}
+.group b{color:var(--brand)}
+.group ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+/* prompt */
+.out{white-space:pre-wrap;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-height:120px;font-size:15px}
+.checks{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:4px;font-size:14px}
+.checks li::before{content:"○";margin-right:8px;color:var(--muted)}
+.checks li.ok::before{content:"●";color:var(--ok)}
+.warnline{color:#C2410C;font-size:14px;margin-top:8px}
+.ex-head{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
+.ex-head h2{margin:0}
+.grades{display:flex;gap:6px;flex-wrap:wrap}
+.grades button{appearance:none;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:600 14px/1 var(--f-body);padding:10px 16px;border-radius:999px;cursor:pointer}
+.grades button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.ex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
+.ex{border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:16px;display:flex;flex-direction:column;gap:10px}
+.ex .tag{align-self:flex-start;font:700 12px/1 var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--brand);background:color-mix(in srgb, var(--brand) 12%, var(--surface));padding:6px 10px;border-radius:999px}
+.ex h3{margin:0;font-size:17px;line-height:1.35}
+.ex .bad,.ex .good{border-radius:10px;padding:10px 12px;font-size:14.5px;line-height:1.55}
+.ex .bad{background:color-mix(in srgb, #D9381E 8%, var(--surface));border-left:4px solid #D9381E}
+.ex .good{background:color-mix(in srgb, var(--brand) 9%, var(--surface));border-left:4px solid var(--brand)}
+.ex .lbl{display:block;font:700 12.5px/1.2 var(--f-body);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.ex .bad .lbl{color:#B42318} .ex .good .lbl{color:var(--brand)}
+.ex .bad q{font-style:italic;quotes:"“" "”"}
+.ex .good p{margin:0 0 4px}
+.ex ul{margin:0;padding-left:18px;font-size:14.5px;line-height:1.55}
+.ex .btn{align-self:flex-start;margin-top:auto}
+.tips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin-top:6px}
+.tips div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg);font-size:14.5px;line-height:1.55}
+.tips div b:first-child{display:block;color:var(--brand);font-size:15.5px;margin-bottom:4px}
+.follow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.follow span{border:1px dashed var(--line);border-radius:999px;padding:7px 12px;font-size:14px;background:var(--surface-2)}
+</style>
+<script src="assets/chi-xem.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Trang chủ">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="var(--brand)"/><g stroke="var(--on-brand)" stroke-width="1.8" fill="none"><path d="M9 11l8 6 8-6M9 23l8-6 8 6"/></g><g fill="var(--on-brand)"><circle cx="9" cy="11" r="2.6"/><circle cx="9" cy="23" r="2.6"/><circle cx="17" cy="17" r="3"/><circle cx="25" cy="11" r="2.6"/><circle cx="25" cy="23" r="2.6"/></g></svg>
+      <span>Giáo dục AI THPT<small>Kho học liệu lớp 10 · 11 · 12</small></span>
+    </a>
+    <nav class="nav" aria-label="Điều hướng chính">
+      <a href="index.html">Trang chủ</a>
+      <a href="so-do-tu-duy.html">Sơ đồ<span class="nl"> tư duy</span></a>
+      <a href="tai-lieu.html">Tài liệu<span class="nl"> bài giảng</span></a>
+      <a href="bai-tap.html">Bài tập</a>
+      <a href="tro-choi.html">Trò chơi</a>
+      <a href="cong-cu.html" aria-current="page">Công cụ</a>
+      <a href="huong-dan.html">Hướng dẫn</a>
+    </nav>
+  </div>
+</header>
+
+<main class="section">
+  <div class="wrap">
+    <p class="eyebrow">Hộp công cụ dạy học</p>
+    <h1 style="font-size:clamp(23px,3vw,30px);margin:4px 0 16px">Công cụ dùng ngay trong giờ học</h1>
+    <nav class="tabbar" id="tabbar" aria-label="Chọn công cụ">
+      <a href="#dong-ho">Đồng hồ hoạt động</a>
+      <a href="#goi-ten">Gọi tên &amp; chia nhóm</a>
+      <a href="#prompt">Tạo prompt 5 thành phần</a>
+    </nav>
+
+    <!-- 1. ĐỒNG HỒ -->
+    <section class="panel" id="p-dong-ho">
+      <div class="card">
+        <h2>Đồng hồ hoạt động</h2>
+        <p class="lead">Chọn thời lượng có sẵn hoặc tự nhập. Hết giờ có chuông (bấm Bắt đầu một lần để trình duyệt cho phát âm thanh).</p>
+        <div class="row" id="presets"></div>
+        <div class="row" style="margin-top:12px">
+          <label class="f" style="width:110px">Phút<input id="tMin" type="number" min="0" max="180" value="2"></label>
+          <label class="f" style="width:110px">Giây<input id="tSec" type="number" min="0" max="59" value="0"></label>
+          <label class="f" style="flex:1 1 240px">Tên hoạt động <small>(hiện dưới đồng hồ)</small><input id="tLabel" type="text" placeholder="Ví dụ: Thảo luận nhóm – Phiếu 10.2.2"></label>
+        </div>
+        <div class="clock" id="clock" aria-live="off">02:00</div>
+        <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+        <p class="clock-label" id="clockLabel"></p>
+        <div class="row" style="justify-content:center;margin-top:8px">
+          <button class="btn btn-brand" id="tStart" type="button">Bắt đầu</button>
+          <button class="btn btn-outline" id="tReset" type="button">Đặt lại</button>
+          <button class="btn btn-outline" id="tPlus" type="button">+1 phút</button>
+          <button class="btn btn-outline" id="tFull" type="button">Toàn màn hình</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. GỌI TÊN -->
+    <section class="panel" id="p-goi-ten" hidden>
+      <div class="card two">
+        <div>
+          <h2>Gọi tên và chia nhóm</h2>
+          <p class="lead">Dán danh sách lớp, mỗi dòng một tên. Danh sách chỉ lưu trong trình duyệt của máy này, không gửi đi đâu.</p>
+          <label class="f">Danh sách học sinh <small id="nameCount"></small><textarea id="names" rows="12" placeholder="Mỗi dòng một tên"></textarea></label>
+          <div class="row" style="margin-top:10px">
+            <button class="btn btn-outline" id="nSample" type="button">Điền danh sách mẫu</button>
+            <button class="btn btn-outline" id="nClear" type="button">Xoá danh sách</button>
+          </div>
+        </div>
+        <div>
+          <div class="pick" id="pick" aria-live="polite">Bấm “Gọi tên”</div>
+          <div class="row" style="margin-top:12px">
+            <button class="btn btn-brand" id="nPick" type="button">Gọi tên</button>
+            <button class="btn btn-outline" id="nReset" type="button">Gọi lại từ đầu</button>
+            <span class="muted" id="pickLeft" style="font-size:14px"></span>
+          </div>
+          <div class="row" style="margin-top:18px">
+            <label class="f" style="width:150px">Chia thành<select id="gMode"><option value="n">số nhóm</option><option value="s">nhóm có số người</option></select></label>
+            <label class="f" style="width:110px">Số<input id="gNum" type="number" min="1" max="40" value="6"></label>
+            <button class="btn btn-brand" id="gGo" type="button" style="align-self:flex-end">Chia nhóm</button>
+          </div>
+          <div class="groups" id="groups"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROMPT -->
+    <section class="panel" id="p-prompt" hidden>
+      <div class="card two">
+        <div>
+          <h2>Tạo câu lệnh (prompt) 5 thành phần</h2>
+          <p class="lead">Điền từng ô. Câu lệnh bên phải tự ghép lại và đánh dấu thành phần còn thiếu. Dùng tên giả (Minh, lớp 10A), không ghi thông tin cá nhân thật.</p>
+          <div style="display:grid;gap:12px">
+            <label class="f">1. Mục tiêu <small>Em muốn đạt được gì?</small><input id="pMuc" type="text" placeholder="Lên kế hoạch buổi sinh hoạt lớp"></label>
+            <label class="f">2. Bối cảnh <small>Đối tượng, vai trò, hoàn cảnh</small><input id="pBoi" type="text" placeholder="Em là trưởng ban tổ chức, cho lớp 10A"></label>
+            <label class="f">3. Nhiệm vụ <small>AI cần làm việc gì?</small><input id="pNhi" type="text" placeholder="Đề xuất các hoạt động và phân thời gian"></label>
+            <label class="f">4. Yêu cầu đầu ra <small>Định dạng, độ dài</small><input id="pDau" type="text" placeholder="Bảng 3 cột: Thời gian | Hoạt động | Người phụ trách"></label>
+            <label class="f">5. Giới hạn <small>Thời lượng, ngân sách, điều không được làm</small><input id="pGio" type="text" placeholder="Tổng 45 phút; nếu thiếu thông tin thì ghi “chưa rõ”, không tự đoán"></label>
+          </div>
+        </div>
+        <div>
+          <p class="eyebrow">Câu lệnh hoàn chỉnh</p>
+          <div class="out" id="pOut"></div>
+          <div class="row" style="margin-top:10px">
+            <button class="btn btn-brand" id="pCopy" type="button">Sao chép câu lệnh</button>
+            <button class="btn btn-outline" id="pEx" type="button">Điền ví dụ</button>
+            <button class="btn btn-outline" id="pClr" type="button">Xoá hết</button>
+          </div>
+          <p class="warnline" id="pWarn" hidden></p>
+          <ul class="checks" id="pChecks"></ul>
+          <div class="note" style="margin-top:14px"><p><b>Con người kiểm soát:</b> đọc kĩ đầu ra, đối chiếu nguồn, sửa trước khi dùng. Nếu đầu ra còn chung chung, xem thành phần nào còn mơ hồ và viết lại phiên bản 2.</p></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px;padding:24px">
+        <div class="ex-head">
+          <div>
+            <h2>Ví dụ theo khối lớp: hỏi chưa tốt và hỏi hiệu quả</h2>
+            <p class="lead" style="margin:4px 0 0">Mỗi khối 3 tình huống: <b>môn Tin học</b>, <b>môn Tiếng Anh</b> và <b>một kĩ năng</b>. Bấm “Nạp vào ô” để chỉnh lại cho đúng việc của em.</p>
+          </div>
+          <div class="grades" id="exGrades" role="group" aria-label="Chọn khối lớp"></div>
+        </div>
+        <div class="ex-grid" id="exGrid"></div>
+      </div>
+
+      <div class="card" style="margin-top:18px;padding:24px">
+        <h2>7 bí quyết dùng AI để <span style="color:var(--brand)">tìm hiểu</span> một nội dung</h2>
+        <p class="lead" style="margin:4px 0 12px">Mục đích là <b>em hiểu và tự làm được</b>, không phải để AI làm thay. Câu lệnh càng giống một lời nhờ gia sư rõ ràng thì câu trả lời càng có ích.</p>
+        <div class="tips" id="exTips"></div>
+        <p style="margin:16px 0 0"><b>Hỏi nối tiếp (phiên bản 2)</b>: một câu lệnh hiếm khi đúng ngay. Sau câu trả lời đầu, dùng các câu sau để đào sâu:</p>
+        <div class="follow" id="exFollow"></div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="footer"><div class="wrap"><span>Hộp công cụ chạy hoàn toàn trên máy, không cần mạng</span><a href="cong-cu.html">← Về trang Công cụ</a></div><div class="wrap tac-gia"><span>Biên soạn: <b>ThS. Dương Thị Thu Hiền</b> · Giáo viên Tin học, Trường THPT Trần Suyền, Phú Hòa 2, Đắk Lắk</span><span>Liên hệ: <a href="tel:0353036999">035.30.36.999</a></span></div></footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+
+/* ---------- tab theo hash ---------- */
+const TABS = ['dong-ho', 'goi-ten', 'prompt'];
+function showTab() {
+  const id = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'dong-ho';
+  TABS.forEach(t => { $('p-' + t).hidden = t !== id; });
+  document.querySelectorAll('#tabbar a').forEach(a => a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + id)));
+}
+window.addEventListener('hashchange', showTab); showTab();
+
+/* ---------- 1. đồng hồ ---------- */
+const T = { total: 120, left: 120, run: false, end: 0, iv: 0 };
+const fmt = s => { s = Math.max(0, Math.ceil(s)); const m = Math.floor(s / 60), r = s % 60; return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0'); };
+let audio;
+function beep() {
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    [0, .35, .7].forEach(d => { const o = audio.createOscillator(), g = audio.createGain(); o.frequency.value = 880; o.connect(g); g.connect(audio.destination);
+      g.gain.setValueAtTime(.0001, audio.currentTime + d); g.gain.exponentialRampToValueAtTime(.35, audio.currentTime + d + .02); g.gain.exponentialRampToValueAtTime(.0001, audio.currentTime + d + .28);
+      o.start(audio.currentTime + d); o.stop(audio.currentTime + d + .3); });
+  } catch (e) {}
+}
+function paint() {
+  $('clock').textContent = fmt(T.left);
+  $('clock').classList.toggle('done', T.left <= 0);
+  $('bar').style.transform = 'scaleX(' + (T.total ? Math.max(0, T.left / T.total) : 0) + ')';
+  $('tStart').textContent = T.run ? 'Tạm dừng' : (T.left < T.total && T.left > 0 ? 'Tiếp tục' : 'Bắt đầu');
+}
+function setTime(sec) { clearInterval(T.iv); T.run = false; T.total = T.left = sec; $('tMin').value = Math.floor(sec / 60); $('tSec').value = sec % 60; paint(); }
+function tick() { T.left = (T.end - Date.now()) / 1000; if (T.left <= 0) { T.left = 0; T.run = false; clearInterval(T.iv); beep(); } paint(); }
+$('tStart').onclick = () => {
+  try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch (e) {}
+  if (T.run) { T.run = false; clearInterval(T.iv); paint(); return; }
+  if (T.left <= 0) T.left = T.total;
+  T.run = true; T.end = Date.now() + T.left * 1000; clearInterval(T.iv); T.iv = setInterval(tick, 200); paint();
+};
+$('tReset').onclick = () => setTime(T.total);
+$('tPlus').onclick = () => { T.total += 60; T.left += 60; if (T.run) T.end += 60000; paint(); };
+const readInputs = () => setTime(Math.min(10800, (parseInt($('tMin').value) || 0) * 60 + (parseInt($('tSec').value) || 0)));
+$('tMin').onchange = readInputs; $('tSec').onchange = readInputs;
+$('tLabel').oninput = e => { $('clockLabel').textContent = e.target.value; };
+[[10, '10 giây'], [30, '30 giây'], [60, '1 phút'], [120, '2 phút'], [180, '3 phút'], [300, '5 phút'], [600, '10 phút'], [900, '15 phút']].forEach(([s, l]) => {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = l; b.onclick = () => setTime(s); $('presets').appendChild(b);
+});
+const bFull = $('tFull');
+if (!document.fullscreenEnabled) bFull.hidden = true;
+bFull.onclick = () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); else $('p-dong-ho').requestFullscreen().catch(() => { bFull.hidden = true; }); };
+document.addEventListener('fullscreenchange', () => { bFull.textContent = document.fullscreenElement ? 'Thoát toàn màn hình' : 'Toàn màn hình'; $('p-dong-ho').style.background = document.fullscreenElement ? 'var(--bg)' : ''; });
+paint();
+
+/* ---------- 2. gọi tên, chia nhóm ---------- */
+const SAMPLE = ['An (ví dụ)', 'Bình (ví dụ)', 'Chi (ví dụ)', 'Dũng (ví dụ)', 'Giang (ví dụ)', 'Hà (ví dụ)', 'Khánh (ví dụ)', 'Lan (ví dụ)', 'Minh (ví dụ)', 'Ngân (ví dụ)', 'Phúc (ví dụ)', 'Quang (ví dụ)', 'Sơn (ví dụ)', 'Thảo (ví dụ)', 'Tuấn (ví dụ)', 'Vy (ví dụ)'];
+let called = [];
+const names = () => $('names').value.split('\n').map(s => s.trim()).filter(Boolean);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function nInfo() { const n = names(); $('nameCount').textContent = n.length + ' tên'; $('pickLeft').textContent = n.length ? 'Còn ' + n.filter(x => !called.includes(x)).length + ' bạn chưa được gọi' : ''; }
+$('names').value = store.get('hct-names', '');
+$('names').oninput = () => { store.set('hct-names', $('names').value); called = []; nInfo(); };
+$('nSample').onclick = () => { $('names').value = SAMPLE.join('\n'); $('names').oninput(); };
+$('nClear').onclick = () => { $('names').value = ''; $('names').oninput(); $('groups').innerHTML = ''; $('pick').textContent = 'Bấm “Gọi tên”'; };
+$('nReset').onclick = () => { called = []; $('pick').textContent = 'Bấm “Gọi tên”'; nInfo(); };
+$('nPick').onclick = () => {
+  const left = names().filter(x => !called.includes(x));
+  if (!names().length) { $('pick').textContent = 'Chưa có danh sách'; return; }
+  if (!left.length) { $('pick').textContent = 'Đã gọi hết lượt'; return; }
+  const who = left[Math.floor(Math.random() * left.length)]; called.push(who); $('pick').textContent = who; nInfo();
+};
+$('gGo').onclick = () => {
+  const list = shuffle(names()), n = Math.max(1, parseInt($('gNum').value) || 1);
+  const box = $('groups'); box.innerHTML = '';
+  if (!list.length) { box.textContent = 'Chưa có danh sách.'; return; }
+  const k = $('gMode').value === 'n' ? Math.min(n, list.length) : Math.max(1, Math.ceil(list.length / n));
+  const gs = Array.from({ length: k }, () => []); list.forEach((x, i) => gs[i % k].push(x));
+  gs.forEach((g, i) => { const d = document.createElement('div'); d.className = 'group'; const b = document.createElement('b'); b.textContent = 'Nhóm ' + (i + 1) + ' · ' + g.length + ' bạn'; const ul = document.createElement('ul'); g.forEach(x => { const li = document.createElement('li'); li.textContent = x; ul.appendChild(li); }); d.append(b, ul); box.appendChild(d); });
+};
+nInfo();
+
+/* ---------- 3. prompt ---------- */
+const PF = [['pMuc', 'Mục tiêu'], ['pBoi', 'Bối cảnh'], ['pNhi', 'Nhiệm vụ'], ['pDau', 'Yêu cầu đầu ra'], ['pGio', 'Giới hạn']];
+function buildPrompt() {
+  const v = Object.fromEntries(PF.map(([id]) => [id, $(id).value.trim()]));
+  const parts = [];
+  if (v.pBoi) parts.push('Bối cảnh: ' + v.pBoi + '.');
+  if (v.pMuc) parts.push('Mục tiêu: ' + v.pMuc + '.');
+  if (v.pNhi) parts.push('Nhiệm vụ: ' + v.pNhi + '.');
+  if (v.pDau) parts.push('Yêu cầu đầu ra: ' + v.pDau + '.');
+  if (v.pGio) parts.push('Giới hạn: ' + v.pGio + '.');
+  $('pOut').textContent = parts.length ? parts.join('\n').replace(/\.\./g, '.') : 'Câu lệnh sẽ hiện ở đây khi em điền các ô bên trái.';
+  const ul = $('pChecks'); ul.innerHTML = '';
+  PF.forEach(([id, l]) => { const li = document.createElement('li'); li.textContent = l + (v[id] ? '' : ' — còn thiếu'); if (v[id]) li.className = 'ok'; ul.appendChild(li); });
+  const all = Object.values(v).join(' ');
+  const risky = /(\d[\s.]?){9,}/.test(all) || /@[a-z0-9-]+\./i.test(all);
+  $('pWarn').hidden = !risky; $('pWarn').textContent = 'Có vẻ câu lệnh chứa số điện thoại hoặc địa chỉ email. Hãy bỏ thông tin cá nhân thật trước khi gửi cho AI.';
+}
+PF.forEach(([id]) => $(id).addEventListener('input', buildPrompt));
+/* Ví dụ theo khối lớp: m = mục tiêu, b = bối cảnh, n = nhiệm vụ, d = đầu ra, g = giới hạn */
+const EX = [
+  { k: '10', mon: 'Tin học', ten: 'Hiểu vòng lặp for và hàm range() trong Python',
+    yeu: 'Vòng lặp for là gì? Viết code tính tổng từ 1 đến 100.',
+    viSao: 'Không nói em học lớp mấy, đã biết gì, vướng ở đâu → AI giải thích chung chung hoặc đưa sẵn code, em **chép được nhưng không hiểu**.',
+    m: 'Hiểu cách vòng lặp for và hàm range() hoạt động để tự viết được chương trình tính tổng, đếm số',
+    b: 'Em là học sinh lớp 10, mới học Python được 3 tuần, đã biết biến, input, print, if; em chưa hiểu vì sao range(1, 5) không có số 5',
+    n: 'Giải thích bằng một ví dụ đời thường, sau đó chạy tay (lần vết) từng vòng của đoạn lệnh: s = 0; for i in range(1, 5): s = s + i',
+    d: 'Bảng lần vết 3 cột: Lần lặp | Giá trị i | Giá trị s; sau đó cho 3 bài tập từ dễ đến khó',
+    g: 'Tiếng Việt, dưới 300 chữ, chỉ dùng kiến thức Python lớp 10; chưa ghi lời giải bài tập, đợi em gửi bài làm rồi mới nhận xét',
+    tot: ['**Nói rõ trình độ** (3 tuần Python) → giải thích vừa sức.', '**Chỉ đúng chỗ vướng** (range không có số 5) → AI trả lời trúng.', '**Yêu cầu bảng lần vết** → hiểu máy chạy từng bước, không học vẹt.', '**Không cho lời giải sẵn** → AI là gia sư, em vẫn tự làm.'] },
+  { k: '10', mon: 'Tiếng Anh', ten: 'Phân biệt thì hiện tại hoàn thành và quá khứ đơn',
+    yeu: 'Hiện tại hoàn thành là gì? Giải giúp em bài tập này.',
+    viSao: 'Chỉ hỏi định nghĩa hoặc nhờ giải bài → nhận **đáp án mà không biết vì sao**, lần sau vẫn nhầm.',
+    m: 'Phân biệt được thì hiện tại hoàn thành và quá khứ đơn để không còn chọn sai trong bài kiểm tra',
+    b: 'Em học lớp 10, trình độ khoảng A2; em hay viết sai kiểu câu "I have visited Hue last year"',
+    n: 'Giải thích sự khác nhau bằng tiếng Việt, chỉ ra các từ dấu hiệu, cho 6 câu ví dụ về chủ đề trường học và gia đình, và giải thích vì sao câu sai ở trên sai',
+    d: 'Bảng so sánh 3 cột: Cách dùng | Từ dấu hiệu | Ví dụ; sau đó 8 câu trắc nghiệm, đáp án để riêng ở cuối',
+    g: 'Từ vựng không vượt quá trình độ B1, mỗi câu ví dụ dưới 12 từ',
+    tot: ['**Mục tiêu cụ thể** (phân biệt 2 thì) thay vì hỏi định nghĩa.', '**Đưa lỗi sai của chính em** → AI sửa đúng thói quen sai.', '**Trình độ A2–B1** → ví dụ dễ hiểu, không quá khó.', '**Đáp án để riêng** → em tự làm trước, tự chấm sau.'] },
+  { k: '10', mon: 'Kĩ năng', ten: 'Lập kế hoạch ôn thi giữa học kì',
+    yeu: 'Làm sao để học tốt?',
+    viSao: 'Câu hỏi quá rộng → AI liệt kê lời khuyên ai cũng biết (“chăm chỉ, ngủ đủ”), **không áp dụng được** cho lịch của em.',
+    m: 'Lập kế hoạch ôn thi giữa học kì I trong 2 tuần mà vẫn giữ giờ học thêm và tập thể thao',
+    b: 'Em học lớp 10, thi 6 môn; học chính buổi sáng, chiều thứ Ba và thứ Năm học thêm Toán, chiều thứ Bảy đá bóng; yếu nhất môn Hoá và Tin học',
+    n: 'Chia thời gian ôn từng môn: ưu tiên môn yếu, học xen kẽ các môn, có buổi ôn lại kiến thức đã học (lặp lại cách quãng)',
+    d: 'Bảng 14 ngày gồm 4 cột: Ngày | Khung giờ | Môn | Việc cụ thể (ví dụ: làm 10 câu trắc nghiệm chương 2)',
+    g: 'Mỗi tối ôn tối đa 2 giờ, ngủ trước 23 giờ, mỗi buổi có 10 phút nghỉ; không xếp vào giờ đã bận',
+    tot: ['**Đưa dữ liệu thật của bản thân** (lịch bận, môn yếu) → kế hoạch dùng được ngay.', '**Nêu phương pháp** (ưu tiên môn yếu, ôn cách quãng) → kế hoạch có cơ sở.', '**Giới hạn rõ** (2 giờ/tối, ngủ trước 23 giờ) → thực tế, không quá sức.', '**Việc cụ thể, đo được** → cuối ngày biết mình đã làm xong chưa.'] },
+  { k: '11', mon: 'Tin học', ten: 'Truy vấn SQL với WHERE và ORDER BY',
+    yeu: 'Viết câu lệnh SQL lấy danh sách học sinh mượn sách.',
+    viSao: 'AI không biết CSDL của em có bảng nào, cột nào → tự đặt tên bảng, cột, **câu lệnh chạy không được** trên bài của em.',
+    m: 'Hiểu và tự viết được câu truy vấn SELECT có WHERE, ORDER BY trên CSDL thư viện trường',
+    b: 'Em học Tin học 11, đã biết bảng, khoá chính, khoá ngoài. CSDL gồm 2 bảng: HOCSINH(MaHS, HoTen, Lop) và MUONSACH(MaHS, TenSach, NgayMuon, DaTra)',
+    n: 'Giải thích từng mệnh đề SELECT, FROM, WHERE, ORDER BY qua câu hỏi: những học sinh lớp 11A1 chưa trả sách, xếp theo ngày mượn',
+    d: 'Câu lệnh SQL có chú thích từng dòng; bảng dữ liệu mẫu 5 dòng và kết quả mong đợi; thêm 3 câu hỏi để em tự viết truy vấn',
+    g: 'Chỉ dùng SQL học trong sách giáo khoa, chưa dùng truy vấn con; dữ liệu mẫu dùng tên giả; đề còn thiếu thông tin thì hỏi lại em, không tự đoán',
+    tot: ['**Cho AI biết cấu trúc bảng** → câu lệnh đúng với CSDL của em.', '**Dữ liệu mẫu và kết quả mong đợi** → em tự kiểm tra câu lệnh đúng hay sai.', '**Giới hạn trong SGK** → không dùng cú pháp em chưa học.', '**“Thiếu thì hỏi lại, không tự đoán”** → giảm AI bịa thông tin.'] },
+  { k: '11', mon: 'Tiếng Anh', ten: 'Góp ý đoạn văn tiếng Anh em tự viết',
+    yeu: 'Viết giúp em đoạn văn tiếng Anh về bảo vệ môi trường.',
+    viSao: 'AI viết thay → bài hay nhưng **không phải của em**, em không tiến bộ; nộp bài AI viết là **thiếu trung thực**.',
+    m: 'Cải thiện đoạn văn tiếng Anh em tự viết (khoảng 150 từ) về bảo vệ môi trường để được điểm cao hơn ở phần viết',
+    b: 'Em học lớp 11, trình độ khoảng B1; bài chấm theo 4 tiêu chí: nội dung, bố cục, từ vựng, ngữ pháp. Đoạn văn của em ở ngay bên dưới',
+    n: 'Đóng vai giáo viên chấm bài: chỉ ra lỗi ngữ pháp, từ dùng chưa tự nhiên, câu thiếu liên kết; gợi ý cách sửa nhưng giữ nguyên ý của em',
+    d: 'Bảng 3 cột: Câu gốc | Lỗi | Gợi ý sửa; điểm ước lượng theo 4 tiêu chí (thang 10); 5 từ hoặc cụm từ chủ đề môi trường nên học',
+    g: 'Không viết lại cả bài thay em; giải thích lỗi bằng tiếng Việt ngắn gọn; giữ độ dài 130–160 từ',
+    tot: ['**AI góp ý, không làm thay** → bài vẫn là của em, em học được từ lỗi.', '**Tiêu chí chấm rõ** → nhận xét đúng trọng tâm bài thi.', '**Bảng lỗi** → thấy mình hay sai ở đâu để lần sau tránh.', '**Học thêm từ vựng theo chủ đề** → dùng lại được ở bài sau.'] },
+  { k: '11', mon: 'Kĩ năng', ten: 'Chuẩn bị bài thuyết trình nhóm',
+    yeu: 'Cho em bài thuyết trình về mạng xã hội.',
+    viSao: 'Không có thời lượng, số người, tiêu chí → AI viết một bài văn dài, **không chia được cho nhóm**, số liệu không rõ nguồn.',
+    m: 'Chuẩn bị bài thuyết trình 5 phút của nhóm về chủ đề “Mạng xã hội và học sinh” và tự tin trả lời câu hỏi',
+    b: 'Nhóm 4 bạn lớp 11, trình bày trước lớp bằng 6 trang chiếu; thầy cô chấm nội dung, cách nói và sự phối hợp của nhóm',
+    n: 'Đề xuất dàn ý 6 trang chiếu, phân công phần nói cho 4 bạn, và 5 câu hỏi khó các bạn trong lớp có thể hỏi kèm gợi ý cách trả lời',
+    d: 'Bảng 4 cột: Trang | Ý chính (tối đa 3 gạch đầu dòng) | Người nói | Thời gian; sau đó danh sách câu hỏi và gợi ý trả lời',
+    g: 'Tổng đúng 5 phút; số liệu phải ghi nguồn để nhóm kiểm tra lại, không chắc thì ghi “cần kiểm chứng”; không viết sẵn toàn bộ lời nói',
+    tot: ['**Thời lượng, số người, tiêu chí chấm** → dàn ý khớp đúng yêu cầu.', '**Câu hỏi phản biện** → nhóm luyện ứng biến trước khi lên lớp.', '**Số liệu ghi nguồn, “cần kiểm chứng”** → không đưa thông tin sai lên lớp.', '**Không viết sẵn lời nói** → mỗi bạn tự nói bằng lời của mình.'] },
+  { k: '12', mon: 'Tin học', ten: 'Tạo biểu mẫu (form) trên trang web bằng HTML',
+    yeu: 'Code cho em một trang web đẹp.',
+    viSao: '“Đẹp” là mơ hồ; AI có thể đưa cả trăm dòng mã có JavaScript, thư viện ngoài → **vượt chương trình**, em không sửa được.',
+    m: 'Tự làm được trang web đăng kí câu lạc bộ Tin học có biểu mẫu (form) bằng HTML và CSS',
+    b: 'Em học Tin học 12, đã học thẻ tiêu đề, đoạn văn, danh sách, bảng; chưa học biểu mẫu. Em soạn bằng Notepad++ và xem bằng Chrome',
+    n: 'Hướng dẫn từng bước tạo form gồm: họ tên, lớp, email, chọn câu lạc bộ (danh sách chọn), nút gửi; giải thích công dụng từng thẻ và thuộc tính',
+    d: 'Chia 3 bước, mỗi bước một đoạn mã ngắn kèm giải thích và mô tả kết quả trên trình duyệt; cuối cùng là bảng tóm tắt các thẻ của form',
+    g: 'Chỉ dùng HTML và CSS trong sách giáo khoa, không dùng JavaScript hay thư viện ngoài; toàn bộ mã dưới 60 dòng; sau mỗi bước dừng lại để em chạy thử',
+    tot: ['**Nói rõ đã học gì, chưa học gì** → AI bắt đầu đúng chỗ.', '**Chia bước, chạy thử từng bước** → em hiểu từng thẻ, không chép cả khối.', '**Giới hạn công nghệ** (không JavaScript) → mã nằm trong chương trình.', '**Bảng tóm tắt cuối** → dùng làm “phao” ôn tập.'] },
+  { k: '12', mon: 'Tiếng Anh', ten: 'Luyện nói tiếng Anh về nghề nghiệp tương lai',
+    yeu: 'Cho em bài nói tiếng Anh về nghề nghiệp.',
+    viSao: 'AI đưa một bài mẫu để học thuộc → lúc thi **bị hỏi khác là lúng túng**, không luyện được phản xạ nói.',
+    m: 'Luyện nói tiếng Anh khoảng 2 phút về nghề nghiệp mơ ước để chuẩn bị thi nói cuối kì',
+    b: 'Em học lớp 12, trình độ khoảng B1, muốn làm kĩ sư phần mềm; em hay ngắc ngứ và dùng từ lặp lại',
+    n: 'Đóng vai giám khảo: hỏi em từng câu một (tối đa 5 câu), đợi em trả lời rồi mới hỏi tiếp; sau mỗi câu nhận xét ngắn và gợi ý một cách diễn đạt hay hơn',
+    d: 'Mỗi lượt: câu hỏi bằng tiếng Anh; sau khi em trả lời: Điểm tốt | Lỗi cần sửa | Câu gợi ý. Kết thúc: 3 điểm em cần luyện thêm',
+    g: 'Câu hỏi ở mức B1; không đưa bài mẫu trước khi em trả lời; nhận xét bằng tiếng Việt, câu gợi ý bằng tiếng Anh',
+    tot: ['**Biến AI thành bạn luyện hội thoại** → hỏi từng câu, em phải tự trả lời.', '**Phản hồi theo khuôn** (điểm tốt, lỗi, câu gợi ý) → ngắn, dễ sửa ngay.', '**Không đưa bài mẫu trước** → luyện phản xạ thật, không học thuộc.', '**Tổng kết 3 điểm yếu** → biết cần luyện gì tiếp theo.'] },
+  { k: '12', mon: 'Kĩ năng', ten: 'Tìm hiểu ngành học trước khi đăng kí xét tuyển',
+    yeu: 'Em nên học ngành gì?',
+    viSao: 'AI không biết em là ai → gợi ý chung chung; tệ hơn, có thể **bịa điểm chuẩn, học phí** nếu em hỏi tiếp.',
+    m: 'Thu hẹp lựa chọn còn 3 ngành phù hợp để tìm hiểu kĩ trước khi đăng kí xét tuyển',
+    b: 'Em học lớp 12, thích máy tính và vẽ, học khá Toán, Tin học, Tiếng Anh; gia đình mong em học ở miền Trung; tổ hợp dự kiến A00, A01',
+    n: 'Gợi ý 5 ngành phù hợp và so sánh theo: công việc hằng ngày, kĩ năng cần có, cơ hội việc làm, mức độ bị AI thay thế; đặt cho em 5 câu hỏi để tự đánh giá thêm',
+    d: 'Bảng so sánh 5 ngành; mỗi ngành ghi 1 việc em có thể làm thử ngay (khoá học miễn phí, dự án nhỏ)',
+    g: 'Không đưa điểm chuẩn, học phí; với thông tin tuyển sinh chỉ chỉ ra nơi tra cứu chính thức (website trường, Bộ GD&ĐT); không quyết định thay em',
+    tot: ['**Thông tin về bản thân** (sở thích, năng lực, điều kiện) → gợi ý sát với em.', '**Tiêu chí so sánh rõ** → so được các ngành với nhau.', '**Chặn AI bịa số liệu** → điểm chuẩn tra ở nguồn chính thức.', '**AI tư vấn, em quyết định** → giữ quyền lựa chọn của mình.'] }
+];
+const TIPS = [
+  ['Nói rõ em đang ở đâu', '**Lớp mấy, đã biết gì, vướng chỗ nào.** Cùng một câu hỏi, AI trả lời học sinh lớp 10 khác với sinh viên.'],
+  ['Học trước, làm sau, đáp án cuối', 'Xin **giải thích → ví dụ → bài tập**, đáp án để riêng hoặc đợi em làm xong. AI thành **gia sư**, không thành người làm hộ.'],
+  ['Xin ví dụ gần gũi, có bảng', '**Ví dụ đời thường, bảng lần vết, bảng so sánh** giúp hiểu bản chất nhanh hơn đọc định nghĩa.'],
+  ['Đặt khuôn cho đầu ra', 'Nói rõ **dạng bảng, số dòng, số chữ, ngôn ngữ**. Đầu ra gọn thì dễ đọc, dễ so sánh, dễ kiểm tra.'],
+  ['Chặn bịa, rồi tự kiểm chứng', 'Thêm câu **“chưa chắc thì nói chưa chắc, ghi nguồn”**. Sau đó **đối chiếu sách giáo khoa, trang chính thức**: AI có thể sai.'],
+  ['Đưa bài làm của chính em', 'Dán **bài em tự làm, lỗi em hay mắc** để AI góp ý. Học từ lỗi của mình là cách tiến bộ nhanh nhất.'],
+  ['Giữ an toàn thông tin', '**Dùng tên giả**, không ghi số điện thoại, địa chỉ, mật khẩu, ảnh của bạn bè. Không dán đề kiểm tra đang làm.']
+];
+const FOLLOW = ['Giải thích đơn giản hơn, như cho học sinh lớp 6', 'Cho thêm một ví dụ khác gần với đời sống', 'Kiểm tra em bằng 3 câu hỏi, chưa ghi đáp án', 'Em hiểu thế này có đúng không: …', 'Chỉ ra chỗ em làm sai, chưa sửa hộ', 'Phần nào trong câu trả lời em cần kiểm chứng lại?'];
+const md = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+function loadEx(e) { $('pMuc').value = e.m; $('pBoi').value = e.b; $('pNhi').value = e.n; $('pDau').value = e.d; $('pGio').value = e.g; buildPrompt(); }
+let exK = store.get('hct-exk', '10');
+function renderEx() {
+  $('exGrades').innerHTML = ['10', '11', '12'].map(k => `<button type="button" data-k="${k}" aria-pressed="${k === exK}">Lớp ${k}</button>`).join('');
+  $('exGrid').innerHTML = EX.map((e, i) => e.k !== exK ? '' : `<article class="ex">
+    <span class="tag">Lớp ${e.k} · ${e.mon}</span><h3>${md(e.ten)}</h3>
+    <div class="bad"><span class="lbl">✗ Câu hỏi chưa tối ưu</span><q>${md(e.yeu)}</q><br>${md(e.viSao)}</div>
+    <div class="good"><span class="lbl">✓ Câu lệnh 5 thành phần</span>
+      <p><b>Mục tiêu:</b> ${md(e.m)}.</p><p><b>Bối cảnh:</b> ${md(e.b)}.</p><p><b>Nhiệm vụ:</b> ${md(e.n)}.</p><p><b>Đầu ra:</b> ${md(e.d)}.</p><p><b>Giới hạn:</b> ${md(e.g)}.</p></div>
+    <div><b>Vì sao hiệu quả hơn?</b><ul>${e.tot.map(t => '<li>' + md(t) + '</li>').join('')}</ul></div>
+    <button class="btn btn-outline" type="button" data-i="${i}">Nạp vào ô để chỉnh sửa ↑</button></article>`).join('');
+}
+$('exGrades').onclick = ev => { const b = ev.target.closest('button[data-k]'); if (!b) return; exK = b.dataset.k; store.set('hct-exk', exK); renderEx(); };
+$('exGrid').onclick = ev => { const b = ev.target.closest('button[data-i]'); if (!b) return; loadEx(EX[+b.dataset.i]); $('p-prompt').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+$('exTips').innerHTML = TIPS.map(([t, d], i) => `<div><b>${i + 1}. ${md(t)}</b>${md(d)}</div>`).join('');
+$('exFollow').innerHTML = FOLLOW.map(t => `<span>“${md(t)}”</span>`).join('');
+renderEx();
+let exN = -1;
+$('pEx').onclick = () => { const ds = EX.filter(e => e.k === exK); exN = (exN + 1) % ds.length; loadEx(ds[exN]); $('pEx').textContent = 'Ví dụ khác (' + (exN + 1) + '/' + ds.length + ')'; };
+$('pClr').onclick = () => { PF.forEach(([id]) => $(id).value = ''); buildPrompt(); };
+$('pCopy').onclick = () => {
+  const t = $('pOut').textContent;
+  const done = () => { $('pCopy').textContent = 'Đã sao chép'; setTimeout(() => $('pCopy').textContent = 'Sao chép câu lệnh', 1500); };
+  const fallback = () => { const r = document.createRange(); r.selectNodeContents($('pOut')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $('pCopy').textContent = 'Đã chọn sẵn, bấm Ctrl+C'; };
+  try { navigator.clipboard.writeText(t).then(done, fallback); } catch (e) { fallback(); }
+};
+buildPrompt();
+</script>
+</body>
+</html>

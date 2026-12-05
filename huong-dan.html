@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hướng dẫn sử dụng kho học liệu AI THPT</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.doc{display:grid;grid-template-columns:240px minmax(0,1fr);gap:36px;align-items:start}
+.toc{position:sticky;top:calc(env(safe-area-inset-top, 0px) + 80px);background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.toc p{margin:0 0 8px}
+.toc ol{margin:0;padding-left:20px;font-size:14px}
+.toc li{margin:5px 0}
+.toc a{color:var(--fg);text-decoration:none}
+.toc a:hover{color:var(--brand)}
+@media (max-width:900px){.doc{grid-template-columns:1fr}.toc{position:static}}
+.doc article{min-width:0}
+.doc section{scroll-margin-top:90px;padding-bottom:30px;margin-bottom:30px;border-bottom:1px solid var(--line)}
+.doc section:last-child{border-bottom:0}
+.doc h2{margin-bottom:10px}
+.doc h3{margin:18px 0 6px}
+.doc p,.doc li{max-width:75ch}
+.doc ol li,.doc ul li{margin:5px 0}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:10px;margin:12px 0}
+.steps li{counter-increment:s;position:relative;padding:12px 14px 12px 54px;background:var(--surface);border:1px solid var(--line);border-radius:12px;max-width:none}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:8px;background:var(--brand);color:var(--on-brand);display:grid;place-items:center;font:700 14px/1 var(--f-body)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:12px 0}
+.tbl table{border-collapse:collapse;width:100%;min-width:560px;font-size:14.5px}
+.tbl th,.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{background:var(--surface-2);font-weight:600}
+.tbl tr:last-child td{border-bottom:0}
+</style>
+<script src="assets/chi-xem.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Trang chủ">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="var(--brand)"/><g stroke="var(--on-brand)" stroke-width="1.8" fill="none"><path d="M9 11l8 6 8-6M9 23l8-6 8 6"/></g><g fill="var(--on-brand)"><circle cx="9" cy="11" r="2.6"/><circle cx="9" cy="23" r="2.6"/><circle cx="17" cy="17" r="3"/><circle cx="25" cy="11" r="2.6"/><circle cx="25" cy="23" r="2.6"/></g></svg>
+      <span>Giáo dục AI THPT<small>Kho học liệu lớp 10 · 11 · 12</small></span>
+    </a>
+    <nav class="nav" aria-label="Điều hướng chính">
+      <a href="index.html">Trang chủ</a>
+      <a href="so-do-tu-duy.html">Sơ đồ<span class="nl"> tư duy</span></a>
+      <a href="tai-lieu.html">Tài liệu<span class="nl"> bài giảng</span></a>
+      <a href="bai-tap.html">Bài tập</a>
+      <a href="tro-choi.html">Trò chơi</a>
+      <a href="cong-cu.html">Công cụ</a>
+      <a href="huong-dan.html" aria-current="page">Hướng dẫn</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero page-hero">
+  <div class="wrap">
+    <p class="eyebrow">Hướng dẫn sử dụng</p>
+    <h1>Hướng dẫn sử dụng toàn site</h1>
+    <p>Cách mở site, dùng sơ đồ tư duy trên lớp, đưa slide, KHBD, phụ lục và phần mềm vào đúng chỗ, và chia sẻ site cho đồng nghiệp.</p>
+    <p style="margin-top:16px"><button type="button" class="btn btn-light" onclick="XEM.mo('Huong-dan-su-dung-Kho-hoc-lieu-AI-THPT.docx','Hướng dẫn sử dụng Kho học liệu AI THPT')">Xem bản hướng dẫn chi tiết (24 trang)</button></p>
+  </div>
+</section>
+
+<main class="section">
+  <div class="wrap doc">
+    <aside class="toc" aria-label="Mục lục">
+      <p class="eyebrow">Mục lục</p>
+      <ol>
+        <li><a href="#cau-truc">Site gồm những gì</a></li>
+        <li><a href="#mo-site">Mở site</a></li>
+        <li><a href="#so-do">Dùng sơ đồ tư duy</a></li>
+        <li><a href="#them-tai-lieu">Thêm tài liệu</a></li>
+        <li><a href="#phan-mem">Thêm phần mềm, công cụ BAT</a></li>
+        <li><a href="#hop-cong-cu">Hộp công cụ dạy học</a></li>
+        <li><a href="#tro-choi">Trò chơi ôn tập</a></li>
+        <li><a href="#bai-tap">Bài tập, tổng hợp, thực hành</a></li>
+        <li><a href="#chia-se">Chia sẻ site</a></li>
+        <li><a href="#dien-thoai">Xem trên điện thoại</a></li>
+        <li><a href="#hoi-dap">Câu hỏi thường gặp</a></li>
+      </ol>
+    </aside>
+
+    <article>
+      <section id="cau-truc">
+        <h2>1. Site gồm những gì</h2>
+        <p>Site là một thư mục bình thường trên máy, mở bằng trình duyệt, không cần cài đặt hay máy chủ. Các trang chính:</p>
+        <div class="tbl"><table>
+          <tr><th>Trang</th><th>Dùng để</th></tr>
+          <tr><td><a href="index.html">Trang chủ</a></td><td>Xem tổng quan 3 khối, 4 mạch nội dung, số tài liệu đang có.</td></tr>
+          <tr><td><a href="so-do-tu-duy.html">Sơ đồ<span class="nl"> tư duy</span></a></td><td>Mở sơ đồ từng bài (lớp 10, 11, 12) và sơ đồ tổng hợp cả 3 khối.</td></tr>
+          <tr><td><a href="tai-lieu.html">Tài liệu<span class="nl"> bài giảng</span></a></td><td>Slide, KHBD, phụ lục, phiếu học tập, trò chơi ôn tập; lọc theo khối, loại, tìm theo tên.</td></tr>
+          <tr><td><a href="bai-tap.html">Bài tập</a></td><td>Bài tập trắc nghiệm sau mỗi bài, 6 bài tổng hợp (sau Bài 3 và cuối chuyên đề mỗi khối), 29 phiếu thực hành: học sinh làm trên site hoặc giáo viên xuất tệp gửi cả lớp.</td></tr>
+          <tr><td><a href="cong-cu.html">Công cụ</a></td><td>Hộp công cụ dạy học trên web và phần mềm Windows tải về.</td></tr>
+          <tr><td>Hướng dẫn</td><td>Trang này.</td></tr>
+        </table></div>
+        <h3>Cấu trúc thư mục</h3>
+<pre>Website-GiaoDucAI-THPT\
+├─ index.html, so-do-tu-duy.html, tai-lieu.html, cong-cu.html, hop-cong-cu.html, huong-dan.html
+├─ NHAP-TAI-LIEU.bat        ← chép tài liệu từ các thư mục bài giảng vào site (làm lần đầu)
+├─ CAP-NHAT-DANH-MUC.bat    ← cập nhật danh mục sau khi cô tự thêm, bớt file
+├─ so-do\                   ← sơ đồ tư duy: lop-10.html, lop-11.html, lop-12.html, tong-hop.html
+├─ tai-lieu\
+│  ├─ lop-10\
+│  │  ├─ chung\             ← tài liệu chung của khối 10 (danh sách chủ đề, trò chơi ôn tập…)
+│  │  ├─ bai-01\            ← slide, KHBD, phụ lục, phiếu của Bài 1
+│  │  └─ … bai-08\
+│  ├─ lop-11\ …  └─ lop-12\ …
+├─ tro-choi\
+│  └─ lop-10\, lop-11\, lop-12\  ← Rung_chuong_vang_…_LopXX.pptx, Olympia_…_LopXX.pptx
+├─ cong-cu\phan-mem\        ← gói phần mềm .zip
+├─ data\                    ← dữ liệu của site (danh mục sinh tự động, mô tả phần mềm)
+├─ assets\site.css          ← giao diện chung
+└─ scripts\                 ← hai script chạy bởi 2 file .bat ở trên</pre>
+      </section>
+
+      <section id="mo-site">
+        <h2>2. Mở site</h2>
+        <ol class="steps">
+          <li>Mở thư mục <span class="path">Website-GiaoDucAI-THPT</span>, nhấp đúp <span class="path">index.html</span>. Site mở bằng trình duyệt mặc định (nên dùng Chrome hoặc Edge).</li>
+          <li>Bấm <kbd>Ctrl</kbd> + <kbd>D</kbd> để lưu dấu trang, lần sau mở nhanh từ thanh dấu trang.</li>
+          <li>Đi giữa các trang bằng thanh menu trên cùng.</li>
+        </ol>
+        <div class="note"><h3>Khi không có mạng</h3><p>Mọi trang vẫn chạy bình thường. Chỉ có phông chữ đổi sang phông mặc định của Windows (vẫn đủ dấu tiếng Việt).</p></div>
+      </section>
+
+      <section id="so-do">
+        <h2>3. Dùng sơ đồ tư duy</h2>
+        <p>Mỗi sơ đồ mở ra với tên bài ở giữa và các nhánh chính đánh số theo trình tự dạy, xếp theo chiều kim đồng hồ. Đầu trang luôn có câu <b>Chốt bài</b>.</p>
+        <div class="tbl"><table>
+          <tr><th>Thao tác</th><th>Cách làm</th></tr>
+          <tr><td>Mở / thu một nhánh</td><td>Bấm vào ý đó. Nhãn <b>+số</b> cho biết còn bao nhiêu ý chưa mở. Sơ đồ tự dịch để nhánh vừa mở nằm gọn trong khung.</td></tr>
+          <tr><td>Di chuyển</td><td>Kéo chuột trên nền sơ đồ (máy tính bảng: kéo một ngón).</td></tr>
+          <tr><td>Phóng to, thu nhỏ</td><td>Lăn chuột, nút <b>− / +</b>, hoặc chụm hai ngón trên màn hình cảm ứng.</td></tr>
+          <tr><td>Đổi bài</td><td>Bấm tab tên bài, hoặc phím số <kbd>1</kbd>…<kbd>8</kbd>, hoặc phím mũi tên <kbd>←</kbd> <kbd>→</kbd>.</td></tr>
+          <tr><td>Mở nhanh nhiều cấp</td><td><b>Thu gọn</b> (<kbd>C</kbd>) · <b>Mở cấp 2</b> · <b>Mở hết</b> (<kbd>E</kbd>) · <b>Vừa khung</b> (<kbd>0</kbd>).</td></tr>
+          <tr><td>Chiếu lên máy chiếu</td><td>Bấm <b>Toàn màn hình</b>, bấm <kbd>Esc</kbd> để thoát.</td></tr>
+        </table></div>
+        <h3>Gợi ý dạy trên lớp</h3>
+        <ul>
+          <li>Đầu giờ: chỉ hiện nhánh chính để giới thiệu lộ trình bài học.</li>
+          <li>Trong giờ: mở dần từng nhánh khi dạy tới phần đó.</li>
+          <li>Cuối giờ: che sơ đồ, cho học sinh nói lại các nhánh rồi mở để đối chiếu. Các ý có <b>★</b> là ý cần nhớ.</li>
+        </ul>
+        <h3>Xuất sơ đồ gửi học sinh</h3>
+        <p>Bấm nút <b>Xuất cho học sinh</b> cạnh hàng tab trên trang sơ đồ, chọn <b>Bài đang xem</b> hoặc <b>Cả khối</b>, rồi chọn dạng file:</p>
+        <div class="tbl"><table>
+          <tr><th>Dạng file</th><th>Học sinh mở bằng</th><th>Phù hợp khi</th></tr>
+          <tr><td><b>Trang web mở từng ý (.html)</b> · khuyên dùng</td><td>Trình duyệt trên điện thoại hoặc máy tính (Chrome, Safari, Edge, cả trình xem trong Zalo). Chạm vào từng nhánh để mở, có nút Mở hết / Thu gọn, ý ★ được tô đậm.</td><td>Gửi qua Zalo, email để học sinh ôn bài, không cần mạng.</td></tr>
+          <tr><td><b>Gói sơ đồ cho học sinh (.zip)</b></td><td>Gửi nguyên file .zip. Học sinh giải nén, nhấp đúp <span class="path">Mo-so-do-tu-duy.html</span>: Trình sơ đồ tư duy mở bằng trình duyệt (máy tính, điện thoại), không cần cài. Trong gói còn file <b>.opml</b> (Xmind: <b>File → Import → OPML</b>) và <span class="path">HUONG_DAN.txt</span>.</td><td>Học sinh xem, mở/thu nhánh, sửa chữ, thêm, xoá ý, đánh dấu ★, tô màu nhánh; bấm <b>Lưu file</b> để có file .opml nộp lại; nút <b>Mở file…</b> để làm tiếp lần sau.</td></tr>
+          <tr><td><b>Sơ đồ FreeMind (.mm)</b></td><td>Freeplane, SimpleMind, MindMeister (nhánh con gập sẵn).</td><td>Học sinh dùng các phần mềm trên.</td></tr>
+          <tr><td><b>In hoặc lưu PDF</b></td><td>Máy in, hoặc file PDF mở trên mọi máy.</td><td>Phát bản giấy, dán vở; mọi nhánh mở sẵn, mỗi bài một trang.</td></tr>
+        </table></div>
+        <p class="muted">File tải về nằm trong thư mục Downloads (Tải xuống) của máy. Tên file có sẵn khối và bài, ví dụ <span class="path">So-do-tu-duy_Lop11_Bai03.html</span>. Chức năng này chạy trên site trong máy; bản xem trực tuyến trên Claude không tải file được.</p>
+        <h3>Sơ đồ tổng hợp 3 khối</h3>
+        <p>Trang <a href="so-do/tong-hop.html">so-do/tong-hop.html</a> có 3 cách xem (phím <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>): <b>Theo khối</b> (Lớp 10 → 12), <b>Theo mạch</b> (A, B, C, D, thấy kiến thức nâng dần qua 3 năm) và <b>Thông điệp chốt</b> (mỗi bài một câu, dùng ôn tập cuối kì). Sơ đồ này tự dựng từ dữ liệu của 3 khối nên luôn khớp với sơ đồ từng bài.</p>
+        <p>Mỗi bài cũng có thể mở thẳng bằng địa chỉ, ví dụ <span class="path">so-do/lop-11.html#bai-3</span>. Trang Tài liệu có nút “Sơ đồ tư duy” cạnh từng bài để mở đúng bài đó.</p>
+      </section>
+
+      <section id="them-tai-lieu">
+        <h2>4. Thêm tài liệu (slide, KHBD, phụ lục…)</h2>
+        <h3>Cách 1 · Tự động (làm lần đầu)</h3>
+        <ol class="steps">
+          <li>Để thư mục site nằm cạnh các thư mục <span class="path">Lớp 10</span>, <span class="path">Lớp 11</span>, <span class="path">Lớp 12</span>, <span class="path">GAME</span> (đúng như hiện nay, trong <span class="path">AI THANG 11.2026</span>).</li>
+          <li>Nhấp đúp <span class="path">NHAP-TAI-LIEU.bat</span>. Nếu Windows hiện “Windows protected your PC”, bấm <b>More info → Run anyway</b>.</li>
+          <li>Chờ cửa sổ báo “Đã chép … file mới”, bấm phím bất kì để đóng.</li>
+          <li>Mở lại trang Tài liệu, bấm <kbd>F5</kbd>.</li>
+        </ol>
+        <p>Script chỉ <b>chép</b>, không xoá hay di chuyển file gốc. Chạy lại lần nữa thì chỉ chép những file mới hoặc vừa sửa. Script lấy tài liệu từ:</p>
+        <div class="tbl"><table>
+          <tr><th>Nguồn</th><th>Chép vào</th></tr>
+          <tr><td>Lớp 10\KHBD_AI_Lớp 10 (KHBD, phụ lục) · Lớp 10\PPT dạy AI - Lớp 10\Thiết kế lại theo mẫu (tông sáng) (slide)</td><td><span class="path">tai-lieu\lop-10\bai-01 … bai-08</span></td></tr>
+          <tr><td>Lớp 11\Lớp 11 - Bài 0X… (KHBD, phụ lục, kho ảnh) · Lớp 11\KHBD soạn mới (KHBD, KHBD gộp, slide)</td><td><span class="path">tai-lieu\lop-11\bai-01 … bai-08</span></td></tr>
+          <tr><td>Lớp 12\Lớp 12 - Bài 0X… (KHBD, phụ lục, slide, kho ảnh)</td><td><span class="path">tai-lieu\lop-12\bai-01 … bai-07</span></td></tr>
+          <tr><td>Danh sách chủ đề, phiếu học tập dùng cho nhiều bài, Bộ ảnh lá lúa</td><td><span class="path">tai-lieu\lop-XX\chung</span></td></tr>
+          <tr><td>GAME\ (Olympia, Rung chuông vàng theo khối)</td><td><span class="path">tro-choi\lop-XX</span></td></tr>
+          <tr><td>D:\AI Claude\VIET PHAN MEM\1.KT LapTop, 2.DonDepMay</td><td><span class="path">cong-cu\phan-mem\KiemTraLaptop.zip, DonDepMay.zip</span></td></tr>
+        </table></div>
+        <p class="muted">Các file không chép: thư mục <span class="path">PPT Lop 10 cu</span> (bản slide cũ), file Sơ đồ tư duy .html cũ trong thư mục bài, file tạm <span class="path">~$…</span>, <span class="path">.DS_Store</span>.</p>
+
+        <h3>Cách 2 · Thêm, thay, xoá ngay trên trang Tài liệu (Chrome, Edge)</h3>
+        <ol class="steps">
+          <li>Mở trang <a href="tai-lieu.html">Tài liệu bài giảng</a>, bấm nút <b>Sửa tài liệu</b> (biểu tượng bút chì) ở góc phải dải tiêu đề. Sửa xong, bấm <b>Xong</b> để trang trở về chế độ xem.</li>
+          <li>Lần đầu, trình duyệt hỏi thư mục: chọn thư mục <span class="path">Website-GiaoDucAI-THPT</span> và bấm <b>Cho phép sửa</b>. Những lần sau chỉ cần bấm Cho phép.</li>
+          <li>Chọn khối ở thanh tab, chọn bài ở hàng nút Bài 1, Bài 2… bên dưới. Mỗi bài có nút <b>Thêm file</b>, hoặc <b>kéo thả file từ File Explorer</b> vào khung của bài. Mỗi tài liệu có <b>Thay bản mới</b> (chọn file mới, bản cũ vào Thùng rác) và <b>Xoá</b> (bấm hai lần để chắc chắn).</li>
+          <li>Danh mục tự cập nhật sau mỗi thay đổi, không cần chạy file .bat. Nút <b>Quét lại thư mục</b> dùng khi cô vừa chép file bằng File Explorer.</li>
+        </ol>
+        <div class="note"><h3>Thùng rác của site</h3><p>File xoá trên trang không mất ngay mà chuyển vào thư mục <span class="path">_thung-rac</span> của site. Mở mục <b>Thùng rác của site</b> trên trang Tài liệu để <b>Khôi phục</b> về đúng chỗ cũ, <b>Xoá hẳn</b> từng file hoặc <b>Dọn sạch thùng rác</b>. File đã xoá cũng được ghi vào <span class="path">data\da-xoa.txt</span> để <span class="path">NHAP-TAI-LIEU.bat</span> không chép lại; khôi phục thì tên file tự được gỡ khỏi danh sách này.</p></div>
+        <p class="muted">Nếu báo lỗi “Chưa làm được”: file có thể đang mở trong Word hoặc PowerPoint, đóng file rồi thử lại. Firefox và Safari chưa hỗ trợ tính năng này; dùng Cách 3.</p>
+
+        <h3>Cách 3 · Tự chép bằng tay trong File Explorer</h3>
+        <ol class="steps">
+          <li>Chép file vào đúng thư mục theo bảng bên dưới. Có thể tạo thêm thư mục con (ví dụ kho ảnh); site hiện cả thư mục con thành một mục “Kho học liệu”.</li>
+          <li>Nhấp đúp <span class="path">CAP-NHAT-DANH-MUC.bat</span>.</li>
+          <li>Mở lại trang Tài liệu, bấm <kbd>F5</kbd>.</li>
+        </ol>
+        <div class="tbl"><table>
+          <tr><th>Tài liệu</th><th>Chép vào thư mục</th></tr>
+          <tr><td>Slide, KHBD, phụ lục, phiếu của <b>Bài 3 lớp 11</b></td><td><span class="path">tai-lieu\lop-11\bai-03\</span></td></tr>
+          <tr><td>Tài liệu dùng cho nhiều bài của một khối</td><td><span class="path">tai-lieu\lop-11\chung\</span></td></tr>
+        </table></div>
+        <h3>Site nhận loại tài liệu theo tên file</h3>
+        <div class="tbl"><table>
+          <tr><th>Tên file có chứa</th><th>Hiện thành</th></tr>
+          <tr><td>“Olympia”, “Rung chuông”</td><td>Trò chơi ôn tập</td></tr>
+          <tr><td>“Slide” hoặc đuôi .pptx</td><td>Slide</td></tr>
+          <tr><td>“KHBD”</td><td>KHBD</td></tr>
+          <tr><td>“Phụ lục” hoặc “Phu_luc”</td><td>Phụ lục</td></tr>
+          <tr><td>“Phiếu”</td><td>Phiếu học tập</td></tr>
+          <tr><td>Ảnh .png, .jpg</td><td>Ảnh</td></tr>
+        </table></div>
+        <div class="note warn"><h3>Muốn bỏ một tài liệu</h3><p>Xoá (hoặc chuyển đi) file đó trong thư mục <span class="path">tai-lieu</span>, rồi chạy <span class="path">CAP-NHAT-DANH-MUC.bat</span>. Ví dụ Lớp 11 Bài 1–4 đang có hai bản KHBD (bản trong thư mục bài và bản “soạn mới”); cô giữ bản nào thì xoá bản kia.</p></div>
+      </section>
+
+      <section id="phan-mem">
+        <h2>5. Thêm phần mềm, công cụ BAT</h2>
+        <ol class="steps">
+          <li>Nén thư mục phần mềm thành file .zip (chuột phải thư mục → <b>Send to → Compressed (zipped) folder</b>).</li>
+          <li>Chép file .zip vào <span class="path">cong-cu\phan-mem\</span>.</li>
+          <li>Nhấp đúp <span class="path">CAP-NHAT-DANH-MUC.bat</span>. Gói mới hiện ở mục “Gói phần mềm khác” trên trang Công cụ.</li>
+          <li>Muốn có mô tả và các bước chạy: mở <span class="path">data\phan-mem.js</span> bằng Notepad, chép một khối <code>{ … }</code> trong <code>window.PHAN_MEM</code>, sửa <code>file</code> cho trùng tên gói .zip, sửa tên, mô tả, yêu cầu, các bước. Lưu lại và tải lại trang.</li>
+        </ol>
+        <pre>{
+  file: 'TenGoiMoi.zip',
+  ten: 'Tên phần mềm',
+  moTa: 'Phần mềm làm gì, cho ai.',
+  yeuCau: 'Windows 10/11 · …',
+  cachChay: ['Bước 1…', 'Bước 2…'],
+  luuY: 'Điều cần chú ý.',
+  nhan: ['Windows']
+},</pre>
+        <p>Bốn phần mềm hiện có: <b>Bộ công cụ PDF</b> (Chuyển đổi · Ghép · Chỉnh sửa PDF, cần Python, chạy <span class="path">ChayBoCongCuPDF.bat</span>), <b>Chuyển sang PDF hàng loạt</b> (cần Microsoft Office, chạy <span class="path">ChuyenSangPDF.bat</span>), <b>Kiểm tra laptop cũ</b> (chạy <span class="path">ChayKiemTra.bat</span>, cần quyền Administrator) và <b>Dọn dẹp máy</b> (cần Python, chạy <span class="path">ChayChuongTrinh.bat</span>). Cách chạy chi tiết ghi trên trang <a href="cong-cu.html">Công cụ</a>.</p>
+
+        <h3 id="cong-cu-bat">Thêm công cụ viết dưới dạng file BAT</h3>
+        <p>File <b>.bat</b> là cách gọn nhất để đóng gói một công cụ Windows: người dùng chỉ cần nhấp đúp, không phải cài đặt. Một gói nên có cấu trúc như gói <b>Chuyển sang PDF</b>:</p>
+        <pre>TenCongCu\                 ← thư mục gói (tên không dấu, không khoảng trắng)
+├─ TenCongCu.bat           ← file người dùng nhấp đúp (hoặc kéo thả file vào)
+├─ TenCongCu.ps1           ← phần xử lý chính bằng PowerShell (nếu cần), BAT gọi tới
+└─ HUONG_DAN.txt           ← công dụng, yêu cầu, cách dùng, lỗi thường gặp</pre>
+
+        <h3>Khung file BAT nên dùng</h3>
+        <p>Chép khung dưới đây vào Notepad, sửa tên rồi lưu thành <span class="path">TenCongCu.bat</span> (ô <b>Save as type</b> chọn <i>All files</i>):</p>
+        <pre>@echo off
+chcp 65001 &gt;nul
+title Ten cong cu
+rem Mo ta ngan: cong cu lam gi, cho ai.
+set "PS1=%~dp0TenCongCu.ps1"
+if not exist "%PS1%" (
+  echo KHONG TIM THAY TenCongCu.ps1. Hay giai nen ca goi .zip truoc khi chay.
+  pause
+  exit /b
+)
+powershell -NoProfile -ExecutionPolicy Bypass -File "%PS1%" %*
+echo.
+pause</pre>
+        <p>Công cụ cần quyền quản trị (sửa hệ thống, đọc nhật ký lỗi…): thêm ngay sau dòng <code>title</code> đoạn tự xin quyền như trong gói Kiểm tra laptop:</p>
+        <pre>net session &gt;nul 2&gt;&amp;1
+if %errorlevel% neq 0 (
+  powershell -NoProfile -Command "Start-Process -FilePath '%~f0' -Verb RunAs"
+  exit /b
+)</pre>
+
+        <h3>Quy tắc để BAT chạy được trên mọi máy</h3>
+        <div class="tbl"><table>
+          <tr><th>Quy tắc</th><th>Lí do</th></tr>
+          <tr><td>Trong file <span class="path">.bat</span> chỉ viết chữ <b>không dấu</b>; câu chữ tiếng Việt có dấu để trong file <span class="path">.ps1</span>, lưu dạng <b>UTF-8 with BOM</b> (Notepad: Save as → Encoding).</td><td>BAT có dấu dễ hiện sai chữ hoặc chạy lỗi trên Windows khác ngôn ngữ; PowerShell 5 cần BOM để đọc đúng tiếng Việt.</td></tr>
+          <tr><td>Dùng <code>%~dp0</code> để chỉ thư mục chứa file BAT; không ghi cứng đường dẫn kiểu <code>C:\Users\TenMinh\…</code>.</td><td>Gói được giải nén ở chỗ khác nhau trên mỗi máy.</td></tr>
+          <tr><td>Luôn đặt đường dẫn trong ngoặc kép: <code>"%PS1%"</code>.</td><td>Tên thư mục có khoảng trắng (ví dụ <i>TAP HUAN</i>) làm lệnh bị cắt.</td></tr>
+          <tr><td>Truyền <code>%*</code> cho PowerShell.</td><td>Cho phép kéo thả thư mục, file vào biểu tượng BAT.</td></tr>
+          <tr><td>Kết thúc bằng <code>pause</code>.</td><td>Cửa sổ không tự tắt, người dùng kịp đọc kết quả, lỗi.</td></tr>
+          <tr><td>Dùng <code>-ExecutionPolicy Bypass</code> chỉ cho lần chạy này; không sửa chính sách của máy.</td><td>Máy trường thường chặn script; Bypass không để lại thay đổi.</td></tr>
+          <tr><td>Hỏi lại trước khi xoá, ghi đè; ưu tiên chuyển vào thư mục cách ly, Thùng rác.</td><td>Người dùng bấm nhầm vẫn khôi phục được.</td></tr>
+          <tr><td>Không tải, chạy file từ Internet bên trong BAT nếu không thật cần.</td><td>Phần mềm diệt virus dễ chặn; khó kiểm soát an toàn.</td></tr>
+        </table></div>
+
+        <h3>Đưa công cụ BAT lên trang Công cụ</h3>
+        <ol class="steps">
+          <li>Chạy thử trên máy mình, rồi trên <b>một máy khác</b> (máy chưa cài gì thêm). Thử cả thư mục có tên tiếng Việt, có khoảng trắng.</li>
+          <li>Chuột phải thư mục gói → <b>Send to → Compressed (zipped) folder</b>. Đặt tên .zip không dấu, ví dụ <span class="path">TenCongCu.zip</span>.</li>
+          <li>Chép file .zip vào <span class="path">cong-cu\phan-mem\</span> rồi nhấp đúp <span class="path">CAP-NHAT-DANH-MUC.bat</span>.</li>
+          <li>Thêm khối mô tả vào đầu <code>window.PHAN_MEM</code> trong <span class="path">data\phan-mem.js</span> (mẫu bên dưới), sửa <code>file</code> trùng tên .zip. Lưu, tải lại trang Công cụ (F5).</li>
+        </ol>
+        <pre>{
+  file: 'TenCongCu.zip',
+  ten: 'Tên công cụ hiển thị',
+  moTa: 'Công cụ làm gì, dùng khi nào, cho ai (2-3 câu).',
+  yeuCau: 'Windows 10/11 · không cần cài thêm',
+  cachChay: ['Giải nén gói .zip ra một thư mục.', 'Nhấp đúp TenCongCu.bat.', 'Làm theo hướng dẫn trong cửa sổ.'],
+  luuY: 'File gốc không bị sửa. / Cần quyền Administrator.',
+  nhan: ['Windows', 'BAT', 'Không cần cài đặt']
+},</pre>
+        <div class="note"><h3>Kiểm tra nhanh trước khi chia sẻ</h3><ul>
+          <li>Nhấp đúp chạy được; kéo thả (nếu có) chạy được.</li>
+          <li>Chữ tiếng Việt trong cửa sổ hiện đúng dấu.</li>
+          <li>Có <span class="path">HUONG_DAN.txt</span>; câu báo lỗi nói rõ cần làm gì.</li>
+          <li>Không xoá, không ghi đè file người dùng mà không hỏi.</li>
+          <li>Trên máy khác: nếu Windows báo <i>Windows protected your PC</i>, bấm <b>More info → Run anyway</b>; hoặc chuột phải file .zip → Properties → <b>Unblock</b> trước khi giải nén.</li>
+        </ul></div>
+      </section>
+
+      <section id="hop-cong-cu">
+        <h2>6. Hộp công cụ dạy học</h2>
+        <p>Trang <a href="hop-cong-cu.html">Hộp công cụ</a> chạy ngay trên trình duyệt, không cần mạng, không gửi dữ liệu đi đâu.</p>
+        <h3>Dùng chung cho mọi công cụ</h3>
+        <ol class="steps">
+          <li><b>Mở:</b> trang Công cụ › nút <b>Mở hộp công cụ</b>, hoặc bấm thẳng thẻ của công cụ cần dùng. Chọn công cụ khác ở hàng tab trên đầu trang.</li>
+          <li><b>Chiếu lên tivi:</b> phím <kbd>F11</kbd> để trình duyệt toàn màn hình; đồng hồ có nút <b>Toàn màn hình</b> riêng, số rất lớn. <kbd>Esc</kbd> để thoát.</li>
+          <li><b>Mở sẵn trước giờ:</b> mỗi công cụ có địa chỉ riêng (ví dụ <span class="path">hop-cong-cu.html#prompt</span>); lưu dấu trang bằng <kbd>Ctrl</kbd>+<kbd>D</kbd> để vào lớp là mở ngay.</li>
+          <li><b>Dữ liệu:</b> thông tin nhập (danh sách lớp, câu lệnh, ma trận) chỉ lưu trên trình duyệt của máy đang dùng. Dùng máy chung thì bấm <b>Xoá</b> trước khi rời lớp.</li>
+        </ol>
+        <h3>Đồng hồ hoạt động</h3>
+        <ol>
+          <li>Bấm một mốc có sẵn (10 giây … 15 phút) hoặc nhập <b>Phút</b>, <b>Giây</b>.</li>
+          <li>Gõ <b>Tên hoạt động</b> (ví dụ “Thảo luận nhóm – Phiếu 10.2.2”) để học sinh biết đang làm gì.</li>
+          <li><b>Bắt đầu</b> / tạm dừng; <b>+1 phút</b> khi các nhóm cần thêm giờ; <b>Đặt lại</b> để làm lại. Hết giờ có chuông (bấm Bắt đầu một lần để trình duyệt cho phát âm thanh).</li>
+        </ol>
+        <p class="muted">Mẹo: trò chơi “Giơ thẻ trong 10 giây” – chiếu toàn màn hình, hết chuông mới cho giơ thẻ.</p>
+        <h3>Gọi tên và chia nhóm</h3>
+        <ol>
+          <li>Dán danh sách lớp, mỗi dòng một tên (chép nguyên cột Họ tên từ Excel là được). Nút <b>Điền danh sách mẫu</b> để dạy thử.</li>
+          <li><b>Gọi tên</b>: mỗi lần bấm ra một bạn, không lặp cho tới khi gọi hết lớp; <b>Gọi lại từ đầu</b> khi sang hoạt động mới.</li>
+          <li><b>Chia nhóm</b>: chọn chia theo <i>số nhóm</i> hoặc <i>số người mỗi nhóm</i>, nhập số, bấm Chia nhóm; bấm lại để chia khác.</li>
+        </ol>
+        <h3>Tạo câu lệnh (prompt) 5 thành phần</h3>
+        <ol>
+          <li>Học sinh điền 5 ô: <b>Mục tiêu · Bối cảnh · Nhiệm vụ · Yêu cầu đầu ra · Giới hạn</b>; câu lệnh hoàn chỉnh hiện ngay bên dưới.</li>
+          <li>Danh sách kiểm tra báo thành phần còn thiếu; dòng cảnh báo đỏ hiện khi câu lệnh có số điện thoại, email.</li>
+          <li><b>Sao chép câu lệnh</b> để dán vào công cụ AI (nếu lớp được dùng); <b>Điền ví dụ</b> để làm mẫu.</li>
+        </ol>
+        <p class="muted">Mẹo (Lớp 10 Bài 4, Lớp 11 Bài 5): cho cả lớp so sánh câu lệnh thiếu “Yêu cầu đầu ra” với câu lệnh đủ 5 thành phần.</p>
+        <h3>Công cụ nào dùng ở bài nào</h3>
+        <div class="tbl"><table>
+          <tr><th>Công cụ</th><th>Dùng khi</th></tr>
+          <tr><td><a href="hop-cong-cu.html#dong-ho">Đồng hồ hoạt động</a></td><td>Bấm giờ trò chơi “Giơ thẻ trong 10 giây”, thảo luận nhóm, trình bày. Số lớn để chiếu, có chuông báo.</td></tr>
+          <tr><td><a href="hop-cong-cu.html#goi-ten">Gọi tên &amp; chia nhóm</a></td><td>Dán danh sách lớp; gọi tên ngẫu nhiên không lặp; chia nhóm đều. Danh sách chỉ lưu trên máy đang dùng.</td></tr>
+          <tr><td><a href="hop-cong-cu.html#prompt">Tạo prompt 5 thành phần</a></td><td>Lớp 10 Bài 4, Lớp 11 Bài 5: học sinh điền 5 ô, công cụ ghép câu lệnh, chỉ ra thành phần thiếu, cảnh báo nếu có số điện thoại, email.</td></tr>
+        </table></div>
+      </section>
+
+      <section id="tro-choi">
+        <h2>7. Trò chơi ôn tập</h2>
+        <p>Trang <a href="tro-choi.html">Trò chơi</a> có Rung chuông vàng (đầu năm, khảo sát đầu vào) và Đường lên đỉnh Olympia (cuối năm, đúc kết) cho từng khối. Mỗi trò chơi có hai cách dùng: <b>Chơi trên web</b> hoặc <b>Tải PowerPoint</b> gốc.</p>
+        <h3>Chơi trên web</h3>
+        <ul>
+          <li><b>Rung chuông vàng:</b> màn hình luật chơi → 15 câu → câu hỏi phụ. Bấm <b>Đếm giờ 10 giây</b> (phát nhạc của mẫu RCV), <b>Hiện đáp án</b> (ô đúng sáng xanh). Phím <kbd>Space</kbd> đi lần lượt đếm giờ → đáp án → câu tiếp; <kbd>←</kbd> <kbd>→</kbd> chuyển câu; các nút số ở dưới để nhảy tới câu bất kì.</li>
+          <li><b>Olympia:</b> bảng điểm 4 đội ở trên (bấm vào tên để sửa, nút +5 … +40, −10). Thanh tab chọn Thể lệ, Vòng 1–4. Vòng 2 có bảng ô chữ: bấm hàng ngang để xem gợi ý, “Mở ô chữ” để hiện đáp án, “Mở từ khoá” khi có đội đoán đúng. Điểm được nhớ trên máy; nút “Đặt lại điểm các đội” ở tab Thể lệ.</li>
+          <li>Nút <b>Âm thanh</b> bật/tắt nhạc; nút <b>Toàn màn hình</b> để chiếu.</li>
+        </ul>
+        <h3>Thêm hoặc sửa trò chơi</h3>
+        <ol class="steps">
+          <li>Sửa câu hỏi ngay trong file PowerPoint (giữ nguyên bố cục).</li>
+          <li>Đặt tên theo mẫu <span class="path">Rung_chuong_vang_…_Lop10.pptx</span> hoặc <span class="path">Olympia_…_Lop11.pptx</span> và chép vào <span class="path">tro-choi\lop-10</span> (… <span class="path">lop-12</span>). Nếu chép vào thư mục <span class="path">GAME</span> gốc thì chạy <span class="path">NHAP-TAI-LIEU.bat</span>.</li>
+          <li>Nhấp đúp <span class="path">CAP-NHAT-DANH-MUC.bat</span>: script tự đọc câu hỏi, phương án và đáp án từ file PowerPoint (đáp án là ô có hiệu ứng nhấp nháy ở slide đáp án, hoặc ô tô sáng ở vòng Tăng tốc) và báo số câu đọc được.</li>
+        </ol>
+        <div class="note warn"><h3>Nếu cửa sổ báo “câu chưa đọc được đáp án”</h3><p>Mở slide đáp án của câu đó trong PowerPoint, kiểm tra ô đáp án đúng có hiệu ứng nhấp nháy (Rung chuông vàng) hoặc ô tô sáng đặt đúng hàng (Olympia vòng 3) như các câu khác, lưu lại rồi chạy lại <span class="path">CAP-NHAT-DANH-MUC.bat</span>.</p></div>
+      </section>
+
+      <section id="bai-tap">
+        <h2>8. Bài tập, bài tổng hợp và thực hành</h2>
+        <p>Trang <a href="bai-tap.html">Bài tập</a> có bài tập cho cả 23 bài. Mỗi bài gồm <b>20 câu trắc nghiệm</b> bốn phương án (một phương án đúng) và <b>3 câu đúng/sai</b>, mỗi câu 4 ý a–d. Thang điểm 10: Phần I mỗi câu 0,35 điểm; Phần II mỗi câu tối đa 1 điểm (đúng 1 ý 0,1 · 2 ý 0,25 · 3 ý 0,5 · 4 ý 1).</p>
+        <h3>Ba nút ở mỗi bài</h3>
+        <ul>
+          <li><b>Làm bài:</b> học sinh làm ngay trên site. Câu hỏi và phương án tự đảo mỗi lượt; bài đang làm được tự lưu trên máy. Nộp xong thấy điểm, đáp án và giải thích từng câu.</li>
+          <li><b>Xem đề &amp; đáp án:</b> đề dạng giấy cho giáo viên, có bảng đáp án. Bỏ dấu ở ô “Hiện đáp án và giải thích” rồi bấm <b>In / lưu PDF</b> để in đề phát cho học sinh.</li>
+          <li><b>Xuất cho học sinh:</b> chọn thời gian (hết giờ tự nộp), đảo câu, cho xem đáp án sau khi nộp, cho làm lại; trình duyệt tải về một tệp <span class="path">Bai-tap-AI-LopXX-BaiYY.html</span>.</li>
+        </ul>
+        <h3>Giao bài trong phòng máy</h3>
+        <ol class="steps">
+          <li>Xuất tệp làm bài như trên. Tệp chạy được khi không có mạng; đáp án trong tệp được mã hoá để học sinh không mở ra xem được bằng cách thông thường.</li>
+          <li>Gửi tệp cho cả lớp bằng nút “Gửi tệp” của phần mềm <a href="cong-cu.html">Quản lý phòng máy</a>, hoặc qua USB, Zalo, Google Classroom.</li>
+          <li>Học sinh mở tệp bằng Chrome hoặc Edge, nhập họ tên, lớp rồi làm bài.</li>
+          <li>Nộp bài xong, học sinh bấm <b>Lưu phiếu kết quả</b> và gửi tệp phiếu (<span class="path">KetQua-L10B01-…html</span>) lại cho giáo viên, ví dụ bằng nút “Nộp bài” của phần mềm phòng máy. Phiếu có điểm, đáp án từng câu và mã kiểm tra.</li>
+        </ol>
+        <div class="note"><h3>Khi bỏ chọn “Cho làm lại”</h3><p>Một học sinh đã nộp thì không làm lại được trên máy đó với cùng họ tên, lớp. Máy dùng chung cho nhiều lớp vẫn để học sinh khác (tên khác) làm bài bình thường.</p></div>
+        <h3>Bài trắc nghiệm tổng hợp (6 bài)</h3>
+        <p>Mỗi khối có 2 bài tổng hợp, hiện ngay trong danh sách bài (thẻ màu tím và màu cam đất):</p>
+        <ul>
+          <li><b>Tổng hợp đợt 1:</b> đứng sau Bài 3, ôn và nối kiến thức Bài 1–3.</li>
+          <li><b>Tổng hợp cuối chuyên đề:</b> đứng sau bài cuối của khối (Bài 8 với lớp 10, 11; Bài 7 với lớp 12), nối kiến thức cả khối.</li>
+        </ul>
+        <p>Cấu trúc và thang điểm giống bài sau bài học (20 trắc nghiệm + 3 đúng/sai). Câu hỏi đặt trong tình huống cần dùng kiến thức nhiều bài cùng lúc. Thời gian gợi ý 30 phút, có sẵn khi bấm “Xuất cho học sinh”; tệp xuất có tên <span class="path">Tong-hop-AI-LopXX-Dot1.html</span> hoặc <span class="path">…-Cuoi-chuyen-de.html</span>.</p>
+        <h3>Bài tập thực hành (29 phiếu)</h3>
+        <p>Nút <b>Thực hành</b> có ở cả 23 bài và 6 thẻ tổng hợp. Nút này mở phiếu gồm: mục tiêu, chuẩn bị, các nhiệm vụ theo bước, sản phẩm cần nộp, bảng tiêu chí chấm (thang 10, có cột “Đạt” để giáo viên ghi điểm), lưu ý an toàn dữ liệu, và khung ghi bài của học sinh.</p>
+        <ul>
+          <li><b>Phiếu theo bài:</b> 25–45 phút, làm cá nhân, theo cặp hoặc theo nhóm. Nhiều phiếu làm được không cần máy; phiếu nào cần máy (Teachable Machine, chatbot) đều có cách làm thay trên giấy.</li>
+          <li><b>Phiếu theo đợt:</b> dự án nhỏ 2–4 tiết. Đợt 1 làm sau Bài 3, đợt cuối làm sau khi học hết các bài; nên giao cùng lúc với bài trắc nghiệm tổng hợp của đợt đó.</li>
+          <li>Bấm <b>In / lưu PDF</b> để phát phiếu giấy, hoặc <b>Tải phiếu (.html)</b> để gửi qua phần mềm phòng máy; học sinh mở bằng trình duyệt, không cần mạng.</li>
+        </ul>
+        <h3>Sửa hoặc thêm câu hỏi</h3>
+        <p>Đề tổng hợp nằm trong <span class="path">data\tong-hop-10.js</span>, <span class="path">tong-hop-11.js</span>, <span class="path">tong-hop-12.js</span>. Phiếu thực hành nằm trong <span class="path">data\thuc-hanh-10.js</span>, <span class="path">thuc-hanh-11.js</span>, <span class="path">thuc-hanh-12.js</span>. Câu hỏi sau bài học nằm trong <span class="path">data\bai-tap-10.js</span>, <span class="path">bai-tap-11.js</span>, <span class="path">bai-tap-12.js</span>. Mỗi câu trắc nghiệm viết theo thứ tự: câu hỏi, <b>đáp án đúng</b>, ba phương án sai, giải thích; trang tự đảo vị trí phương án khi làm bài. Mở tệp bằng Notepad, sửa chữ trong dấu ngoặc kép, giữ nguyên dấu phẩy và ngoặc vuông, lưu lại (mã hoá UTF-8).</p>
+      </section>
+
+      <section id="chia-se">
+        <h2>9. Chia sẻ site cho đồng nghiệp</h2>
+        <ul>
+          <li><b>Qua USB hoặc ổ mạng:</b> chép nguyên thư mục <span class="path">Website-GiaoDucAI-THPT</span>. Người nhận mở <span class="path">index.html</span> là dùng được.</li>
+          <li><b>Qua Google Drive, Zalo:</b> chuột phải thư mục → nén .zip rồi gửi. Người nhận giải nén trước khi mở; mở trực tiếp trong Drive sẽ không chạy.</li>
+          <li><b>Đưa lên mạng nội bộ của trường:</b> chép thư mục lên máy chủ web của trường. Lưu ý mọi file trong <span class="path">tai-lieu</span> sẽ tải được bởi ai mở được site.</li>
+        </ul>
+        <p>Khi chép sang máy khác mà không mang theo các thư mục Lớp 10, 11, 12 gốc thì tài liệu đã nhập vẫn còn đủ; chỉ có nút <span class="path">NHAP-TAI-LIEU.bat</span> không còn gì để chép thêm.</p>
+      </section>
+
+      <section id="dien-thoai">
+        <h2>10. Xem trên điện thoại</h2>
+        <p>Mọi trang tự co theo màn hình điện thoại: menu gọn lại, các thẻ xếp thành một cột, bảng rộng thì vuốt ngang trong khung.</p>
+        <h3>Sơ đồ tư duy trên điện thoại</h3>
+        <ul>
+          <li>Mỗi sơ đồ có nút chuyển <b>Sơ đồ | Danh sách</b> ở cạnh hàng tab bài học.</li>
+          <li><b>Danh sách</b> (mặc định trên điện thoại): các nhánh hiện thành từng thẻ chữ to; chạm vào một nhánh để mở các ý bên trong. Câu <b>Chốt bài</b> nằm trên cùng. Các nút Thu gọn, Mở cấp 2, Mở hết vẫn dùng được.</li>
+          <li><b>Sơ đồ</b>: trên màn hình dọc, mọi nhánh xếp về bên phải để chữ to hơn. Chụm hai ngón để phóng to, kéo một ngón để di chuyển.</li>
+          <li>Site nhớ cách xem cô chọn lần trước trên từng máy.</li>
+        </ul>
+        <h3>Đưa site lên điện thoại</h3>
+        <p>Điện thoại không mở được cả một thư mục web chép từ máy tính, nên cần một trong các cách sau:</p>
+        <div class="tbl"><table>
+          <tr><th>Cách</th><th>Phù hợp khi</th><th>Lưu ý</th></tr>
+          <tr><td><b>Gửi đường link sơ đồ online</b> (bản Lớp 10, 11, 12 đã đăng trên Claude)</td><td>Chỉ cần học sinh xem sơ đồ tư duy</td><td>Cô bấm <b>Share</b> trên trang đó để cho người khác mở được.</td></tr>
+          <tr><td><b>Đưa lên máy chủ web của trường</b></td><td>Dùng lâu dài cho cả tổ, có cả tài liệu</td><td>Nhờ cán bộ quản trị chép nguyên thư mục site lên.</td></tr>
+          <tr><td><b>Dịch vụ web tĩnh miễn phí</b> (ví dụ Netlify Drop, GitHub Pages)</td><td>Trường chưa có máy chủ</td><td>Kéo thả thư mục site là có địa chỉ web. Ai có địa chỉ đều xem và tải được tài liệu trong <span class="path">tai-lieu</span>: chỉ đưa lên những gì được phép công khai.</td></tr>
+        </table></div>
+        <p>Muốn mở trên điện thoại thì đặt mục <b>Thêm vào màn hình chính</b> (Chrome: menu ⋮; Safari: nút Chia sẻ) để có biểu tượng mở nhanh như một ứng dụng.</p>
+      </section>
+
+      <section id="hoi-dap">
+        <h2>11. Câu hỏi thường gặp</h2>
+        <h3>Nút “Mở thư mục” trên trang Tài liệu không làm gì?</h3>
+        <p>Nút này mở File Explorer và chọn sẵn file, không tải file về. Mỗi máy cần cài một lần: nhấp đúp <span class="path">CAI-DAT-NUT-MO-THU-MUC.bat</span> trong thư mục site, chọn <b>1</b>. Khi bấm nút, trình duyệt hỏi có mở ứng dụng “Windows Based Script Host” không: bấm <b>Mở</b> (có thể tick “Luôn cho phép” nếu trình duyệt có ô này). Muốn gỡ, chạy lại tệp .bat và chọn <b>2</b>. Bộ cài chỉ ghi vào tài khoản Windows đang dùng, không cần quyền Administrator; nút chỉ mở được file nằm trong các thư mục <span class="path">tai-lieu</span>, <span class="path">tro-choi</span>, <span class="path">cong-cu</span> của site.</p>
+        <h3>Đã chép thêm file nhưng trang Tài liệu không thấy?</h3>
+        <p>Chạy <span class="path">CAP-NHAT-DANH-MUC.bat</span> rồi bấm <kbd>F5</kbd>. Kiểm tra file nằm đúng thư mục <span class="path">bai-0X</span> (2 chữ số).</p>
+        <h3>Windows chặn file .bat?</h3>
+        <p>Bấm <b>More info → Run anyway</b>. Hai file .bat chỉ chạy script trong thư mục <span class="path">scripts</span> của site; có thể mở bằng Notepad để xem nội dung.</p>
+        <h3>Muốn sửa nội dung một sơ đồ tư duy?</h3>
+        <p>Nội dung sơ đồ nằm trong <span class="path">so-do\lop-XX.html</span> (phần <code>const LESSONS</code>) và bản dùng chung <span class="path">data\bai-hoc.js</span>. Hai chỗ phải sửa giống nhau; nên nhờ người soạn site sinh lại để tránh lệch.</p>
+        <h3>Phần mềm diệt virus cảnh báo gói .zip?</h3>
+        <p>Gói chứa file .bat và script PowerShell, Python nên đôi khi bị cảnh báo nhầm. Chỉ chạy gói lấy từ site này; có thể mở file .bat bằng Notepad để kiểm tra trước.</p>
+      </section>
+    </article>
+  </div>
+</main>
+
+<footer class="footer"><div class="wrap"><span>Kho học liệu Giáo dục AI THPT</span><a href="#cau-truc">Lên đầu trang ↑</a></div><div class="wrap tac-gia"><span>Biên soạn: <b>ThS. Dương Thị Thu Hiền</b> · Giáo viên Tin học, Trường THPT Trần Suyền, Phú Hòa 2, Đắk Lắk</span><span>Liên hệ: <a href="tel:0353036999">035.30.36.999</a></span></div></footer>
+<script src="data/drive.js"></script>
+<script src="assets/xem-drive.js"></script>
+</body>
+</html>

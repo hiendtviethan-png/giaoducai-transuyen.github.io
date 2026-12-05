@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trò chơi ôn tập AI THPT</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.game{display:flex;flex-direction:column;gap:10px;border-top:4px solid var(--c)}
+.game .kind{display:flex;align-items:center;gap:10px}
+.game .kind span{font:700 11.5px/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--c);background:color-mix(in srgb, var(--c) 12%, var(--surface));padding:6px 9px;border-radius:999px}
+.game ul{margin:2px 0 0;padding-left:20px;font-size:14px;color:var(--muted)}
+.game .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.game .meta{font-size:12.5px;color:var(--muted)}
+.rcv{--c:#C2860B} .oly{--c:var(--blue)}
+:root[data-theme="dark"] .rcv{--c:#F2B53A}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .rcv{--c:#F2B53A}}
+.grade-head{display:flex;align-items:center;gap:12px;margin:30px 0 12px}
+.grade-head .dot{width:12px;height:12px;border-radius:50%;background:var(--g)}
+.files{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden}
+.files li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:11px 16px}
+.files li + li{border-top:1px dashed var(--line)}
+.files .name{overflow-wrap:anywhere}
+.files .meta{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.files a{font:600 13px/1 var(--f-body);text-decoration:none;color:var(--blue);padding:8px 10px;border:1px solid var(--line);border-radius:9px;white-space:nowrap}
+@media (max-width:620px){.files li{grid-template-columns:minmax(0,1fr) auto}.files .meta{grid-column:1}}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+</style>
+<script src="assets/chi-xem.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Trang chủ">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="var(--brand)"/><g stroke="var(--on-brand)" stroke-width="1.8" fill="none"><path d="M9 11l8 6 8-6M9 23l8-6 8 6"/></g><g fill="var(--on-brand)"><circle cx="9" cy="11" r="2.6"/><circle cx="9" cy="23" r="2.6"/><circle cx="17" cy="17" r="3"/><circle cx="25" cy="11" r="2.6"/><circle cx="25" cy="23" r="2.6"/></g></svg>
+      <span>Giáo dục AI THPT<small>Kho học liệu lớp 10 · 11 · 12</small></span>
+    </a>
+    <nav class="nav" aria-label="Điều hướng chính">
+      <a href="index.html">Trang chủ</a>
+      <a href="so-do-tu-duy.html">Sơ đồ<span class="nl"> tư duy</span></a>
+      <a href="tai-lieu.html">Tài liệu<span class="nl"> bài giảng</span></a>
+      <a href="bai-tap.html">Bài tập</a>
+      <a href="tro-choi.html" aria-current="page">Trò chơi</a>
+      <a href="cong-cu.html">Công cụ</a>
+      <a href="huong-dan.html">Hướng dẫn</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero page-hero">
+  <div class="wrap">
+    <p class="eyebrow">Trò chơi ôn tập</p>
+    <h1>Rung chuông vàng và Đường lên đỉnh Olympia</h1>
+    <p>Mỗi khối có hai trò chơi: <b>Rung chuông vàng</b> đầu năm để khảo sát hiểu biết ban đầu, <b>Olympia</b> cuối năm để đúc kết. Chơi ngay trên web (có đồng hồ, đáp án, bảng điểm 4 đội), hoặc tải file PowerPoint gốc.</p>
+  </div>
+</section>
+
+<main class="section">
+  <div class="wrap">
+    <div id="emptyNote" class="note warn" hidden>
+      <h3>Chưa có trò chơi</h3>
+      <p>Nhấp đúp <span class="path">NHAP-TAI-LIEU.bat</span> để chép trò chơi từ thư mục GAME vào site, rồi tải lại trang này.</p>
+    </div>
+    <div id="grades"></div>
+
+
+    <div class="section-head" style="margin-top:36px"><div><p class="eyebrow">Cách tổ chức</p><h2>Gợi ý tổ chức trên lớp</h2></div></div>
+    <div class="how">
+      <div class="card"><h3>Rung chuông vàng</h3><p>Cả lớp cùng chơi bằng 4 tờ giấy A, B, C, D. Bấm <b>Đếm giờ 10 giây</b> (có nhạc), hết giờ học sinh giơ đáp án, bấm <b>Hiện đáp án</b>. Phím <kbd>Space</kbd> đi lần lượt: đếm giờ → đáp án → câu tiếp.</p></div>
+      <div class="card"><h3>Olympia</h3><p>Chia lớp 4 nhóm, sửa tên nhóm ngay trên bảng điểm. Chọn vòng ở thanh tab, bấm số câu, đếm giờ rồi hiện đáp án; cộng điểm bằng các nút +5, +10, +20, +30, +40. Điểm được nhớ trên máy kể cả khi tải lại trang.</p></div>
+      <div class="card"><h3>Trình chiếu</h3><p>Bấm <b>Toàn màn hình</b> trên trang chơi. Giao diện nền tối, chữ lớn, hợp máy chiếu. Có thể chơi trên điện thoại khi site được đưa lên web.</p></div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer"><div class="wrap"><span>Câu hỏi được đọc tự động từ file PowerPoint trong thư mục <span class="path">tro-choi</span></span><a href="huong-dan.html#tro-choi">Cách thêm trò chơi mới</a></div><div class="wrap tac-gia"><span>Biên soạn: <b>ThS. Dương Thị Thu Hiền</b> · Giáo viên Tin học, Trường THPT Trần Suyền, Phú Hòa 2, Đắk Lắk</span><span>Liên hệ: <a href="tel:0353036999">035.30.36.999</a></span></div></footer>
+
+<script src="data/drive.js"></script>
+<script src="assets/xem-drive.js"></script>
+<script src="data/tro-choi.js"></script>
+<script src="data/tro-choi-file.js"></script>
+<script>
+(function () {
+  const G = window.TRO_CHOI || [], F = window.TRO_CHOI_FILE || [];
+  const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  const size = kb => kb >= 1024 ? (kb / 1024).toFixed(1).replace('.', ',') + ' MB' : Math.max(1, Math.round(kb)) + ' KB';
+  document.getElementById('emptyNote').hidden = G.length > 0;
+  const box = document.getElementById('grades');
+  const GC = { 10: 'var(--g10)', 11: 'var(--g11)', 12: 'var(--g12)' };
+  [10, 11, 12].forEach(lop => {
+    const list = G.filter(g => g.lop === lop).sort((a, b) => (a.loai === 'rcv' ? 0 : 1) - (b.loai === 'rcv' ? 0 : 1));
+    if (!list.length) return;
+    const h = el('div', 'grade-head'); h.style.setProperty('--g', GC[lop]); h.append(el('span', 'dot'), el('h2', null, 'Lớp ' + lop)); box.appendChild(h);
+    const wrap = el('div', 'games');
+    list.forEach(g => {
+      const c = el('article', 'card game ' + (g.loai === 'rcv' ? 'rcv' : 'oly'));
+      const k = el('div', 'kind'); k.appendChild(el('span', null, g.loai === 'rcv' ? 'Đầu năm · khảo sát đầu vào' : 'Cuối năm · đúc kết đầu ra')); c.appendChild(k);
+      c.appendChild(el('h3', null, g.loai === 'rcv' ? 'Rung chuông vàng' : 'Đường lên đỉnh Olympia'));
+      c.appendChild(el('p', 'muted', 'Chủ đề: ' + (g.chuDe || '—')));
+      const ul = el('ul');
+      if (g.loai === 'rcv') { ul.appendChild(el('li', null, g.cau.length + ' câu trắc nghiệm, 10 giây mỗi câu')); if (g.phu) ul.appendChild(el('li', null, '1 câu hỏi phụ cho vòng phân định')); }
+      else { ul.appendChild(el('li', null, 'Khởi động: ' + g.v1.length + ' câu (có câu tiếng Anh)')); ul.appendChild(el('li', null, 'Vượt chướng ngại vật: ' + g.v2.hang.length + ' hàng ngang, từ khoá ' + [...g.v2.tuKhoa.replace(/\s/g, '')].length + ' chữ')); ul.appendChild(el('li', null, 'Tăng tốc: ' + g.v3.length + ' câu · Về đích: ' + g.v4.length + ' tình huống')); }
+      c.appendChild(ul);
+      const acts = el('div', 'acts');
+      const play = el('a', 'btn btn-brand', 'Chơi trên web'); play.href = 'choi.html#' + g.id; acts.appendChild(play);
+      const f = F.find(x => x.url === g.file);
+      acts.appendChild(XEM.nut(g.file, g.file.split('/').pop(), 'Xem slide', 'btn btn-outline'));   /* bản GitHub: chỉ xem */
+      c.appendChild(acts);
+      if (f) c.appendChild(el('span', 'meta', f.ten + ' · ' + size(f.kb) + ' · ' + f.ngay));
+      wrap.appendChild(c);
+    });
+    box.appendChild(wrap);
+  });
+})();
+</script>
+</body>
+</html>
