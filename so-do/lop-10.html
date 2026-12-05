@@ -1,0 +1,1088 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>[hidden]{display:none!important}body{margin:0}</style>
+<script src="../assets/chi-xem.js"></script>
+</head>
+<body>
+<title>Sơ đồ tư duy AI Lớp 10</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend:wght@500;600;700&display=swap">
+<style>
+/* Layout: one-screen app. Compact lesson header + lesson tabs on top, a full-bleed pannable/zoomable mind-map canvas below,
+   with a floating control bar. Root sits in the centre; main branches fan out right then left (clockwise). */
+:root{
+  --bg:#EDF1F5; --surface:#FFFFFF; --fg:#1A2632; --muted:#5A6A79; --line:#D2DBE3; --dot:#C3CED8;
+  --ink:#15304D; --ink-fg:#FFFFFF; --accent:#2B66CC;
+  --b1:#2B66CC; --b2:#12865C; --b3:#C9620E; --b4:#7348CC; --b5:#C93A66; --b6:#0C8293; --b7:#8E700A;
+  --f-display:"Lexend","Segoe UI",system-ui,sans-serif;
+  --f-body:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1720; --surface:#17222D; --fg:#E3EAF0; --muted:#94A4B3; --line:#293746; --dot:#26333F;
+    --ink:#E3EDF8; --ink-fg:#0E1B28; --accent:#6FA2F4;
+    --b1:#6FA2F4; --b2:#3DBE8C; --b3:#EF9A4E; --b4:#A98BF0; --b5:#EF7499; --b6:#3BC2D5; --b7:#D4B43E;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1720; --surface:#17222D; --fg:#E3EAF0; --muted:#94A4B3; --line:#293746; --dot:#26333F;
+  --ink:#E3EDF8; --ink-fg:#0E1B28; --accent:#6FA2F4;
+  --b1:#6FA2F4; --b2:#3DBE8C; --b3:#EF9A4E; --b4:#A98BF0; --b5:#EF7499; --b6:#3BC2D5; --b7:#D4B43E;
+  color-scheme:dark;
+}
+html,body{height:100%}
+html{box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font-family:var(--f-body);overflow:hidden}
+
+.top{display:flex;flex-direction:column;gap:10px;padding-block:12px 0;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));
+  background:var(--surface);border-bottom:1px solid var(--line)}
+.head{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:flex-end;justify-content:space-between}
+.titles{min-width:0;flex:1 1 420px}
+.eyebrow{font:600 11.5px/1.3 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+h1{font:600 clamp(18px,2.2vw,24px)/1.25 var(--f-display);margin:0;text-wrap:balance}
+.slogan{margin:4px 0 0;color:var(--accent);font:500 14.5px/1.4 var(--f-body)}
+.chot{flex:1 1 360px;max-width:620px;min-width:0;margin:0;font-size:13.5px;line-height:1.5;color:var(--fg);
+  padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.chot b{font:600 11px/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-right:6px}
+
+.backlink{display:inline-flex;align-items:center;gap:6px;margin:0 0 6px;font:600 12.5px/1 var(--f-body);color:var(--accent);text-decoration:none;
+  padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg)}
+.backlink:hover{border-color:var(--accent)}
+.backlink:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin;margin:0 -4px}
+.tab{appearance:none;border:0;background:none;color:var(--muted);font:500 13.5px/1.2 var(--f-body);
+  padding:9px 12px 10px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap;border-radius:8px 8px 0 0}
+.tab span{font-weight:700;color:var(--fg);margin-right:6px}
+.tab:hover{background:var(--bg)}
+.tab[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--accent)}
+.tab[aria-selected="true"] span{color:var(--accent)}
+.tab:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+
+.map{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:none;cursor:grab;
+  background-color:var(--bg);background-image:radial-gradient(var(--dot) 1.2px, transparent 1.3px);background-size:24px 24px}
+.map.grabbing{cursor:grabbing}
+.stage{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.edges{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none}
+.edges path{fill:none;stroke-linecap:round}
+
+.node{position:absolute;left:0;top:0;width:max-content;max-width:250px;margin:0;text-align:left;
+  font:500 14px/1.38 var(--f-body);color:var(--fg);background:var(--surface);
+  border:1.5px solid color-mix(in srgb, var(--c) 38%, transparent);border-radius:10px;padding:7px 11px;
+  user-select:none;-webkit-user-select:none;cursor:default}
+button.node{cursor:pointer}
+button.node:hover{border-color:var(--c)}
+.node:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.node .lead{font-weight:700;color:var(--c)}
+.node.d0{max-width:300px;text-align:center;font:600 19px/1.3 var(--f-display);background:var(--ink);color:var(--ink-fg);
+  border:0;border-radius:18px;padding:14px 20px}
+.node.d0 .kicker{display:block;font:600 11px/1.2 var(--f-body);letter-spacing:.12em;text-transform:uppercase;opacity:.75;margin-bottom:5px}
+.node.d1{max-width:230px;font:600 15px/1.32 var(--f-display);background:color-mix(in srgb, var(--c) 15%, var(--surface));
+  border:2px solid var(--c);border-radius:13px;padding:9px 13px}
+.node.d1 .num{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--c);color:var(--surface);
+  font:700 11.5px/1 var(--f-body);margin-right:7px;vertical-align:2px}
+.node.d3{font-size:13px;padding:6px 10px;border-style:dashed;background:color-mix(in srgb, var(--c) 4%, var(--surface))}
+.node.key{font-weight:600;background:color-mix(in srgb, var(--c) 11%, var(--surface));border-color:var(--c);border-style:solid}
+.node.key::before{content:"★";color:var(--c);margin-right:6px}
+.badge{display:inline-grid;place-items:center;min-width:22px;height:19px;padding:0 6px;margin-left:8px;border-radius:10px;
+  background:var(--c);color:var(--surface);font:700 11.5px/1 var(--f-body);vertical-align:1px}
+.node.d0 .badge{background:var(--ink-fg);color:var(--ink)}
+.node.open .badge{background:transparent;color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c)}
+.node.d0.open .badge{color:var(--ink-fg);box-shadow:inset 0 0 0 1.5px var(--ink-fg)}
+
+.tools{position:absolute;right:max(12px, env(safe-area-inset-right, 0px));bottom:max(12px, env(safe-area-inset-bottom, 0px));
+  display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:calc(100% - 24px);cursor:default}
+.grp{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;
+  box-shadow:0 4px 14px color-mix(in srgb, var(--fg) 10%, transparent)}
+.grp button{appearance:none;border:0;background:none;color:var(--fg);font:500 13px/1 var(--f-body);padding:9px 12px;cursor:pointer;white-space:nowrap}
+.grp button+button{border-left:1px solid var(--line)}
+.grp button:hover{background:var(--bg)}
+.grp button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.grp .sq{min-width:38px;font-size:16px;font-weight:600}
+.zoomval{font:500 12px/1 var(--f-body);color:var(--muted);padding:0 8px;display:grid;place-items:center;min-width:48px;font-variant-numeric:tabular-nums;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.hint{position:absolute;left:max(12px, env(safe-area-inset-left, 0px));bottom:max(12px, env(safe-area-inset-bottom, 0px));
+  margin:0;max-width:360px;font-size:12px;line-height:1.5;color:var(--muted);background:color-mix(in srgb, var(--surface) 88%, transparent);
+  border:1px solid var(--line);border-radius:10px;padding:8px 11px;pointer-events:none}
+.hint b{color:var(--fg);font-weight:600}
+@media (max-width:980px){.hint{display:none}}
+/* hàng tab + nút chuyển Sơ đồ / Danh sách */
+.tabrow{display:flex;align-items:center;gap:10px}
+.tabrow .tabs{flex:1;min-width:0}
+.viewsw{display:flex;flex:none;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:6px}
+.viewsw button{appearance:none;border:0;background:var(--surface);color:var(--muted);font:600 13px/1 var(--f-body);padding:8px 12px;cursor:pointer}
+.viewsw button + button{border-left:1px solid var(--line)}
+.viewsw button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+.viewsw button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+/* vùng nội dung: sơ đồ hoặc danh sách */
+.stagewrap{position:relative;flex:1;min-height:0;display:flex}
+.stagewrap .map{flex:1}
+.outline{flex:1;min-width:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding-block:14px 96px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.outline-in{max-width:780px;margin:0 auto;display:grid;gap:10px}
+.ochot{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14.5px;line-height:1.55}
+.ochot b{display:block;font:600 11px/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+details.o{background:var(--surface);border:1px solid color-mix(in srgb, var(--c) 30%, var(--line));border-left:4px solid var(--c);border-radius:12px}
+details.o > summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;gap:10px;padding:12px 14px;font:600 15.5px/1.4 var(--f-display)}
+details.o > summary::-webkit-details-marker{display:none}
+details.o > summary::after{content:"";flex:none;width:9px;height:9px;margin:6px 4px 0 2px;border-right:2px solid var(--c);border-bottom:2px solid var(--c);transform:rotate(-45deg);transition:transform .15s}
+details.o[open] > summary::after{transform:rotate(45deg)}
+details.o > summary:focus-visible{outline:3px solid var(--c);outline-offset:2px;border-radius:10px}
+details.o .ocount{flex:none;font:700 11.5px/1 var(--f-body);color:var(--c);background:color-mix(in srgb, var(--c) 12%, var(--surface));border-radius:999px;padding:5px 8px;margin:1px 0 0 auto;white-space:nowrap}
+details.o .otxt{min-width:0;flex:0 1 auto}
+.okids{display:grid;gap:6px;padding:0 10px 10px 12px}
+details.o details.o{background:var(--bg);border-left-width:3px}
+details.o details.o > summary{font:600 14.5px/1.45 var(--f-body);padding:10px 12px}
+.oleaf{padding:9px 12px;border-radius:10px;background:var(--bg);border-left:3px solid color-mix(in srgb, var(--c) 45%, transparent);font:400 14.5px/1.5 var(--f-body)}
+.oleaf.key{background:color-mix(in srgb, var(--c) 10%, var(--surface));border-left-color:var(--c);font-weight:600}
+.oleaf.key::before,details.o > summary.key .otxt::before{content:"★ ";color:var(--c)}
+.outline .lead{font-weight:700;color:var(--c)}
+.outline .num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--c);color:var(--surface);font:700 12px/1 var(--f-body);margin-right:6px;vertical-align:1px}
+body.list .zoomgrp{display:none}
+/* xuất cho học sinh */
+.xbtn-open{appearance:none;flex:none;margin-bottom:6px;border:1px solid var(--accent);background:var(--accent);color:var(--surface);font:600 13px/1 var(--f-body);padding:8px 12px;border-radius:10px;cursor:pointer}
+.xbtn-open:hover{filter:brightness(1.08)}
+.xbtn-open:focus-visible,.xopt:focus-visible,.xclose:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.xdlg{border:1px solid var(--line);border-radius:16px;padding:22px;max-width:min(560px, calc(100vw - 32px));width:100%;background:var(--surface);color:var(--fg);box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.xdlg::backdrop{background:rgba(10,20,30,.45)}
+.xdlg h2{font:600 20px/1.3 var(--f-display);margin:0}
+.xsub{margin:6px 0 14px;color:var(--muted);font-size:14px}
+.xscope{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:14px;font-size:14.5px}
+.xscope label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.xopts{display:grid;gap:10px}
+.xopt{appearance:none;text-align:left;display:grid;gap:4px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer;font:inherit}
+.xopt:hover{border-color:var(--accent)}
+.xopt:disabled{opacity:.5;cursor:not-allowed}
+.xopt b{font:600 15px/1.3 var(--f-display);color:var(--accent)}
+.xopt span{font-size:13.5px;line-height:1.5;color:var(--muted)}
+.xmsg{min-height:1.4em;margin:12px 0 0;font-size:13.5px;color:var(--fg)}
+.xfoot{display:flex;justify-content:flex-end;margin-top:8px}
+.xclose{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:9px 14px;border-radius:10px;font:600 13.5px/1 var(--f-body);cursor:pointer}
+#printArea{display:none}
+@media print{
+  html,body{height:auto!important;overflow:visible!important;display:block!important;background:#fff!important;color:#000!important}
+  body > *:not(#printArea){display:none!important}
+  #printArea{display:block!important;font:12pt/1.45 "Segoe UI",Arial,sans-serif}
+  #printArea h1{font-size:18pt;margin:0 0 4pt} #printArea h2{font-size:14pt;margin:14pt 0 4pt;break-after:avoid}
+  #printArea .p-chot{border:1px solid #999;padding:6pt 8pt;margin:6pt 0 8pt;border-radius:4pt}
+  #printArea ul{margin:2pt 0;padding-left:16pt} #printArea li{margin:2pt 0;break-inside:avoid}
+  #printArea .k::before{content:"★ "} #printArea .lead{font-weight:700}
+  #printArea .bai{break-before:page} #printArea .bai:first-of-type{break-before:auto}
+}
+@media (max-width:640px){
+  .xbtn-open{padding:8px 10px;font-size:12.5px}
+  .tabrow{flex-wrap:wrap;gap:6px 8px}
+  .tabrow .tabs{flex:1 1 100%;order:0}
+  .tabrow .viewsw,.tabrow .xbtn-open{order:1;margin-bottom:8px}
+}
+@media (max-width:640px){
+  .eyebrow{display:none}
+  .chot{display:none}
+  .slogan{font-size:13.5px}
+  .top{padding-block:10px 0;gap:8px}
+  .grp button{padding:9px 9px;font-size:12.5px}
+  .zoomval,#bFull{display:none}
+  .tools{left:max(12px, env(safe-area-inset-left, 0px));justify-content:center}
+  .node{max-width:200px}
+  .node.d0{max-width:220px;font-size:17px;padding:12px 16px}
+  .node.d1{max-width:190px;font-size:14px}
+}
+</style>
+
+<header class="top">
+  <div class="head">
+    <div class="titles">
+      <a class="backlink" href="../so-do-tu-duy.html">&larr; Thư viện sơ đồ tư duy</a>
+      <p class="eyebrow" id="eyebrow">Giáo dục AI · Lớp 10</p>
+      <h1 id="title">Sơ đồ tư duy</h1>
+      <p class="slogan" id="slogan"></p>
+    </div>
+    <p class="chot" id="chot"></p>
+  </div>
+  <div class="tabrow">
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Chọn bài"></nav>
+    <div class="viewsw" role="group" aria-label="Cách xem">
+      <button type="button" id="vMap" aria-pressed="true">Sơ đồ</button>
+      <button type="button" id="vList" aria-pressed="false">Danh sách</button>
+    </div>
+    <button type="button" class="xbtn-open" id="bExport" title="Tải sơ đồ về để gửi cho học sinh">Xuất cho học sinh</button>
+  </div>
+</header>
+
+<main class="stagewrap">
+<div class="map" id="map" aria-label="Sơ đồ tư duy, kéo để di chuyển, cuộn để phóng to">
+  <div class="stage" id="stage"><svg class="edges" id="edges" aria-hidden="true"></svg></div>
+  <p class="hint"><b>Bấm vào một ý</b> để mở hoặc thu nhánh · <b>kéo</b> để di chuyển · <b>lăn chuột</b> hoặc chụm hai ngón để phóng to · <b>★</b> ý trọng tâm · phím 1–8 đổi bài</p>
+</div>
+<div class="outline" id="outline" hidden><div class="outline-in" id="outlineIn"></div></div>
+  <div class="tools" id="tools">
+    <div class="grp">
+      <button type="button" id="bCollapse" title="Chỉ hiện các nhánh chính (phím C)">Thu gọn</button>
+      <button type="button" id="bLevel2" title="Hiện nhánh chính và ý cấp 2">Mở cấp 2</button>
+      <button type="button" id="bExpand" title="Mở toàn bộ các nhánh (phím E)">Mở hết</button>
+    </div>
+    <div class="grp zoomgrp">
+      <button type="button" class="sq" id="bOut" title="Thu nhỏ (phím −)" aria-label="Thu nhỏ">−</button>
+      <span class="zoomval" id="zoomval">100%</span>
+      <button type="button" class="sq" id="bIn" title="Phóng to (phím +)" aria-label="Phóng to">+</button>
+      <button type="button" id="bFit" title="Đưa cả sơ đồ vào khung (phím 0)">Vừa khung</button>
+      <button type="button" id="bFull" title="Toàn màn hình để trình chiếu">Toàn màn hình</button>
+    </div>
+  </div>
+</main>
+
+<dialog class="xdlg" id="xDlg" aria-labelledby="xTitle">
+  <h2 id="xTitle">Xuất sơ đồ cho học sinh</h2>
+  <p class="xsub">Chọn phạm vi và dạng file. File được tải về máy, gửi cho học sinh qua Zalo, email hoặc USB.</p>
+  <div class="xscope" role="radiogroup" aria-label="Phạm vi">
+    <label><input type="radio" name="xScope" value="cur" checked> <span id="xCurLabel">Bài đang xem</span></label>
+    <label><input type="radio" name="xScope" value="all"> <span id="xAllLabel">Tất cả các bài</span></label>
+  </div>
+  <div class="xopts">
+    <button type="button" class="xopt" id="xHtml"><b>Trang web mở từng ý (.html)</b><span>Khuyên dùng. Mở bằng trình duyệt trên điện thoại hoặc máy tính, chạm vào từng nhánh để mở. Không cần mạng, không cần cài gì.</span></button>
+    <button type="button" class="xopt" id="xOpml"><b>Gói sơ đồ cho học sinh (.zip)</b><span>Gồm Trình sơ đồ tư duy (nhấp đúp là mở bằng trình duyệt, xem và sửa được, không cần cài), file .opml cho Xmind và hướng dẫn. Học sinh giải nén rồi mở Mo-so-do-tu-duy.html.</span></button>
+    <button type="button" class="xopt" id="xMm"><b>Sơ đồ FreeMind (.mm)</b><span>Mở trực tiếp bằng Freeplane, SimpleMind, MindMeister.</span></button>
+    <button type="button" class="xopt" id="xPrint"><b>In hoặc lưu PDF</b><span>Bản mở sẵn mọi nhánh. Trong hộp in, chọn máy in hoặc “Lưu dưới dạng PDF”.</span></button>
+  </div>
+  <p class="xmsg" id="xMsg" role="status" aria-live="polite"></p>
+  <div class="xfoot"><button type="button" class="xclose" id="xClose">Đóng</button></div>
+</dialog>
+<div id="printArea" aria-hidden="true"></div>
+<script src="trinh-so-do.js"></script>
+
+<script>
+const GRADE = 10;
+const N = (t, ...c) => ({ t, c });
+/* Quy ước nội dung: "Nhãn|giải thích" → phần trước dấu | in đậm; bắt đầu bằng "!" → ý trọng tâm (★). */
+const LESSONS = [
+{ id:1, short:"Vai trò kiểm soát, rủi ro", title:"Vai trò kiểm soát của con người và rủi ro của sản phẩm AI",
+  slogan:"Con người đang giữ những tay lái nào trong hệ thống AI?", meta:"2 tiết · Mạch A. Tư duy lấy con người làm trung tâm",
+  chot:"AI có thể hỗ trợ con người, nhưng con người phải hiểu, kiểm soát và chịu trách nhiệm khi sử dụng AI.",
+  tree:[
+  N("Ba vai của con người",
+    N("Sử dụng", N("Đưa yêu cầu, dữ liệu vào hệ thống"), N("Đọc kết quả"), N("Quyết định có làm theo hay không")),
+    N("Vận hành", N("Theo dõi, đánh giá chất lượng"), N("Tiếp nhận báo cáo, khiếu nại"), N("Xử lí sự cố")),
+    N("Tùy chỉnh", N("Cài đặt; chọn hoặc xoá dữ liệu"), N("Đặt quy tắc, ngưỡng, mục tiêu"), N("Hai tầng|tùy chỉnh của người dùng và của nhà vận hành")),
+    N("!Người xem chỉ giữ một phần tay lái")),
+  N("Ví dụ: hệ thống đề xuất video",
+    N("Người xem|bấm xem, chấm sao, bấm “Không quan tâm”, tạm dừng nhật kí xem"),
+    N("Người đánh giá được huấn luyện|xếp loại thông tin đáng tin cậy hay sát ranh giới"),
+    N("Đội ngũ nền tảng|thêm “thời gian xem” (2012), kiểm tra tính công bằng (2017)"),
+    N("Người xem tùy chỉnh cho mình; đội ngũ nền tảng tùy chỉnh cho mọi người")),
+  N("Vì sao con người cần kiểm soát?",
+    N("Con người đặt mục tiêu, tiêu chí; AI tối ưu theo mục tiêu đó"),
+    N("Tiêu chí thiếu hoặc không được kiểm tra → kết quả sai, có hại, bất công"),
+    N("Ba giá trị cần bảo vệ|an toàn · công bằng · quyền lợi con người"),
+    N("Dẫn chứng 5/2024|tính năng tóm tắt AI khuyên dùng keo cho phô mai dính bánh pizza; con người phát hiện và sửa"),
+    N("!AI phục vụ con người, không thay thế thẩm quyền và trách nhiệm của con người")),
+  N("Bỏ một vai thì sao?",
+    N("Bỏ người đánh giá|hệ thống chỉ chọn video được xem lâu nhất"),
+    N("Bỏ quyền tùy chỉnh của người dùng|không xoá được nhật kí, không có nút “Không quan tâm”"),
+    N("Không ai kiểm tra công bằng|các nhóm người bị đối xử khác nhau"),
+    N("Không ai gỡ nội dung nguy hiểm|lời khuyên sức khoẻ sai lan rộng")),
+  N("Rủi ro của sản phẩm AI",
+    N("Cấp 1|rủi ro cho một cá nhân"), N("Cấp 2|rủi ro cho một nhóm người"), N("Cấp 3|rủi ro cho cả xã hội"),
+    N("Ca “Đơn Nhanh” (giả định)|AI tự khoá tài khoản tài xế dưới 3,0 điểm sau mưa ngập, không giải thích"),
+    N("Dẫn chứng thật|Ý phạt Foodinho 2,6 triệu euro (2021) vì chấm điểm tài xế tự động, không cho người xem xét lại"),
+    N("!Mỗi rủi ro gắn với một tính năng và một điểm con người có thể can thiệp")),
+  N("Kết quả AI chưa chắc chắn",
+    N("Ca video mờ biển số|AI ghép với tài xế Hùng, “mức khớp: trung bình”"),
+    N("Phương án 1|tự khoá ngay, Hùng tự chứng minh"),
+    N("Phương án 2|nhân viên xem video, nghe Hùng trình bày trong 24 giờ rồi mới quyết định"),
+    N("!Kết quả AI chưa chắc chắn không được tự quyết việc gây thiệt hại cho người khác")),
+  N("Thẻ kiểm soát của em",
+    N("Tên sản phẩm AI"), N("Ba việc của con người|sử dụng, vận hành, tùy chỉnh"),
+    N("Hai rủi ro|cho con người và cho xã hội"), N("Lập luận vì sao cần kiểm soát|gắn hai giá trị"),
+    N("Khai báo sử dụng AI"))
+  ]},
+{ id:2, short:"Luật pháp, đạo đức AI", title:"Luật pháp, quy định và đạo đức trong sử dụng, sáng tạo AI",
+  slogan:"Ranh giới giữa đạo đức, quy tắc trường và pháp luật nằm ở đâu?", meta:"1 tiết · A3, B2, B3",
+  chot:"Ảnh AI “cho vui” vẫn có thể gây hại. Phân biệt đạo đức, quy tắc trường và pháp luật; luôn dùng chữ “có nguy cơ” và không tự kết luận pháp lí.",
+  tree:[
+  N("Bốn lá chắn pháp luật",
+    N("Luật An ninh mạng|chống tin bịa đặt, dùng AI giả mạo video, ảnh, giọng nói người khác"),
+    N("Luật Dữ liệu|quyền yêu cầu thu hồi, xoá, huỷ dữ liệu đã cung cấp"),
+    N("Luật Bảo vệ dữ liệu cá nhân|cấm mua bán, làm lộ; quyền được biết, đồng ý, sửa, xoá"),
+    N("Luật Trí tuệ nhân tạo|chống thiếu công bằng, thiếu minh bạch; chatbot phải cho biết mình là máy"),
+    N("!Số hiệu văn bản để nhận diện, không cần học thuộc")),
+  N("Quy tắc AI của nhà trường",
+    N("Áp dụng trong trường, không phải luật"),
+    N("Dùng AI theo hướng dẫn, giám sát của GV"),
+    N("Khai báo khi dùng AI"),
+    N("Luật áp dụng cho mọi người; quy tắc trường có thể đặt thêm yêu cầu")),
+  N("Ghép nỗi lo với lá chắn",
+    N("Bị làm video giả nói điều mình chưa nói|An ninh mạng"),
+    N("Ứng dụng bán họ tên, số điện thoại|Bảo vệ dữ liệu cá nhân"),
+    N("Không biết đang chat với máy|Trí tuệ nhân tạo"),
+    N("Muốn xoá đoạn chat, ảnh đã gửi|Bảo vệ dữ liệu cá nhân, Dữ liệu"),
+    N("Nhờ AI làm hộ bài khi thầy cô cấm|Quy tắc nhà trường")),
+  N("Ba vấn đề đạo đức AI",
+    N("Thiên vị dữ liệu|“Chọn Môn AI”: điểm như nhau nhưng gợi ý khác nhau theo giới tính"),
+    N("Thiếu minh bạch|không giải thích, không ghi là gợi ý của AI, không cho hỏi lại"),
+    N("Vi phạm quyền riêng tư|thu thu nhập cha mẹ, danh bạ; chia sẻ cho đối tác"),
+    N("!Phát sinh ngay từ khi làm ra, không chỉ khi dùng"),
+    N("Có dấu hiệu chưa phải kết luận: cần kiểm tra thêm")),
+  N("Sơ đồ ba vòng tròn",
+    N("Ba câu hỏi",
+      N("Có trái quy tắc trường không?"),
+      N("Có nguy cơ vi phạm luật bảo vệ người dùng không?"),
+      N("Có làm hại ai, thiếu trung thực, thiếu tôn trọng không?")),
+    N("Ví dụ",
+      N("Dùng chatbot ôn bài, đối chiếu SGK, được cho phép|phù hợp"),
+      N("Làm slide bằng AI nhưng không khai báo|quy tắc trường + đạo đức"),
+      N("Đưa ảnh cả lớp lên app “xếp hạng nhan sắc”|đạo đức + có nguy cơ vi phạm pháp luật")),
+    N("Đạo đức có thể đòi hỏi cả khi luật không nhắc tới")),
+  N("Ca “Ảnh biên bản cho vui”",
+    N("Bảo dùng AI tạo ảnh bị CSGT lập biên bản, đăng lên mạng"),
+    N("Nhiều người tin là thật, chê bai lực lượng CSGT"),
+    N("!Có nguy cơ vi phạm pháp luật (Luật An ninh mạng)"),
+    N("Việc kết luận vi phạm là của cơ quan có thẩm quyền"))
+  ]},
+{ id:3, short:"Ứng dụng AI thực tiễn", title:"Ứng dụng AI trong thực tiễn Việt Nam và học tập",
+  slogan:"Vấn đề nào nên dùng AI, và AI làm được những việc gì?", meta:"2 tiết · Mạch C. Các kĩ thuật và ứng dụng AI · C2",
+  chot:"Ứng dụng AI đúng chỗ giúp giải quyết bài toán thiết thực cho cộng đồng và nâng cao hiệu quả học tập, miễn là con người giữ quyền kiểm chứng, kiểm soát và trung thực.",
+  tree:[
+  N("6 câu hỏi: có nên dùng AI?",
+    N("1. Vấn đề có lặp lại nhiều lần không?"),
+    N("2. Có dữ liệu hoặc thu thập được hợp pháp không?"),
+    N("3. Việc cần làm là nhận dạng, dự đoán, gợi ý, tạo nội dung hay xử lí ngôn ngữ?"),
+    N("4. Lợi ích cho ai, lớn đến đâu?"),
+    N("5. AI sai thì hậu quả gì, ai kiểm tra?"),
+    N("6. Có cách nào đơn giản hơn không?"),
+    N("!Không phải vấn đề nào cũng cần AI|đường ngập vì thiếu cống thì phải xây cống")),
+  N("Vấn đề thực tiễn Việt Nam",
+    N("Nông nghiệp|dự báo độ mặn cho lúa ở Đồng bằng sông Cửu Long"),
+    N("Giáo dục|thư viện nhận ~80 câu hỏi lặp lại mỗi tuần"),
+    N("Môi trường|rác nổi dồn về sau mưa, có ảnh nhưng không ai tổng hợp"),
+    N("Cộng đồng dân tộc thiểu số|tờ hướng dẫn dùng thuốc chỉ có tiếng Việt"),
+    N("!Dữ liệu cộng đồng phải được người dân đồng ý")),
+  N("Năm nhóm chức năng AI",
+    N("Nhận dạng|ảnh lá cây → tên bệnh; biển số xe; đếm xe ở ngã tư"),
+    N("Dự đoán|độ mặn 7 ngày tới; lượng điện ngày mai"),
+    N("Gợi ý|bài luyện theo lỗi sai; sản phẩm khi mua sắm"),
+    N("Tạo nội dung|ảnh minh hoạ; bản nháp thư, biên bản"),
+    N("Xử lí ngôn ngữ|giọng nói thành phụ đề; dịch song ngữ; trợ lí thủ tục hành chính"),
+    N("!Một ứng dụng có thể kết hợp nhiều chức năng; kiểm chứng bằng nguồn chính thống")),
+  N("AI hỗ trợ học tập",
+    N("Cách A · Xin đáp án rồi chép|không tự làm, không phát hiện được AI sai → không nên"),
+    N("Cách B · Xin gợi ý từng bước, tự làm|đối chiếu SGK → nên dùng"),
+    N("Cách C · Nhờ AI tạo bài tương tự để luyện|tự giải và kiểm tra đề → nên khi đã hiểu bài"),
+    N("!Người học giữ phần suy nghĩ, tự làm và tự kiểm chứng")),
+  N("Kịch bản dùng AI học tập",
+    N("1. Mục tiêu học tập"), N("2. Chức năng AI dùng"), N("3. Câu lệnh mẫu có ràng buộc, không để AI làm thay"),
+    N("4. Phần em tự làm|phải là phần việc chính"), N("5. Cách kiểm chứng|SGK, công thức, từ điển, hỏi GV"),
+    N("6. Dòng khai báo sử dụng AI")),
+  N("Đề xuất AI cho địa phương",
+    N("Vấn đề có thật, cần thiết"), N("Người được lợi"), N("Chức năng AI phù hợp"),
+    N("Dữ liệu và cách xin phép cộng đồng"), N("Việc con người làm và kiểm tra"), N("Rủi ro và cách kiểm soát"),
+    N("!Tôn trọng tiếng nói, văn hoá và nhu cầu của cộng đồng"))
+  ]},
+{ id:4, short:"Thiết kế prompt", title:"Thiết kế prompt phù hợp với mục tiêu",
+  slogan:"Chất lượng câu trả lời bắt đầu từ tư duy rõ ràng của người hỏi.", meta:"2 tiết · Chủ đề C3. Công nghệ AI",
+  chot:"Một prompt rõ ràng và đầy đủ giúp AI tạo ra đầu ra phù hợp hơn, nhưng con người cần kiểm chứng trước khi sử dụng.",
+  tree:[
+  N("Prompt là gì?",
+    N("Câu lệnh, yêu cầu cụ thể người dùng đưa cho AI để nhận phản hồi mong muốn"),
+    N("Câu lệnh mơ hồ|“Lên kế hoạch sinh hoạt lớp.” → “Buổi sinh hoạt sẽ có nhiều hoạt động thú vị.”"),
+    N("Câu lệnh rõ ràng|thêm vai trò, 45 phút, lớp 10A, định dạng bảng → kế hoạch 4 phần dùng được")),
+  N("5 thành phần của prompt",
+    N("Mục tiêu|muốn đạt được gì?"),
+    N("Bối cảnh|đối tượng, vai trò"),
+    N("Nhiệm vụ|AI cần làm việc gì?"),
+    N("Yêu cầu đầu ra|định dạng, độ dài"),
+    N("Giới hạn|thời lượng, ngân sách, phạm vi"),
+    N("!Thiếu thành phần nào, đầu ra chung chung ở chỗ đó")),
+  N("Quy trình 4 bước",
+    N("1. Xác định mục tiêu rõ ràng"),
+    N("2. Đặt trong bối cảnh cụ thể|đối tượng, vai trò"),
+    N("3. Nêu rõ nhiệm vụ"),
+    N("4. Định rõ yêu cầu đầu ra và giới hạn"),
+    N("!Con người kiểm chứng, điều chỉnh trước khi dùng kết quả")),
+  N("Tinh chỉnh qua 2 vòng",
+    N("Vòng 1|chạy thử câu lệnh phiên bản 1"),
+    N("Chẩn đoán lỗi|lỗi đầu vào · lỗi dữ liệu huấn luyện · lỗi thuật toán, quy tắc"),
+    N("Vòng 2|bổ sung ràng buộc, viết phiên bản 2"),
+    N("Ví dụ|“Viết báo cáo về môi trường” → thêm hội thảo khoa học, 1000 từ, nêu vấn đề và giải pháp"),
+    N("!Thử và sửa nhiều vòng giúp cải thiện chất lượng phản hồi")),
+  N("Điểm kiểm soát của con người",
+    N("Mẫu câu|“Nếu không kiểm tra khâu … thì có nguy cơ …”"),
+    N("Ví dụ dã ngoại|không kiểm tra ngân sách, thời gian → vượt 2 triệu đồng hoặc thiếu giờ"),
+    N("Cách kiểm tra|rà từng mục chi phí, khung giờ, đối chiếu thực tế")),
+  N("An toàn khi viết prompt",
+    N("Không ghi họ tên thật, số điện thoại, địa chỉ"),
+    N("Chỉ dùng dữ liệu giả lập (VD: Minh, lớp 10A)"),
+    N("Khai báo trung thực khi dùng AI"))
+  ]},
+{ id:5, short:"Phân loại, dự đoán, tạo sinh", title:"Phân biệt AI tạo sinh, phân loại và dự đoán",
+  slogan:"Mỗi trợ lí làm loại việc nào, và dựa vào đâu để phân biệt?", meta:"1 tiết · Chủ đề C3. Công nghệ AI",
+  chot:"AI tạo sinh tạo ra nội dung mới, AI phân loại gán nhãn cho dữ liệu, AI dự đoán ước lượng giá trị tương lai. Không loại AI nào thay thế trách nhiệm của con người.",
+  tree:[
+  N("AI phân loại",
+    N("Đầu vào|văn bản, hình ảnh, âm thanh"),
+    N("Đầu ra|nhãn hoặc nhóm có sẵn"),
+    N("Ví dụ|“EmailBot” gắn nhãn email hợp lệ / thư rác; phân loại ảnh"),
+    N("Rủi ro|gắn nhãn nhầm do từ khoá hoặc dữ liệu lệch")),
+  N("AI dự đoán",
+    N("Đầu vào|số liệu lịch sử, chuỗi thời gian"),
+    N("Đầu ra|con số, mức độ, xu hướng tương lai"),
+    N("Ví dụ|“Predictor” ước tính ~320 khách tham dự; dự báo thời tiết"),
+    N("Rủi ro|dự báo lệch khi dữ liệu thiếu hoặc bối cảnh thay đổi")),
+  N("AI tạo sinh",
+    N("Đầu vào|câu lệnh (prompt), đề bài"),
+    N("Đầu ra|nội dung mới: văn bản, ảnh, âm thanh"),
+    N("Ví dụ|“CreativeBot” soạn lời dẫn khai mạc"),
+    N("Rủi ro|bịa thông tin nghe có vẻ hợp lí (ảo giác)")),
+  N("!Phân biệt dựa vào đầu ra"),
+  N("Lỗi chọn nhầm công cụ",
+    N("Dùng AI tạo sinh để dự đoán số khách|→ đổi sang AI dự đoán"),
+    N("Dùng AI dự đoán để viết quảng cáo|→ đổi sang AI tạo sinh"),
+    N("!Không dùng AI tạo sinh để tính thống kê, không dùng mô hình dự đoán để sáng tác")),
+  N("Quy trình chọn loại AI",
+    N("1. Xác định mục tiêu nhiệm vụ"),
+    N("2. Phân tích dữ liệu đầu vào"),
+    N("3. Nhận diện loại AI dựa trên đầu ra"),
+    N("4. Kiểm chứng và điều chỉnh"),
+    N("!Con người giữ quyền kiểm soát và quyết định cuối cùng"))
+  ]},
+{ id:6, short:"Ảnh, giọng nói do AI tạo", title:"Hiểu biết về hình ảnh và giọng nói do AI tạo ra",
+  slogan:"Nhìn giống thật, nghe giống quen chưa chắc đã thật.", meta:"1 tiết · Chủ đề C3. Công nghệ AI",
+  chot:"Muốn tránh bị lừa bởi hình ảnh hoặc giọng nói do AI tạo ra, cần dừng lại, kiểm tra nguồn và xác minh qua kênh chính thức trước khi tin hay hành động.",
+  tree:[
+  N("AI tạo được ảnh, giọng nói rất giống thật",
+    N("Không phải lúc nào cũng nhận ra bằng mắt thường hay tai nghe"),
+    N("!Không tin ngay, không chia sẻ vội")),
+  N("Dấu hiệu ảnh nghi ngờ",
+    N("Bàn tay, khuôn mặt, chữ viết biến dạng; phông chữ lệch"),
+    N("Ánh sáng, bóng đổ bất thường; viền tóc mờ loang"),
+    N("Cắt ghép tiêu đề, thiếu nguồn"),
+    N("Đăng từ tài khoản ẩn danh, trang không chính thống")),
+  N("Dấu hiệu giọng nói nghi ngờ",
+    N("Ngữ điệu đều, ngắt nghỉ cứng; âm thanh nhiễu lạ"),
+    N("Gọi từ số lạ, tạo cảm giác gấp gáp"),
+    N("!Đòi chuyển tiền, nạp thẻ hoặc mã OTP")),
+  N("Rủi ro khi tin, chia sẻ nhầm",
+    N("Ảnh giả|hoang mang, hiểu lầm lịch học; bôi nhọ danh dự; lan truyền tin giả"),
+    N("Giọng giả|lừa đảo chiếm đoạt tiền; đánh cắp mật khẩu, tài khoản"),
+    N("Ví dụ thường gặp|giả giọng người thân nhờ chuyển tiền; ảnh giả thông báo nghỉ học, hỗ trợ thiên tai")),
+  N("Kiểm chứng 4 bước",
+    N("1. Dừng lại|không tin ngay, không chia sẻ vội"),
+    N("2. Quan sát chi tiết và nguồn đăng"),
+    N("3. Đối chiếu kênh chính thức|cổng thông tin trường; gọi lại số đã lưu"),
+    N("4. Hỏi người có trách nhiệm|người lớn, GV, cơ quan chức năng"),
+    N("!Không chuyển tiền, không đưa OTP, mật khẩu khi chưa kiểm chứng")),
+  N("Đạo đức và an toàn số",
+    N("Không dùng ảnh, giọng nói của người khác khi chưa được đồng ý"),
+    N("Không tạo, không phát tán nội dung gây hiểu lầm"),
+    N("Tôn trọng quyền riêng tư của người khác"))
+  ]},
+{ id:7, short:"Mục tiêu → cấu trúc AI", title:"Từ mục tiêu đến cấu trúc một hệ thống AI",
+  slogan:"Bắt đầu từ nhu cầu con người.", meta:"2 tiết · Mạch D. Thiết kế hệ thống AI · D2",
+  chot:"Thiết kế hệ thống AI luôn bắt đầu từ nhu cầu con người và kết thúc bằng trách nhiệm kiểm soát của con người.",
+  tree:[
+  N("Tuyên bố mục tiêu: 5 yếu tố",
+    N("Người dùng|ai trực tiếp sử dụng?"),
+    N("Mục tiêu|giải quyết vấn đề gì?"),
+    N("Đầu vào|nhận dữ liệu gì?"),
+    N("Đầu ra|kết quả gì, dạng nào?"),
+    N("Tiêu chí thành công|con số đo được"),
+    N("Chưa tốt|“Làm một AI để phân loại rác tốt hơn.”"),
+    N("Tốt|“Nhân viên vệ sinh chụp ảnh rác; trong vài giây hệ thống báo giấy hay nhựa, đúng ít nhất 9/10 ảnh.”"),
+    N("!Hỏi lại người dùng, không tự đặt mục tiêu thay họ")),
+  N("Năm thành phần của hệ thống AI",
+    N("Dữ liệu|huấn luyện, kiểm thử, đầu vào mới"),
+    N("Thuật toán|dãy bước xác định cách học từ dữ liệu"),
+    N("Mô hình|quy tắc hoặc tham số máy học được"),
+    N("Đầu ra|kết quả đưa cho người dùng"),
+    N("Phản hồi|thông tin đúng/sai quay lại để sửa dữ liệu, huấn luyện lại")),
+  N("Thuật toán khác mô hình",
+    N("Thuật toán|là cách học; có trước khi học dữ liệu"),
+    N("Mô hình|là quy tắc học được; chỉ có sau huấn luyện"),
+    N("Ví dụ Teachable Machine|ảnh mẫu = dữ liệu; bấm Train = thuật toán chạy; kết quả = mô hình")),
+  N("Mô phỏng “Dạy máy phân loại rác”",
+    N("12 thẻ huấn luyện có nhãn Giấy / Nhựa"),
+    N("Mô hình rút quy tắc|“Nếu bề mặt bóng thì là nhựa”"),
+    N("Thẻ K4 lon nhôm|bị xếp nhầm là nhựa vì chưa từng học kim loại"),
+    N("!Khắc phục|bổ sung dữ liệu kim loại và đặt điểm kiểm soát con người")),
+  N("Đổi mục tiêu, đổi cả cấu trúc",
+    N("M1 · Dự báo lượng rác 7 ngày|bài toán dự đoán"),
+    N("M2 · Trả lời câu hỏi phân loại rác|tạo sinh + tra cứu"),
+    N("M3 · Đếm vật bỏ nhầm trong thùng|phân loại + đếm"),
+    N("!Mục tiêu đổi → đầu ra, dữ liệu, loại bài toán, phản hồi đều đổi")),
+  N("Điểm kiểm soát con người",
+    N("Dự báo|ban quản lí quyết định lịch thu gom cuối cùng"),
+    N("Tạo sinh|GV duyệt tài liệu nguồn để tránh ảo giác"),
+    N("Camera|chỉ chụp lòng thùng, không ghi hình người"),
+    N("Con người|đặt mục tiêu, chọn dữ liệu, kiểm tra đầu ra, xử lí phản hồi"))
+  ]},
+{ id:8, short:"Sự cố và tối ưu hoá AI", title:"Vấn đề phát sinh và ý nghĩa của việc tối ưu hoá AI",
+  slogan:"Phát hiện, khắc phục và chịu trách nhiệm.", meta:"1 tiết · Mạch D. Thiết kế hệ thống AI · D2",
+  chot:"AI không hoàn hảo, nhưng giá trị của AI nằm ở việc con người biết phát hiện, khắc phục và chịu trách nhiệm.",
+  tree:[
+  N("Năm nhóm sự cố",
+    N("Lỗi dữ liệu|thiếu, sai, cũ, thiếu đa dạng", N("Chấm phát âm chỉ học giọng miền Bắc"), N("Gợi ý thời khoá biểu dùng dữ liệu 5 năm trước")),
+    N("Kết quả sai|nhận dạng, dự đoán, khuyến nghị sai", N("Ảnh mờ đọc nhầm biển số 8 thành 3"), N("Chatbot giải sai Toán nhưng rất tự tin")),
+    N("Thiên vị|lệch theo nhóm người", N("Xếp hạng học bổng thấp cho HS vùng khó khăn"), N("Điểm danh không nhận ra HS da sẫm màu, đeo kính")),
+    N("Phản hồi không phù hợp|nội dung nhạy cảm, sai chuẩn mực", N("Trợ lí ảo suy đoán tin đồn về bạn cùng lớp")),
+    N("Suy giảm hiệu quả|kém dần theo thời gian", N("Thư viện vẫn gợi ý sách cũ sau hai năm"))),
+  N("Phân biệt dễ nhầm",
+    N("Thiên vị hay kết quả sai?|có ảnh hưởng không đồng đều giữa các nhóm người không?"),
+    N("Suy giảm hay lỗi dữ liệu?|suy giảm là lúc đầu tốt, kém dần khi môi trường thay đổi")),
+  N("Chẩn đoán sự cố",
+    N("1. Mô tả vấn đề"), N("2. Thành phần liên quan|dữ liệu, thuật toán, mô hình"),
+    N("3. Hậu quả|tới người dùng và tổ chức"), N("4. Khuyến nghị và ý nghĩa"),
+    N("Ví dụ|gợi ý ngành theo giới tính → dữ liệu mang định kiến → bỏ yếu tố giới tính, thêm GV tư vấn")),
+  N("Bốn hướng khắc phục",
+    N("Xử lí dữ liệu|bổ sung, làm sạch, cân bằng"),
+    N("Cập nhật mô hình|điều chỉnh tiêu chí, huấn luyện lại"),
+    N("Kiểm soát con người|thêm bước xác minh"),
+    N("Quy trình phản hồi|thu báo lỗi, giới hạn phạm vi trả lời")),
+  N("Ý nghĩa của tối ưu hoá",
+    N("Hiệu quả|làm đúng nhiệm vụ, chính xác hơn"),
+    N("An toàn|giảm rủi ro, ngăn hậu quả xấu"),
+    N("Công bằng|giảm thiên vị, đối xử bình đẳng"),
+    N("Độ tin cậy|người dùng yên tâm dùng lâu dài")),
+  N("AI không tự sửa mình",
+    N("Tạm dừng hệ thống khi có rủi ro nghiêm trọng"),
+    N("Sửa dữ liệu và tiêu chí"),
+    N("!Con người giữ quyền phê duyệt kết quả cuối cùng")),
+  N("Mạch kiến thức lớp 10",
+    N("Bài 1|vai trò kiểm soát, nhận diện rủi ro"),
+    N("Bài 7|từ mục tiêu đến sơ đồ năm thành phần"),
+    N("Bài 8|phát hiện sự cố, khắc phục, tối ưu"))
+  ]}
+];
+
+/* ---------- state ---------- */
+const $ = id => document.getElementById(id);
+const map = $('map'), stage = $('stage'), svg = $('edges');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const app = { lesson:null, root:null, open:new Set(), els:new Map(), pos:new Map(), vis:[], view:{x:0,y:0,s:1}, raf:0, dragged:false };
+
+function build(lesson){
+  let uid = 0;
+  const root = { id:'r', t:lesson.title, depth:0, ci:0, parent:null, c:[] };
+  const walk = (raw, parent, depth, ci, idx) => {
+    const n = { id:'n'+(uid++), t:raw.t, depth, ci, idx, parent, c:[] };
+    n.c = raw.c.map((k,i) => walk(k, n, depth+1, ci, i));
+    return n;
+  };
+  root.c = lesson.tree.map((b,i) => walk(b, root, 1, (i % 7) + 1, i));
+  return root;
+}
+function each(n, f){ f(n); n.c.forEach(k => each(k, f)); }
+
+/* ---------- nodes ---------- */
+function fillNode(el, n){
+  if (n.depth === 0){
+    const k = document.createElement('span'); k.className = 'kicker'; k.textContent = app.lesson.kicker || ('Bài ' + app.lesson.id);
+    el.append(k, document.createTextNode(n.t));
+    return;
+  }
+  let t = n.t;
+  if (t.startsWith('!')){ el.classList.add('key'); t = t.slice(1); }
+  if (n.depth === 1){
+    const num = document.createElement('span'); num.className = 'num'; num.textContent = n.idx + 1; el.append(num);
+  }
+  const bar = t.indexOf('|');
+  if (bar > 0){
+    const b = document.createElement('span'); b.className = 'lead'; b.textContent = t.slice(0, bar);
+    el.append(b, document.createTextNode(': ' + t.slice(bar+1)));
+  } else el.append(document.createTextNode(t));
+}
+function elFor(n){
+  let el = app.els.get(n.id);
+  if (!el){
+    const parent = n.c.length > 0;
+    el = document.createElement(parent ? 'button' : 'div');
+    if (parent) el.type = 'button';
+    el.className = 'node d' + Math.min(n.depth, 3);
+    el.style.setProperty('--c', n.ci ? 'var(--b' + n.ci + ')' : 'var(--accent)');
+    fillNode(el, n);
+    if (parent){
+      const badge = document.createElement('span'); badge.className = 'badge'; el.append(badge);
+      el.addEventListener('click', () => { if (!app.dragged) toggle(n); });
+    }
+    stage.appendChild(el); app.els.set(n.id, el);
+  }
+  if (n.c.length){
+    const open = app.open.has(n.id);
+    el.classList.toggle('open', open);
+    el.setAttribute('aria-expanded', open);
+    el.querySelector('.badge').textContent = open ? '−' : '+' + n.c.length;
+    el.title = open ? 'Bấm để thu nhánh' : 'Bấm để mở ' + n.c.length + ' ý';
+  }
+  return el;
+}
+
+/* ---------- layout ---------- */
+function computeLayout(){
+  const vis = [];
+  const kids = n => app.open.has(n.id) ? n.c : [];
+  const collect = n => { vis.push(n); kids(n).forEach(collect); };
+  collect(app.root);
+  const keep = new Set(vis.map(n => n.id));
+  for (const [id, el] of app.els) if (!keep.has(id)){ el.remove(); app.els.delete(id); }
+  const size = new Map();
+  vis.forEach(n => { const el = elFor(n); size.set(n.id, { w:el.offsetWidth, h:el.offsetHeight }); });
+
+  const narrow = map.clientWidth < 640;   /* điện thoại dọc: xếp mọi nhánh về bên phải, khoảng cách hẹp hơn */
+  const HG = narrow ? [0, 40, 30, 24] : [0, 70, 46, 36], VG = narrow ? [0, 18, 8, 6] : [0, 26, 10, 8];
+  const sub = new Map();
+  const sh = n => {
+    if (sub.has(n.id)) return sub.get(n.id);
+    const k = kids(n), own = size.get(n.id).h;
+    let s = own;
+    if (k.length) s = Math.max(own, k.reduce((a,c) => a + sh(c), 0) + VG[Math.min(k[0].depth,3)] * (k.length - 1));
+    sub.set(n.id, s); return s;
+  };
+  const pos = new Map();
+  const place = (n, side, edgeX, cy) => {
+    const s = size.get(n.id), x = side > 0 ? edgeX : edgeX - s.w;
+    pos.set(n.id, { x, y:cy - s.h/2, w:s.w, h:s.h, side });
+    const g = HG[Math.min(n.depth+1, 3)];
+    stack(kids(n), side, side > 0 ? x + s.w + g : x - g, cy);
+  };
+  const stack = (list, side, edgeX, cy) => {
+    if (!list.length) return;
+    const gap = VG[Math.min(list[0].depth,3)];
+    const total = list.reduce((a,c) => a + sh(c), 0) + gap * (list.length - 1);
+    let y = cy - total/2;
+    list.forEach(k => { const h = sh(k); place(k, side, edgeX, y + h/2); y += h + gap; });
+  };
+  const r = size.get('r');
+  pos.set('r', { x:-r.w/2, y:-r.h/2, w:r.w, h:r.h, side:0 });
+  const top = kids(app.root), half = narrow ? top.length : Math.ceil(top.length / 2);
+  stack(top.slice(0, half), 1, r.w/2 + HG[1], 0);
+  stack(top.slice(half).reverse(), -1, -r.w/2 - HG[1], 0);   /* clockwise: left side reads bottom → top */
+  return { vis, pos };
+}
+
+/* ---------- drawing ---------- */
+const SW = [0, 3.4, 2.2, 1.5];
+function draw(P, fade){
+  let html = '';
+  for (const n of app.vis){
+    const p = P.get(n.id), el = app.els.get(n.id);
+    el.style.transform = 'translate(' + p.x.toFixed(1) + 'px,' + p.y.toFixed(1) + 'px)';
+    el.style.opacity = fade && fade.has(n.id) ? fade.get(n.id) : '';
+    if (!n.parent) continue;
+    const q = P.get(n.parent.id), side = p.side;
+    const x1 = side > 0 ? q.x + q.w : q.x, y1 = q.y + q.h/2;
+    const x2 = side > 0 ? p.x : p.x + p.w, y2 = p.y + p.h/2;
+    const mx = (x1 + x2) / 2;
+    html += '<path d="M' + x1.toFixed(1) + ',' + y1.toFixed(1) + ' C' + mx.toFixed(1) + ',' + y1.toFixed(1) + ' ' + mx.toFixed(1) + ',' + y2.toFixed(1) + ' ' + x2.toFixed(1) + ',' + y2.toFixed(1) +
+            '" style="stroke:var(--b' + n.ci + ');stroke-width:' + SW[Math.min(n.depth,3)] + '"' + (fade && fade.has(n.id) ? ' opacity="' + fade.get(n.id) + '"' : '') + '/>';
+  }
+  svg.innerHTML = html;
+}
+function applyView(){
+  const v = app.view;
+  stage.style.transform = 'translate(' + v.x + 'px,' + v.y + 'px) scale(' + v.s + ')';
+  const g = 24 * v.s;
+  map.style.backgroundSize = g + 'px ' + g + 'px';
+  map.style.backgroundPosition = v.x + 'px ' + v.y + 'px';
+  $('zoomval').textContent = Math.round(v.s * 100) + '%';
+}
+function fitView(pos, vis){
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  vis.forEach(n => { const p = pos.get(n.id); x0 = Math.min(x0, p.x); y0 = Math.min(y0, p.y); x1 = Math.max(x1, p.x + p.w); y1 = Math.max(y1, p.y + p.h); });
+  const W = map.clientWidth, H = map.clientHeight, pad = W < 600 ? 16 : 36, bottom = W < 600 ? 110 : 64;
+  const s = Math.max(0.2, Math.min(1.3, (W - pad*2) / (x1 - x0), (H - pad - bottom) / (y1 - y0)));
+  return { s, x: W/2 - (x0 + x1)/2 * s, y: (H - bottom + pad)/2 - (y0 + y1)/2 * s };
+}
+
+/* Keep a just-opened branch on screen: pan (and zoom out if it is too big) so the branch and its children fit. */
+function reveal(n, pos, v){
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  const add = m => { const p = pos.get(m.id); if (!p) return; x0 = Math.min(x0, p.x); y0 = Math.min(y0, p.y); x1 = Math.max(x1, p.x + p.w); y1 = Math.max(y1, p.y + p.h); if (app.open.has(m.id)) m.c.forEach(add); };
+  add(n);
+  const W = map.clientWidth, H = map.clientHeight, pad = 20, bottom = W < 600 ? 110 : 80;
+  const availW = W - pad*2, availH = H - pad - bottom;
+  let s = v.s, x = v.x, y = v.y;
+  const need = Math.min(availW / (x1 - x0), availH / (y1 - y0));
+  if (need < s){ const s1 = Math.max(0.35, need); x = W/2 - ((W/2 - x) / s) * s1; y = H/2 - ((H/2 - y) / s) * s1; s = s1; }
+  const sx0 = x + x0*s, sx1 = x + x1*s, sy0 = y + y0*s, sy1 = y + y1*s;
+  if (sx1 - sx0 <= availW){ if (x + x1*s > W - pad) x -= (x + x1*s) - (W - pad); if (x + x0*s < pad) x += pad - (x + x0*s); }
+  else x += pad - sx0;
+  if (sy1 - sy0 <= availH){ if (y + y1*s > H - bottom) y -= (y + y1*s) - (H - bottom); if (y + y0*s < pad) y += pad - (y + y0*s); }
+  else y += pad - sy0;
+  return { x, y, s };
+}
+
+/* ---------- render with animation ---------- */
+function render(opts = {}){
+  cancelAnimationFrame(app.raf);
+  if (map.hidden){ app.dirty = true; return; }
+  const old = app.pos;
+  const { vis, pos } = computeLayout();
+  app.vis = vis; app.pos = pos;
+  const from = new Map(), born = new Set();
+  vis.forEach(n => {
+    let o = old.get(n.id);
+    if (!o){
+      born.add(n.id);
+      let a = n.parent; while (a && !old.get(a.id)) a = a.parent;
+      const t = pos.get(n.id), po = a ? old.get(a.id) : null;
+      o = po ? { ...t, x: po.x + (po.w - t.w)/2, y: po.y + (po.h - t.h)/2 } : t;
+    }
+    from.set(n.id, o);
+  });
+  const v0 = { ...app.view };
+  let v1 = { ...app.view };
+  if (opts.fit) v1 = fitView(pos, vis);
+  else if (opts.anchor){
+    const a0 = old.get(opts.anchor), a1 = pos.get(opts.anchor);
+    if (a0 && a1){ v1.x = v0.x - (a1.x - a0.x) * v0.s; v1.y = v0.y - (a1.y - a0.y) * v0.s; }
+    if (opts.reveal) v1 = reveal(opts.reveal, pos, v1);
+  }
+  if (opts.instant || reduceMotion){ app.view = v1; applyView(); draw(pos); return; }
+  const dur = 300, t0 = performance.now(), ease = t => 1 - Math.pow(1 - t, 3);
+  const step = now => {
+    const k = Math.min(1, (now - t0) / dur), e = ease(k);
+    const P = new Map(), fade = new Map();
+    vis.forEach(n => {
+      const a = from.get(n.id), b = pos.get(n.id);
+      P.set(n.id, { x:a.x + (b.x - a.x)*e, y:a.y + (b.y - a.y)*e, w:b.w, h:b.h, side:b.side });
+      if (born.has(n.id) && k < 1) fade.set(n.id, e.toFixed(3));
+    });
+    app.view = { x:v0.x + (v1.x - v0.x)*e, y:v0.y + (v1.y - v0.y)*e, s:v0.s + (v1.s - v0.s)*e };
+    applyView(); draw(P, fade);
+    if (k < 1) app.raf = requestAnimationFrame(step);
+  };
+  app.raf = requestAnimationFrame(step);
+}
+
+/* ---------- actions ---------- */
+function toggle(n){
+  if (app.open.has(n.id)){ app.open.delete(n.id); render({ anchor:n.id }); }
+  else { app.open.add(n.id); render({ anchor:n.id, reveal:n }); }
+}
+function openLevel(depth){
+  app.open = new Set();
+  each(app.root, n => { if (n.c.length && n.depth < depth) app.open.add(n.id); });
+}
+function setLesson(id, fromHash){
+  const lesson = LESSONS.find(l => l.id === id) || LESSONS[0];
+  app.lesson = lesson;
+  for (const el of app.els.values()) el.remove();
+  app.els.clear(); app.pos = new Map();
+  app.root = build(lesson);
+  openLevel(lesson.openDepth || 1);
+  $('eyebrow').textContent = lesson.eyebrow || ('Giáo dục AI · Lớp ' + GRADE + ' · Bài ' + lesson.id + ' · ' + lesson.meta);
+  $('title').textContent = lesson.title;
+  $('slogan').textContent = lesson.slogan;
+  $('chot').innerHTML = ''; const b = document.createElement('b'); b.textContent = 'Chốt bài'; $('chot').append(b, document.createTextNode(lesson.chot));
+  document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', String(+t.dataset.id === lesson.id)));
+  const cur = document.querySelector('.tab[aria-selected="true"]'); if (cur) cur.scrollIntoView({ block:'nearest', inline:'nearest' });
+  if (!fromHash && location.hash !== '#bai-' + lesson.id){ try { history.replaceState(null, '', '#bai-' + lesson.id); } catch(e){ location.hash = 'bai-' + lesson.id; } }
+  renderOutline();
+  render({ fit:true, instant:true });
+}
+
+/* ---------- chế độ Danh sách (dễ đọc trên điện thoại) ---------- */
+const outline = $('outline');
+function oText(el, n){
+  let t = n.t, key = false;
+  if (t.startsWith('!')){ key = true; t = t.slice(1); }
+  const span = document.createElement('span'); span.className = 'otxt';
+  if (n.depth === 1){ const num = document.createElement('span'); num.className = 'num'; num.textContent = n.idx + 1; span.append(num); }
+  const bar = t.indexOf('|');
+  if (bar > 0){ const b = document.createElement('span'); b.className = 'lead'; b.textContent = t.slice(0, bar); span.append(b, document.createTextNode(': ' + t.slice(bar + 1))); }
+  else span.append(document.createTextNode(t));
+  el.append(span);
+  return key;
+}
+function oNode(n){
+  const color = 'var(--b' + n.ci + ')';
+  if (!n.c.length){
+    const d = document.createElement('div'); d.className = 'oleaf'; d.style.setProperty('--c', color);
+    if (oText(d, n)) d.classList.add('key');
+    return d;
+  }
+  const det = document.createElement('details'); det.className = 'o'; det.style.setProperty('--c', color); det.dataset.depth = n.depth;
+  const sum = document.createElement('summary');
+  if (oText(sum, n)) sum.classList.add('key');
+  const cnt = document.createElement('span'); cnt.className = 'ocount'; cnt.textContent = n.c.length + ' ý'; sum.append(cnt);
+  const box = document.createElement('div'); box.className = 'okids';
+  n.c.forEach(k => box.appendChild(oNode(k)));
+  det.append(sum, box);
+  return det;
+}
+function renderOutline(){
+  const box = $('outlineIn'); box.innerHTML = '';
+  if (app.lesson.chot){ const c = document.createElement('div'); c.className = 'ochot'; const b = document.createElement('b'); b.textContent = 'Chốt bài'; c.append(b, document.createTextNode(app.lesson.chot)); box.appendChild(c); }
+  app.root.c.forEach(n => box.appendChild(oNode(n)));
+  outlineLevel(app.lesson.openDepth || 1);
+}
+function outlineLevel(depth){
+  outline.querySelectorAll('details.o').forEach(d => { d.open = Number(d.dataset.depth) < depth; });
+}
+const isList = () => document.body.classList.contains('list');
+function setMode(mode, save){
+  const list = mode === 'list';
+  document.body.classList.toggle('list', list);
+  map.hidden = list; outline.hidden = !list;
+  $('vMap').setAttribute('aria-pressed', String(!list)); $('vList').setAttribute('aria-pressed', String(list));
+  if (save){ try { localStorage.setItem('sdtd-view', mode); } catch(e){} }
+  if (!list && app.root && (app.dirty || !app.pos.size)){
+    app.dirty = false;
+    for (const el of app.els.values()) el.remove();
+    app.els.clear(); app.pos = new Map();
+    render({ fit:true, instant:true });
+  }
+}
+$('vMap').onclick = () => setMode('map', true);
+$('vList').onclick = () => setMode('list', true);
+
+/* ---------- XUẤT CHO HỌC SINH: .html (mở từng ý), .mm (FreeMind/XMind), in/PDF ---------- */
+const XCOL = ['#2B66CC', '#12865C', '#C9620E', '#7348CC', '#C93A66', '#0C8293', '#8E700A'];
+const xEsc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+const xSlug = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '');
+function xParse(t){
+  let key = false; if (t.startsWith('!')){ key = true; t = t.slice(1); }
+  const bar = t.indexOf('|');
+  return { key, lead: bar > 0 ? t.slice(0, bar) : '', rest: bar > 0 ? t.slice(bar + 1) : t, plain: bar > 0 ? t.slice(0, bar) + ': ' + t.slice(bar + 1) : t };
+}
+const xHtmlText = p => (p.lead ? '<b class="lead">' + xEsc(p.lead) + '</b>: ' : '') + xEsc(p.rest);
+const xScope = () => document.querySelector('input[name="xScope"]:checked').value === 'all' ? LESSONS.slice() : [app.lesson];
+const xKicker = l => l.kicker || ('Bài ' + l.id);
+const xEyebrow = l => l.eyebrow || ('Giáo dục AI · Lớp ' + GRADE + ' · Bài ' + l.id);
+function xFileBase(ls){
+  const all = ls.length > 1;
+  const one = ls[0];
+  if (one.tabLabel) return 'So-do-tu-duy_Tong-hop' + (all ? '' : '_' + xSlug(one.tabLabel));
+  return 'So-do-tu-duy_Lop' + GRADE + (all ? '_Ca-khoi' : '_Bai' + String(one.id).padStart(2, '0'));
+}
+function xDownload(name, text, type){
+  const blob = new Blob([text], { type });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  $('xMsg').textContent = 'Đã tạo file “' + name + '”. Nếu không thấy, xem thư mục Downloads (Tải xuống) của máy.';
+}
+
+/* 1. Trang web cho học sinh: chỉ dùng <details> nên mở được cả khi trình duyệt tắt JavaScript (Zalo, trình xem file) */
+function xNodeHtml(n, depth, ci, idx){
+  const p = xParse(n.t), col = XCOL[ci % 7];
+  const num = depth === 1 ? '<span class="num">' + (idx + 1) + '</span>' : '';
+  if (!n.c.length) return '<div class="leaf' + (p.key ? ' key' : '') + '" style="--c:' + col + '">' + num + '<span>' + xHtmlText(p) + '</span></div>';
+  return '<details class="o d' + Math.min(depth, 3) + '" style="--c:' + col + '"><summary' + (p.key ? ' class="key"' : '') + '>' + num + '<span class="t">' + xHtmlText(p) + '</span><i>' + n.c.length + ' ý</i></summary><div class="kids">' +
+    n.c.map((k, i) => xNodeHtml(k, depth + 1, ci, i)).join('') + '</div></details>';
+}
+function xLessonBody(l){
+  return (l.slogan ? '<p class="slogan">' + xEsc(l.slogan) + '</p>' : '') +
+    (l.chot ? '<div class="chot"><b>Chốt bài</b>' + xEsc(l.chot) + '</div>' : '') +
+    l.tree.map((b, i) => xNodeHtml(b, 1, i, i)).join('');
+}
+function xStudentHtml(ls){
+  const all = ls.length > 1, one = ls[0];
+  const title = all ? 'Sơ đồ tư duy · ' + (one.tabLabel ? 'Tổng hợp AI THPT' : 'Giáo dục AI Lớp ' + GRADE) : one.title;
+  const body = all
+    ? ls.map(l => '<details class="bai"><summary><span class="k">' + xEsc(xKicker(l)) + '</span><span class="t">' + xEsc(l.title) + '</span></summary><div class="baibody">' + xLessonBody(l) + '</div></details>').join('')
+    : xLessonBody(one);
+  const css = ':root{color-scheme:light dark;--bg:#F3F6F9;--card:#fff;--fg:#17232F;--muted:#5A6A79;--line:#D6DEE6}' +
+    '@media (prefers-color-scheme:dark){:root{--bg:#0F1720;--card:#17222D;--fg:#E3EAF0;--muted:#94A4B3;--line:#2A3846}}' +
+    '*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}' +
+    '.wrap{max-width:820px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-left)) 60px}' +
+    '.eb{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0}h1{font-size:clamp(21px,5vw,28px);line-height:1.25;margin:4px 0 6px}' +
+    '.slogan{color:#2B66CC;margin:0 0 10px;font-weight:600}.chot{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 12px}' +
+    '.chot b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#2B66CC;margin-bottom:4px}' +
+    '.bar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}.bar button{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:10px;padding:9px 13px;font:600 14px/1 inherit;cursor:pointer}' +
+    'details{margin:8px 0}summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:flex-start}summary::-webkit-details-marker{display:none}' +
+    '.o{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px}.o>summary{padding:12px 14px;font-weight:600}' +
+    '.o .o{border-left-width:3px;background:transparent}.o .o>summary{padding:10px 12px;font-weight:600;font-size:15px}' +
+    'summary .t{flex:1;min-width:0}summary i{font-style:normal;flex:none;font-size:12px;font-weight:700;color:var(--c);border:1px solid var(--c);border-radius:99px;padding:3px 8px;opacity:.85}' +
+    'summary::after{content:"+";flex:none;font-weight:700;color:var(--c);width:18px;text-align:center}details[open]>summary::after{content:"−"}' +
+    '.kids{padding:0 10px 10px 12px}.leaf{margin:6px 0;padding:9px 12px;border-radius:10px;border-left:3px solid var(--c);background:var(--bg);font-size:15px}' +
+    '.key{font-weight:700}.leaf.key{background:color-mix(in srgb,var(--c) 12%,var(--card))}.key>.t::before,.leaf.key>span:last-child::before{content:"★ ";color:var(--c)}' +
+    '.lead{color:var(--c)}.num{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;font-size:12px;font-weight:700;margin-right:6px}' +
+    '.bai{background:var(--card);border:1px solid var(--line);border-radius:14px}.bai>summary{padding:14px 16px;font-size:17px;font-weight:700}.bai>summary .k{flex:none;color:#2B66CC}' +
+    '.baibody{padding:0 12px 12px}.bai .chot{background:var(--bg)}.foot{margin-top:18px;color:var(--muted);font-size:13px}' +
+    '@media print{.bar{display:none}details>*:not(summary){display:block}summary::after,summary i{display:none}}';
+  const js = 'function moHet(o){document.querySelectorAll("details").forEach(function(d){d.open=o;});}' +
+    'function lv(){moHet(false);document.querySelectorAll(".bai").forEach(function(d){d.open=true;});}';
+  return '<!doctype html>\n<html lang="vi">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n' +
+    '<title>' + xEsc(title) + '</title>\n<style>' + css + '</style>\n</head>\n<body>\n<div class="wrap">\n' +
+    '<p class="eb">' + xEsc(all ? (one.tabLabel ? 'Giáo dục AI THPT · Sơ đồ tổng hợp' : 'Giáo dục AI · Lớp ' + GRADE) : xEyebrow(one)) + '</p>\n<h1>' + xEsc(title) + '</h1>\n' +
+    '<div class="bar"><button type="button" onclick="moHet(true)">Mở hết</button><button type="button" onclick="' + (all ? 'lv()' : 'moHet(false)') + '">Thu gọn</button></div>\n' +
+    body + '\n<p class="foot">Chạm vào từng ý để mở hoặc thu lại. Ý có dấu ★ là ý trọng tâm cần nhớ.</p>\n</div>\n<script>' + js + '<\/script>\n</body>\n</html>\n';
+}
+
+/* 2. FreeMind .mm: mở được bằng XMind, SimpleMind, Freeplane, MindMeister… (nhánh con gập sẵn) */
+const xAttr = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c])).replace(/[^\x20-\x7E]/g, c => '&#' + c.codePointAt(0) + ';');
+function xMmNode(n, depth, ci, side){
+  const p = xParse(n.t);
+  const attrs = ' TEXT="' + xAttr(p.plain) + '"' + (depth === 1 ? ' POSITION="' + side + '" COLOR="' + XCOL[ci % 7] + '"' : '') + (n.c.length && depth >= 1 ? ' FOLDED="true"' : '');
+  const icon = p.key ? '<icon BUILTIN="bookmark"/>' : '';
+  const font = depth === 1 || p.key ? '<font BOLD="true" NAME="SansSerif" SIZE="' + (depth === 1 ? 14 : 12) + '"/>' : '';
+  return '<node' + attrs + '>' + font + icon + n.c.map(k => xMmNode(k, depth + 1, ci, side)).join('') + '</node>';
+}
+function xMm(ls){
+  const all = ls.length > 1;
+  const rootText = all ? (ls[0].tabLabel ? 'Giáo dục AI THPT' : 'Giáo dục AI · Lớp ' + GRADE) : ls[0].title;
+  let inner;
+  if (all) inner = ls.map((l, i) => '<node TEXT="' + xAttr(xKicker(l) + ': ' + l.title) + '" POSITION="' + (i % 2 ? 'left' : 'right') + '" FOLDED="true" COLOR="' + XCOL[i % 7] + '"><font BOLD="true" NAME="SansSerif" SIZE="14"/>' +
+    (l.chot ? '<node TEXT="' + xAttr('Chốt bài: ' + l.chot) + '"><icon BUILTIN="bookmark"/></node>' : '') + l.tree.map((b, j) => xMmNode(b, 2, i, i % 2 ? 'left' : 'right')).join('') + '</node>').join('');
+  else inner = ls[0].tree.map((b, i) => xMmNode(b, 1, i, i < Math.ceil(ls[0].tree.length / 2) ? 'right' : 'left')).join('');
+  return '<map version="1.0.1">\n<!-- Sơ đồ tư duy Giáo dục AI. Mở bằng XMind, SimpleMind, Freeplane, MindMeister. -->\n<node TEXT="' + xAttr(rootText) + '"><font BOLD="true" NAME="SansSerif" SIZE="18"/>' + inner + '</node>\n</map>\n';
+}
+
+/* 2b. OPML: Xmind nhập được (Tệp → Nhập → OPML) */
+function xOpmlNode(n){ const p = xParse(n.t); return '<outline text="' + xAttr((p.key ? '★ ' : '') + p.plain) + '"' + (n.c.length ? '>' + n.c.map(xOpmlNode).join('') + '</outline>' : '/>'); }
+function xOpml(ls){
+  const all = ls.length > 1;
+  const rootText = all ? (ls[0].tabLabel ? 'Giáo dục AI THPT' : 'Giáo dục AI · Lớp ' + GRADE) : ls[0].title;
+  const lessonKids = l => (l.chot ? '<outline text="' + xAttr('★ Chốt bài: ' + l.chot) + '"/>' : '') + l.tree.map(xOpmlNode).join('');
+  const inner = all ? ls.map(l => '<outline text="' + xAttr(xKicker(l) + ': ' + l.title) + '">' + lessonKids(l) + '</outline>').join('') : lessonKids(ls[0]);
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<opml version="2.0"><head><title>' + xAttr(rootText) + '</title></head><body><outline text="' + xAttr(rootText) + '">' + inner + '</outline></body></opml>\n';
+}
+
+/* 3. In / lưu PDF: dàn ý mở sẵn mọi nhánh */
+function xPrint(ls){
+  const li = n => { const p = xParse(n.t); return '<li' + (p.key ? ' class="k"' : '') + '>' + xHtmlText(p) + (n.c.length ? '<ul>' + n.c.map(li).join('') + '</ul>' : '') + '</li>'; };
+  $('printArea').innerHTML = ls.map(l => '<section class="bai"><p>' + xEsc(xEyebrow(l)) + '</p><h1>' + xEsc(l.title) + '</h1>' +
+    (l.chot ? '<div class="p-chot"><b>Chốt bài: </b>' + xEsc(l.chot) + '</div>' : '') +
+    l.tree.map((b, i) => '<h2>' + (i + 1) + '. ' + xHtmlText(xParse(b.t)) + '</h2>' + (b.c.length ? '<ul>' + b.c.map(li).join('') + '</ul>' : '')).join('') + '</section>').join('');
+  $('xDlg').close();
+  setTimeout(() => { try { window.print(); } catch (e) {} }, 80);
+}
+
+$('bExport').onclick = () => {
+  $('xCurLabel').textContent = app.lesson.tabLabel ? 'Cách xem đang mở (' + app.lesson.tabLabel + ')' : 'Bài đang xem (Bài ' + app.lesson.id + ')';
+  $('xAllLabel').textContent = app.lesson.tabLabel ? 'Cả ' + LESSONS.length + ' cách xem' : 'Cả khối (' + LESSONS.length + ' bài)';
+  $('xMsg').textContent = '';
+  let embedded = false; try { embedded = window.self !== window.top; } catch (e) { embedded = true; }
+  if (embedded){
+    ['xHtml', 'xOpml', 'xMm', 'xPrint'].forEach(id => $(id).disabled = true);
+    $('xMsg').textContent = 'Trang đang mở trong khung xem trực tuyến nên không tải file hay in được. Hãy mở sơ đồ trong thư mục site trên máy (so-do/…html) để xuất file.';
+  }
+  if ($('xDlg').showModal) $('xDlg').showModal(); else $('xDlg').setAttribute('open', '');
+};
+$('xClose').onclick = () => $('xDlg').close();
+$('xHtml').onclick = () => { const ls = xScope(); xDownload(xFileBase(ls) + '.html', xStudentHtml(ls), 'text/html;charset=utf-8'); };
+$('xMm').onclick = () => { const ls = xScope(); xDownload(xFileBase(ls) + '.mm', '<?xml version="1.0" encoding="UTF-8"?>\n' + xMm(ls), 'application/x-freemind;charset=utf-8'); };
+$('xOpml').onclick = () => { const ls = xScope(); try { goiSoDoHocSinh(ls, { base: xFileBase(ls), opml: xOpml(ls), grade: GRADE, parse: xParse, kicker: xKicker, col: XCOL, xong: ten => { $('xMsg').textContent = 'Đã tạo gói “' + ten + '”. Gửi file .zip này cho học sinh; nếu không thấy, xem thư mục Downloads (Tải xuống).'; } }); } catch (e) { xDownload(xFileBase(ls) + '.opml', xOpml(ls), 'text/x-opml;charset=utf-8'); } };
+$('xPrint').onclick = () => xPrint(xScope());
+(function(){
+  let m = null; try { m = localStorage.getItem('sdtd-view'); } catch(e){}
+  setMode(m || (window.innerWidth < 640 ? 'list' : 'map'), false);
+})();
+function zoomBy(f, cx, cy){
+  const v = app.view, s1 = Math.max(0.2, Math.min(3, v.s * f));
+  if (cx === undefined){ cx = map.clientWidth/2; cy = map.clientHeight/2; }
+  app.view = { s:s1, x: cx - (cx - v.x) * (s1 / v.s), y: cy - (cy - v.y) * (s1 / v.s) };
+  applyView();
+}
+
+/* tabs */
+const tabs = $('tabs');
+LESSONS.forEach(l => {
+  const t = document.createElement('button');
+  t.type = 'button'; t.className = 'tab'; t.setAttribute('role', 'tab'); t.dataset.id = l.id;
+  const s = document.createElement('span'); s.textContent = l.tabLabel || ('Bài ' + l.id);
+  t.append(s, document.createTextNode(l.short));
+  t.title = l.title;
+  t.addEventListener('click', () => setLesson(l.id));
+  tabs.appendChild(t);
+});
+
+$('bCollapse').onclick = () => { if (isList()) return outlineLevel(1); openLevel(1); render({ fit:true }); };
+$('bLevel2').onclick  = () => { if (isList()) return outlineLevel(2); openLevel(2); render({ fit:true }); };
+$('bExpand').onclick  = () => { if (isList()) return outlineLevel(9); openLevel(9); render({ fit:true }); };
+$('bIn').onclick  = () => zoomBy(1.2);
+$('bOut').onclick = () => zoomBy(1/1.2);
+$('bFit').onclick = () => render({ fit:true });
+const bFull = $('bFull');
+if (!document.fullscreenEnabled) bFull.hidden = true;
+bFull.onclick = () => {
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  else document.documentElement.requestFullscreen().catch(() => { bFull.hidden = true; });
+};
+document.addEventListener('fullscreenchange', () => {
+  bFull.textContent = document.fullscreenElement ? 'Thoát toàn màn hình' : 'Toàn màn hình';
+  setTimeout(() => render({ fit:true }), 120);
+});
+
+/* pan / pinch / wheel */
+const pts = new Map(); let pan = null, pinch = null;
+const rel = e => { const r = map.getBoundingClientRect(); return { x:e.clientX - r.left, y:e.clientY - r.top }; };
+map.addEventListener('pointerdown', e => {
+  if (e.target.closest('.tools') || e.button > 0) return;
+  cancelAnimationFrame(app.raf);
+  if (app.pos.size) draw(app.pos);
+  pts.set(e.pointerId, rel(e));
+  if (pts.size === 1){ const p = rel(e); pan = { x:p.x, y:p.y, vx:app.view.x, vy:app.view.y }; app.dragged = false; }
+  else if (pts.size === 2){
+    const [a, b] = [...pts.values()];
+    pinch = { d:Math.hypot(a.x - b.x, a.y - b.y) || 1, s:app.view.s, mx:(a.x + b.x)/2, my:(a.y + b.y)/2, vx:app.view.x, vy:app.view.y };
+    app.dragged = true; pan = null;
+  }
+});
+map.addEventListener('pointermove', e => {
+  if (!pts.has(e.pointerId)) return;
+  const p = rel(e); pts.set(e.pointerId, p);
+  if (pinch && pts.size >= 2){
+    const [a, b] = [...pts.values()];
+    const d = Math.hypot(a.x - b.x, a.y - b.y) || 1, s1 = Math.max(0.2, Math.min(3, pinch.s * d / pinch.d));
+    const mx = (a.x + b.x)/2, my = (a.y + b.y)/2;
+    app.view = { s:s1, x: mx - (pinch.mx - pinch.vx) * (s1 / pinch.s), y: my - (pinch.my - pinch.vy) * (s1 / pinch.s) };
+    applyView();
+  } else if (pan){
+    const dx = p.x - pan.x, dy = p.y - pan.y;
+    if (!app.dragged && Math.hypot(dx, dy) > 5){ app.dragged = true; try { map.setPointerCapture(e.pointerId); } catch(_){} map.classList.add('grabbing'); }
+    if (app.dragged){ app.view = { ...app.view, x:pan.vx + dx, y:pan.vy + dy }; applyView(); }
+  }
+});
+const end = e => {
+  if (!pts.has(e.pointerId)) return;
+  pts.delete(e.pointerId);
+  if (pts.size < 2) pinch = null;
+  if (pts.size === 1){ const p = [...pts.values()][0]; pan = { x:p.x, y:p.y, vx:app.view.x, vy:app.view.y }; }
+  if (pts.size === 0){ pan = null; map.classList.remove('grabbing'); setTimeout(() => { app.dragged = false; }, 0); }
+};
+map.addEventListener('pointerup', end);
+map.addEventListener('pointercancel', end);
+map.addEventListener('wheel', e => {
+  if (e.target.closest('.tools')) return;
+  e.preventDefault();
+  cancelAnimationFrame(app.raf); if (app.pos.size) draw(app.pos);
+  const p = rel(e), unit = e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1;
+  zoomBy(Math.exp(-e.deltaY * unit * 0.0015), p.x, p.y);
+}, { passive:false });
+
+/* keyboard */
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key;
+  if (k >= '1' && k <= String(LESSONS.length)) setLesson(+k);
+  else if (k === '+' || k === '=') zoomBy(1.2);
+  else if (k === '-' || k === '_') zoomBy(1/1.2);
+  else if (k === '0') render({ fit:true });
+  else if (k === 'e' || k === 'E') $('bExpand').click();
+  else if (k === 'c' || k === 'C') $('bCollapse').click();
+  else if (k === 'ArrowRight' || k === 'ArrowLeft'){
+    if (document.activeElement && document.activeElement.classList.contains('node')) return;
+    const i = app.lesson.id + (k === 'ArrowRight' ? 1 : -1);
+    if (i >= 1 && i <= LESSONS.length) setLesson(i);
+  }
+});
+
+/* hash, resize, fonts */
+const fromHash = () => { const m = /^#bai-(\d+)$/.exec(location.hash); return m && +m[1] >= 1 && +m[1] <= LESSONS.length ? +m[1] : 1; };
+window.addEventListener('hashchange', () => { const id = fromHash(); if (!app.lesson || id !== app.lesson.id) setLesson(id, true); });
+let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => render({ fit:true, instant:true }), 150); });
+setLesson(fromHash(), true);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => {
+  for (const el of app.els.values()) el.remove(); app.els.clear(); app.pos = new Map();
+  render({ fit:true, instant:true });
+});
+</script>
+
+</body>
+</html>
