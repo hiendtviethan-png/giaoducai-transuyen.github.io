@@ -9,7 +9,7 @@
     '@media print{body *{display:none!important}body::after{content:"Tài liệu chỉ xem trực tuyến, không in hoặc tải về.";display:block;padding:40px;font:16px/1.5 sans-serif}}';
   document.head.appendChild(st);
 
-  var CAM = /^(In \/ lưu PDF|Xuất cho học sinh|Tải phiếu|Tải tệp làm bài|In \/ Lưu PDF)/;
+  var CAM = /^(In|In \/ lưu PDF|In \/ Lưu PDF|Xuất cho học sinh|Tải phiếu.*|Tải tệp làm bài)$/;
   function an(goc) {
     (goc.querySelectorAll ? goc.querySelectorAll('button, a.btn') : []).forEach(function (b) {
       if (CAM.test((b.textContent || '').trim())) b.style.setProperty('display', 'none', 'important');
