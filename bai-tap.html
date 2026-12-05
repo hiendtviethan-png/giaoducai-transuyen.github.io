@@ -135,7 +135,7 @@ dialog .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
   <section class="section ds-bai">
     <div class="wrap">
       <div class="section-head">
-        <div><p class="eyebrow">Chọn bài</p><h2>Ngân hàng bài tập theo khối</h2><p>“Làm bài” để luyện ngay trên site. “Xem đề &amp; đáp án” để in đề giấy hoặc chữa bài trên lớp. “Xuất cho học sinh” tạo một tệp HTML làm bài riêng. “Thực hành” mở phiếu bài tập thực hành để in hoặc tải về.</p></div>
+        <div><p class="eyebrow">Chọn bài</p><h2>Ngân hàng bài tập theo khối</h2><p>Bấm “Làm bài” để làm bài kiểm tra ngay trên site, nộp bài để xem điểm. “Thực hành” mở phiếu bài tập thực hành của bài học.</p></div>
         <div class="tabs" role="group" aria-label="Chọn khối">
           <button class="chip" data-lop="10" aria-pressed="true">Lớp 10</button>
           <button class="chip" data-lop="11" aria-pressed="false">Lớp 11</button>
@@ -241,7 +241,7 @@ dialog .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
       the.innerHTML = '<span class="so">Lớp ' + lop + ' · Bài ' + b.id + '</span><h3>' + mh(b.title) + '</h3><span class="meta">' + mh(b.meta) + '</span>' +
         (de ? '<span class="meta">' + de.tn.length + ' câu trắc nghiệm · ' + de.ds.length + ' câu đúng/sai' + (ph ? ' · 1 phiếu thực hành' : '') + '</span>' : '<span class="soan">Đang soạn câu hỏi</span>');
       var acts = document.createElement('div'); acts.className = 'acts';
-      if (de) nutHanh(acts, [['Làm bài', 'chinh', function () { moLam(de); }], ['Xem đề & đáp án', '', function () { moXem(de); }], ['Xuất cho học sinh', '', function () { moXuat(de); }]]);
+      if (de) nutHanh(acts, [['Làm bài', 'chinh', function () { moLam(de); }]]);
       if (ph) nutHanh(acts, [['Thực hành', 'th', function () { moThucHanh(lop + '-' + b.id); }]]);
       the.appendChild(acts);
       ds.appendChild(the);
@@ -259,7 +259,7 @@ dialog .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
       '<span class="meta">' + (dot === 1 ? 'Làm sau khi học xong Bài 3, ôn lại và nối kiến thức Bài 1–3.' : 'Làm sau khi học hết các bài của khối, nối kiến thức cả chuyên đề.') + '</span>' +
       (de ? '<span class="meta">' + de.tn.length + ' câu trắc nghiệm · ' + de.ds.length + ' câu đúng/sai · gợi ý 30 phút' + (ph ? ' · dự án thực hành' : '') + '</span>' : '');
     var acts = document.createElement('div'); acts.className = 'acts';
-    if (de) nutHanh(acts, [['Làm bài', 'chinh', function () { moLam(de); }], ['Xem đề & đáp án', '', function () { moXem(de); }], ['Xuất cho học sinh', '', function () { moXuat(de); }]]);
+    if (de) nutHanh(acts, [['Làm bài', 'chinh', function () { moLam(de); }]]);
     if (ph) nutHanh(acts, [['Thực hành', 'th', function () { moThucHanh(lop + '-T' + dot); }]]);
     the.appendChild(acts);
     ds.appendChild(the);
@@ -278,7 +278,7 @@ dialog .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
     document.body.classList.remove('dang-xem', 'dang-th'); document.body.classList.add('dang-lam');
     app.innerHTML = ''; app.className = ''; ccx.innerHTML = '';
     history.replaceState(null, '', '#lam-' + de.ma);
-    BaiTapApp(app, de, { thoiGian: 0, daoCau: true, xemDapAn: true, choLamLai: true, canTen: false, nguon: 'site' });
+    BaiTapApp(app, de, { thoiGian: 0, daoCau: true, xemDapAn: false, choLamLai: true, canTen: false, nguon: 'site' });   /* bản GitHub cho học sinh: nộp bài chỉ thấy điểm, không thấy đáp án */
     window.scrollTo(0, 0);
   }
 
@@ -459,7 +459,7 @@ dialog .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
     else {
       var de = m[3].charAt(0) === 'T' ? layDeTH(lopM, +m[3].slice(1))
         : (function () { var b = (BAI[lopM] || []).filter(function (x) { return x.id === +m[3]; })[0]; return b && layDe(lopM, b); })();
-      if (de) (m[1] === 'lam-' ? moLam : moXem)(de);
+      if (de) moLam(de);   /* bản GitHub: địa chỉ #xem- cũng chỉ mở chế độ làm bài */
     }
   }
   window.BaiTapTrang = { taoTepXuat: taoTepXuat, layDe: layDe, layDeTH: layDeTH, moThucHanh: moThucHanh };
