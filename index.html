@@ -152,6 +152,93 @@
     </div>
   </section>
 
+  <section class="section" style="padding-top:0" id="giao-viec-ai">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Một lời giao việc tốt</p>
+          <h2>Năm phần của một lời giao việc cho AI</h2>
+          <p>Năm phần này đều không cần dài, mỗi phần một hai câu là đủ. Điều quan trọng là có đủ cả năm phần, nhất là phần cuối: khi bạn nói rõ thế nào là xong, AI (ví dụ Claude) sẽ tự kiểm tra được kết quả của nó.</p>
+        </div>
+      </div>
+
+      <div class="gv-san">
+        <div class="gv-the" id="gvThe">
+          <p class="gv-nhan">Giao việc cho AI</p>
+          <ul>
+            <li><b>Bối cảnh</b><span>tổ trưởng chuyên môn, cần gửi Ban giám hiệu</span></li>
+            <li><b>Mục tiêu</b><span>một trang tóm tắt 3 buổi sinh hoạt tổ</span></li>
+            <li><b>Ràng buộc</b><span>chỉ dùng thông tin có sẵn trong biên bản</span></li>
+            <li><b>Ví dụ</b><span>3 mục: Đã thống nhất, Việc cần làm, Còn bỏ ngỏ</span></li>
+            <li class="gv-cuoi"><b>Thế nào là xong</b><span>mỗi việc: ai làm, hạn nào</span></li>
+          </ul>
+        </div>
+        <button type="button" class="gv-lai" id="gvLai">↺ Xem lại từ đầu</button>
+      </div>
+      <ol class="gv-tom">
+        <li>Một lời giao việc tốt có <mark>năm phần</mark>.</li>
+        <li><mark>Bối cảnh</mark> và <mark>mục tiêu</mark>: bạn là ai, cần kết quả gì.</li>
+        <li><mark>Ràng buộc</mark> và <mark>ví dụ</mark>: điều phải giữ, một mẫu (nếu có).</li>
+        <li class="gv-noi"><mark>Thế nào là xong</mark>: làm sao biết là đạt.</li>
+      </ol>
+
+      <div class="kn-khoi">
+        <p class="eyebrow">Cùng một việc, hai cách giao</p>
+        <h3 class="kn-tieu">Giao sơ sài và giao đủ</h3>
+        <p class="kn-mo">Lời giao việc đầu tiên vẫn chạy được, nhưng AI phải tự đoán: tóm tắt cho ai, dài bao nhiêu, chia phần thế nào. Lời giao việc thứ hai đã trả lời sẵn hết các câu hỏi đó, nên kết quả dùng được ngay từ lần đầu.</p>
+        <div class="gv-ma"><div class="gv-ma-dau"><span>Lời giao việc sơ sài</span><button type="button" class="gv-chep">Chép</button></div>
+<pre>Tóm tắt mấy file này.</pre></div>
+        <div class="gv-ma"><div class="gv-ma-dau"><span>Lời giao việc đủ năm phần</span><button type="button" class="gv-chep">Chép</button></div>
+<pre>Bối cảnh: tôi là tổ trưởng chuyên môn, cần gửi Ban giám hiệu bản tóm tắt 3 buổi sinh hoạt tổ gần nhất trước cuộc họp tháng sau.
+Mục tiêu: một trang tóm tắt các biên bản trong thư mục <em>bien-ban-to</em>.
+Ràng buộc: chỉ dùng thông tin có trong biên bản, viết tiếng Việt, ghi đúng họ tên giáo viên.
+Ví dụ: chia ba phần "Đã thống nhất", "Việc cần làm", "Còn bỏ ngỏ".
+Thế nào là xong: mỗi việc cần làm có người phụ trách và hạn chót; lưu thành <em>tom-tat-sinh-hoat-to.docx</em>.</pre></div>
+      </div>
+
+      <div class="kn-khoi">
+        <p class="eyebrow">Khung để chép</p>
+        <h3 class="kn-tieu">Khung giao việc năm phần</h3>
+        <p class="kn-mo">Không cần học thuộc khung này. Hãy lưu nó ở chỗ nào dễ lấy, rồi mỗi lần giao một việc mới, chỉ cần điền vào từ trên xuống.</p>
+        <div class="gv-ma"><div class="gv-ma-dau"><span>Khung giao việc năm phần</span><button type="button" class="gv-chep">Chép</button></div>
+<pre>Bối cảnh: (bạn là ai, việc này để làm gì)
+Mục tiêu: (kết quả cuối cùng bạn muốn có)
+Ràng buộc: (điều phải giữ, điều không được làm)
+Ví dụ: (một mẫu, nếu có)
+Thế nào là xong: (làm sao biết là đạt)</pre></div>
+        <p class="gv-ghi">Chép khung này, điền vào phần trong ngoặc, và xoá dòng nào không cần.</p>
+      </div>
+
+      <div class="kn-khoi">
+        <p class="eyebrow">Khi góp ý</p>
+        <h3 class="kn-tieu">Góp ý để AI sửa nhanh và đúng</h3>
+        <ol class="kn-buoc">
+          <li><mark>Góp ý bằng con số:</mark> “chữ tiêu đề to hơn 20%” thay vì “chữ tiêu đề to hơn chút”.</li>
+          <li><mark>Mỗi tin nhắn chỉ một thay đổi</mark>, để bạn biết thay đổi nào sửa được gì.</li>
+          <li><mark>Làm nhỏ trước, rồi thêm dần.</mark> Bạn cầm lái, AI làm.</li>
+          <li><mark>Nói thay vì gõ:</mark> vừa nhanh hơn, vừa kể được nhiều bối cảnh hơn.</li>
+        </ol>
+      </div>
+    </div>
+    <script>
+    (function () {
+      var the = document.getElementById('gvThe'), lai = document.getElementById('gvLai');
+      lai.addEventListener('click', function () { the.classList.remove('gv-chay'); void the.offsetWidth; the.classList.add('gv-chay'); });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es, ob) { es.forEach(function (e) { if (e.isIntersecting) { the.classList.add('gv-chay'); ob.disconnect(); } }); }, { threshold: .4 }).observe(the);
+      } else the.classList.add('gv-chay');
+      document.querySelectorAll('#giao-viec-ai .gv-chep').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var t = b.closest('.gv-ma').querySelector('pre').innerText;
+          var xong = function () { b.textContent = 'Đã chép'; setTimeout(function () { b.textContent = 'Chép'; }, 1500); };
+          var cu = function () { var a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); try { if (document.execCommand('copy')) xong(); } catch (e) {} a.remove(); };
+          if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(xong, cu); else cu();
+        });
+      });
+    })();
+    </script>
+  </section>
+
   <section class="section" style="padding-top:0">
     <div class="wrap">
       <div class="section-head"><div><p class="eyebrow">Đi nhanh</p><h2>Mọi thứ trong kho</h2></div></div>
