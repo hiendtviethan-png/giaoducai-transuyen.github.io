@@ -39,6 +39,7 @@
       <div class="hero-actions">
         <a class="btn btn-light" href="so-do/tong-hop.html">Xem sơ đồ tổng hợp 3 khối</a>
         <a class="btn btn-ghost" href="tai-lieu.html">Mở thư viện tài liệu</a>
+        <a class="btn btn-light th-nut-hero" href="#thuc-hanh-giao-viec">✦ Thực hành giao việc cho AI</a>
       </div>
     </div>
     <div class="stats" aria-label="Số liệu kho học liệu">
@@ -235,6 +236,244 @@ Thế nào là xong: (làm sao biết là đạt)</pre></div>
           if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(xong, cu); else cu();
         });
       });
+    })();
+    </script>
+  </section>
+
+  <section class="th-dai" id="thuc-hanh-giao-viec" data-k="0">
+    <div class="wrap">
+      <div class="th-dau">
+        <div>
+          <span class="th-huy">✦ Thực hành ngay trên trang</span>
+          <h2>Hai bài thực hành: giao việc và góp ý cho AI</h2>
+          <p>Chọn khối lớp của em. Mỗi khối có tình huống riêng, gần với việc em làm hằng ngày. Làm trực tiếp trên trang, không cần tài khoản; trang chấm và giải thích ngay.</p>
+        </div>
+        <div class="th-khoi" role="tablist" aria-label="Chọn khối lớp">
+          <button type="button" role="tab" data-k="0" aria-selected="true"><b>10</b><span>Lớp 10</span></button>
+          <button type="button" role="tab" data-k="1" aria-selected="false"><b>11</b><span>Lớp 11</span></button>
+          <button type="button" role="tab" data-k="2" aria-selected="false"><b>12</b><span>Lớp 12</span></button>
+        </div>
+      </div>
+      <ol class="th-lo">
+        <li><b>1</b> Bóc tách lời giao việc</li>
+        <li><b>2</b> Tự viết đủ năm phần</li>
+        <li><b>3</b> Dùng thử và góp ý</li>
+        <li><b>4</b> Tự đánh giá</li>
+      </ol>
+
+      <div class="th-luoi">
+        <!-- BÀI 1 -->
+        <article class="th-bai th-b1" id="th1">
+          <div class="th-bai-dau"><span class="th-tron">1</span><div><p class="th-so">Bài 1 · khoảng 10 phút · 7 điểm</p><h3>Bóc tách một lời giao việc</h3></div></div>
+          <p class="th-tinh" id="th1Tinh"></p>
+          <div class="th-tien" aria-hidden="true"><i id="th1Tien"></i></div>
+          <p class="th-dem" id="th1Dem"></p>
+
+          <p class="th-yc"><b>Câu 1.</b> Năm câu dưới đây ghép lại thành một lời giao việc, nhưng đã bị xáo trộn. Chọn xem mỗi câu thuộc phần nào.</p>
+          <ol class="th-cau" id="th1a"></ol>
+
+          <p class="th-yc"><b>Câu 2.</b> Lời giao việc <q id="th1SoSai"></q> còn <b>thiếu</b> những phần nào? (chọn nhiều)</p>
+          <div class="th-chon" id="th1b"></div>
+
+          <p class="th-yc"><b>Câu 3.</b> <span id="th1GyHoi"></span></p>
+          <div class="th-chon" id="th1c"></div>
+
+          <div class="th-nut"><button type="button" class="btn btn-brand" id="th1Cham">Kiểm tra</button><button type="button" class="btn btn-outline" id="th1Lai">Làm lại</button></div>
+          <div class="th-kq" id="th1Kq" hidden></div>
+        </article>
+
+        <!-- BÀI 2 -->
+        <article class="th-bai th-b2" id="th2">
+          <div class="th-bai-dau"><span class="th-tron">2</span><div><p class="th-so">Bài 2 · khoảng 20 phút · vận dụng</p><h3>Tự viết lời giao việc năm phần</h3></div></div>
+          <div class="th-tinh"><b id="th2Ten"></b><span id="th2Mo"></span></div>
+          <p class="th-goi" id="th2Goi"></p>
+
+          <p class="th-yc"><b>Bước 1.</b> Điền năm phần. Mỗi phần một hai câu là đủ.</p>
+          <div class="th-form">
+            <label><span><i>1</i>Bối cảnh <small>em là ai, việc này để làm gì</small></span><textarea rows="2"></textarea></label>
+            <label><span><i>2</i>Mục tiêu <small>kết quả cuối cùng em muốn có</small></span><textarea rows="2"></textarea></label>
+            <label><span><i>3</i>Ràng buộc <small>điều phải giữ, điều không được làm</small></span><textarea rows="2"></textarea></label>
+            <label><span><i>4</i>Ví dụ <small>một mẫu, nếu có (có thể bỏ trống)</small></span><textarea rows="2"></textarea></label>
+            <label><span><i>5</i>Thế nào là xong <small>làm sao biết là đạt, nên có con số</small></span><textarea rows="2"></textarea></label>
+          </div>
+          <div class="th-nut"><button type="button" class="btn btn-brand" id="th2Cham">Kiểm tra và ghép</button><button type="button" class="btn btn-outline" id="th2Mau">Xem bài mẫu</button></div>
+          <ul class="th-dsk" id="th2Kq" hidden></ul>
+          <div class="gv-ma" id="th2Ra" hidden><div class="gv-ma-dau"><span>Lời giao việc của em</span><button type="button" class="gv-chep">Chép</button></div><pre></pre></div>
+
+          <div id="th2Vong2" hidden>
+            <p class="th-yc"><b>Bước 2.</b> Dán lời giao việc vào một công cụ AI (ví dụ Claude). Đọc kết quả, rồi viết <b>một</b> lời góp ý cho vòng 2:</p>
+            <textarea rows="2" class="th-o" id="th2Gy"></textarea>
+            <div class="th-nut"><button type="button" class="btn btn-outline" id="th2GyCham">Kiểm tra lời góp ý</button></div>
+            <ul class="th-dsk" id="th2GyKq" hidden></ul>
+            <p class="th-yc"><b>Bước 3.</b> Tự đánh giá sau khi dùng:</p>
+            <div class="th-chon">
+              <label><input type="checkbox"> Kết quả lần đầu đã dùng được, hoặc chỉ cần sửa ít.</label>
+              <label><input type="checkbox"> Kết quả đạt đúng điều em ghi ở “Thế nào là xong”.</label>
+              <label><input type="checkbox"> Em đã kiểm tra lại thông tin, không chép nguyên văn kết quả của AI.</label>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+    <script>
+    (function () {
+      var PHAN = ['Bối cảnh', 'Mục tiêu', 'Ràng buộc', 'Ví dụ', 'Thế nào là xong'];
+      function $(id) { return document.getElementById(id); }
+      function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+
+      /* ---------- Dữ liệu theo khối ---------- */
+      var B1 = [
+        { tinh: 'Lớp 10 · Em nhờ AI soạn câu hỏi tự ôn trước bài kiểm tra giữa kì (Bài 4: Thiết kế prompt).',
+          cau: [['Chỉ dùng kiến thức trong sách giáo khoa, mỗi câu có 4 phương án, không lặp ý giữa các câu.', 2],
+                ['Em là học sinh lớp 10, tuần sau kiểm tra giữa kì môn Giáo dục AI.', 0],
+                ['Xong khi đủ 10 câu, mỗi câu có đáp án đúng và một dòng giải thích vì sao đúng.', 4],
+                ['Hãy soạn cho em 10 câu trắc nghiệm ôn tập Bài 4: Thiết kế prompt.', 1],
+                ['Câu mẫu: “Phần nào cho AI biết người dùng là ai?” A. Bối cảnh B. Ví dụ C. Mục tiêu D. Ràng buộc.', 3]],
+          soSai: 'Làm giúp em bài thuyết trình về AI, đẹp đẹp chút.', thieu: [0, 2, 3, 4],
+          giai: 'Lời giao việc này chỉ có Mục tiêu (bài thuyết trình về AI), còn thiếu Bối cảnh, Ràng buộc, Ví dụ và Thế nào là xong. “Đẹp đẹp chút” không phải tiêu chí vì không đo được.',
+          gyHoi: 'AI đã làm xong bản slide đầu tiên nhưng chữ tiêu đề hơi nhỏ. Lời góp ý nào tốt nhất?',
+          gy: [['Làm cho tiêu đề đẹp hơn chút.', 'Chưa có con số, AI phải tự đoán “đẹp hơn” là thế nào.'],
+               ['Tiêu đề to hơn, đổi màu nền, thêm ảnh và bớt chữ ở mọi slide.', 'Bốn thay đổi trong một tin nhắn: khó biết thay đổi nào sửa được gì.'],
+               ['Tăng cỡ chữ tiêu đề ở mọi slide lên 20%.', 'Đúng: có con số và chỉ một thay đổi.'],
+               ['Làm lại toàn bộ cho hay hơn.', 'Bỏ hết bản cũ và không nói rõ “hay hơn” là gì.']], gyDung: 2 },
+        { tinh: 'Lớp 11 · Em phụ trách tiết sinh hoạt lớp về an toàn dữ liệu cá nhân (Bài 3: Quyền dữ liệu và phòng tránh rủi ro).',
+          cau: [['Tình huống mẫu: “Bạn chụp thẻ học sinh đăng lên mạng để khoe điểm” – Sai.', 3],
+                ['Xong khi có đủ 10 tình huống, mỗi tình huống có đáp án và một câu giải thích dưới 20 chữ.', 4],
+                ['Em là bí thư chi đoàn lớp 11, phụ trách tiết sinh hoạt lớp tuần tới về an toàn dữ liệu cá nhân.', 0],
+                ['Tình huống lấy từ mạng xã hội học sinh hay dùng; không nêu tên thật của bất kì ai.', 2],
+                ['Hãy soạn một trò chơi “Đúng hay Sai” khoảng 15 phút cho cả lớp.', 1]],
+          soSai: 'Em là lớp phó học tập lớp 11. Viết giúp em bài nói về bảo mật nha.', thieu: [2, 3, 4],
+          giai: 'Đã có Bối cảnh (lớp phó học tập lớp 11) và Mục tiêu (bài nói về bảo mật). Còn thiếu Ràng buộc, Ví dụ và Thế nào là xong: AI không biết bài nói dài bao lâu, nói cho ai nghe, cần mấy ý.',
+          gyHoi: 'Kịch bản trò chơi AI làm ra quá dài, đọc mất nhiều thời gian. Lời góp ý nào tốt nhất?',
+          gy: [['Ngắn lại chút đi.', 'Chưa có con số: “chút” là bao nhiêu?'],
+               ['Rút mỗi câu giải thích xuống còn tối đa 20 chữ.', 'Đúng: có con số và chỉ một thay đổi.'],
+               ['Ngắn lại, thêm hình minh họa, đổi tình huống 3 và 7, thêm phần thưởng.', 'Bốn thay đổi trong một tin nhắn: khó biết thay đổi nào sửa được gì.'],
+               ['Viết lại từ đầu cho gọn hơn.', 'Bỏ hết bản cũ và không nói rõ “gọn” là thế nào.']], gyDung: 1 },
+        { tinh: 'Lớp 12 · Em nhờ AI lập kế hoạch ôn thi tốt nghiệp môn Tin học trong 4 tuần cuối.',
+          cau: [['Lập kế hoạch ôn tập theo từng ngày cho 4 tuần còn lại.', 1],
+                ['Mỗi dòng theo mẫu: Ngày – Nội dung ôn – Thời lượng – Cách tự kiểm tra.', 3],
+                ['Em là học sinh lớp 12, chọn thi tốt nghiệp môn Tin học, còn 4 tuần nữa là thi.', 0],
+                ['Xong khi bảng đủ 24 buổi học, cuối mỗi tuần có một bài tự kiểm tra 30 phút.', 4],
+                ['Mỗi ngày học tối đa 90 phút, Chủ nhật nghỉ, ưu tiên phần em còn yếu là cơ sở dữ liệu.', 2]],
+          soSai: 'Lập kế hoạch ôn thi tốt nghiệp giúp em, mỗi ngày không quá 1 tiếng.', thieu: [0, 3, 4],
+          giai: 'Đã có Mục tiêu (kế hoạch ôn thi) và Ràng buộc (không quá 1 tiếng mỗi ngày). Còn thiếu Bối cảnh (thi môn gì, còn bao lâu), Ví dụ (mẫu một dòng kế hoạch) và Thế nào là xong.',
+          gyHoi: 'Bảng kế hoạch AI làm ra quá dày, khó theo dõi. Lời góp ý nào tốt nhất?',
+          gy: [['Bảng rối quá, sửa lại đi.', 'Chưa nói rõ “rối” ở đâu và muốn sửa thế nào.'],
+               ['Bớt nội dung, thêm màu, đổi thứ tự các phần, thêm lời động viên.', 'Bốn thay đổi trong một tin nhắn: khó biết thay đổi nào sửa được gì.'],
+               ['Làm cho dễ nhìn hơn.', 'Mơ hồ: “dễ nhìn” với mỗi người một khác.'],
+               ['Tách thành 4 bảng, mỗi tuần một bảng.', 'Đúng: có con số và chỉ một thay đổi.']], gyDung: 3 }
+      ];
+      var B2 = [
+        { ten: 'Lớp 10 · Liên hoan cuối học kì', mo: 'Lớp em có 40 bạn, muốn tổ chức liên hoan cuối học kì I ngay tại lớp, quỹ lớp còn 2 triệu đồng. Em nhờ AI lên thực đơn và bảng chia chi phí.',
+          goi: 'Gợi ý: nói rõ em là ai, lớp bao nhiêu bạn, có bao nhiêu tiền, điều gì không được có, bảng cần những cột nào.',
+          mau: ['Em là lớp trưởng lớp 10A3, lớp có 40 bạn, muốn tổ chức liên hoan cuối học kì I ngay tại lớp.', 'Lập danh sách món ăn, đồ uống và bảng chia chi phí.', 'Tổng chi không quá 2.000.000 đồng; không có đồ uống có cồn; ưu tiên món mua sẵn gần trường.', 'Mỗi dòng: Món – Số lượng – Đơn giá – Thành tiền.', 'Bảng có dòng tổng tiền ở cuối, tổng không quá 2.000.000 đồng, đủ cho 40 bạn.'],
+          gyPh: 'Ví dụ: Giảm tổng chi xuống còn 1.800.000 đồng.' },
+        { ten: 'Lớp 11 · Bảng tin “Bảo vệ dữ liệu cá nhân”', mo: 'Nhóm em phụ trách bảng tin lớp tháng này với chủ đề bảo vệ dữ liệu cá nhân. Em nhờ AI viết nội dung cho một tấm poster.',
+          goi: 'Gợi ý: nói rõ poster để ở đâu, ai đọc, khổ giấy bao nhiêu, cần mấy mẹo, mỗi mẹo dài bao nhiêu.',
+          mau: ['Em là học sinh lớp 11A2, nhóm em phụ trách bảng tin tháng 12 với chủ đề bảo vệ dữ liệu cá nhân.', 'Viết nội dung cho một poster khổ A3 gồm một tiêu đề và 5 mẹo.', 'Lời lẽ ngắn gọn, hợp với học sinh; không quảng cáo ứng dụng nào; không dùng từ tiếng Anh nếu đã có từ tiếng Việt.', 'Mẹo mẫu: “Không chụp ảnh thẻ học sinh đăng lên mạng.”', 'Tiêu đề dưới 10 chữ; đủ 5 mẹo, mỗi mẹo không quá 15 chữ.'],
+          gyPh: 'Ví dụ: Rút tiêu đề xuống còn tối đa 6 chữ.' },
+        { ten: 'Lớp 12 · Chia việc nhóm làm sản phẩm AI', mo: 'Nhóm em 5 bạn đang làm sản phẩm AI cho môn học (Bài 7: Vai trò và hợp tác), còn 3 tuần nữa nộp. Em nhờ AI lập bảng chia việc.',
+          goi: 'Gợi ý: nói rõ nhóm mấy bạn, sản phẩm là gì, còn bao nhiêu tuần, mỗi bạn mạnh việc gì, bảng cần những cột nào.',
+          mau: ['Nhóm em có 5 bạn lớp 12, đang làm sản phẩm AI phân loại rác cho trường, còn 3 tuần nữa nộp.', 'Lập bảng chia việc cho 5 bạn theo từng tuần.', 'Mỗi bạn một vai rõ ràng (thu dữ liệu, huấn luyện, kiểm thử, thiết kế, báo cáo); không giao một việc cho 2 bạn cùng lúc.', 'Mỗi dòng: Tuần – Việc – Người làm – Sản phẩm nộp.', 'Bảng có đủ 3 tuần, mỗi việc có 1 người phụ trách và 1 hạn chót.'],
+          gyPh: 'Ví dụ: Thêm cột Hạn chót, ghi theo ngày/tháng.' }
+      ];
+      var sec = $('thuc-hanh-giao-viec'), k = 0;
+
+      /* ---------- BÀI 1 ---------- */
+      function tien() {
+        var n = 0;
+        document.querySelectorAll('#th1a select').forEach(function (s) { if (s.value !== '') n++; });
+        if (document.querySelector('#th1b input:checked')) n++;
+        if (document.querySelector('#th1c input:checked')) n++;
+        $('th1Tien').style.width = (n / 7 * 100) + '%';
+        $('th1Dem').textContent = 'Đã làm ' + n + '/7 ý';
+      }
+      function dung1() {
+        var d = B1[k];
+        $('th1Tinh').textContent = d.tinh; $('th1SoSai').textContent = d.soSai; $('th1GyHoi').textContent = d.gyHoi;
+        var a = $('th1a'); a.innerHTML = '';
+        d.cau.forEach(function (c, i) {
+          var li = el('li'); li.appendChild(el('span', '', c[0]));
+          var s = el('select', 'th-o'); s.dataset.i = i;
+          s.appendChild(new Option('— chọn phần —', ''));
+          PHAN.forEach(function (p, j) { s.appendChild(new Option(p, j)); });
+          li.appendChild(s); a.appendChild(li);
+        });
+        var b = $('th1b'); b.innerHTML = '';
+        PHAN.forEach(function (p, j) { var l = el('label'); var x = el('input'); x.type = 'checkbox'; x.value = j; l.append(x, ' ' + p); b.appendChild(l); });
+        var c = $('th1c'); c.innerHTML = '';
+        d.gy.forEach(function (g, j) { var l = el('label'); var x = el('input'); x.type = 'radio'; x.name = 'th1gy'; x.value = j; l.append(x, ' ' + g[0]); c.appendChild(l); });
+        $('th1Kq').hidden = true; tien();
+      }
+      $('th1').addEventListener('change', tien);
+      $('th1Cham').addEventListener('click', function () {
+        var d = B1[k], diem = 0, ghi = [];
+        document.querySelectorAll('#th1a select').forEach(function (s) {
+          var li = s.parentNode; li.classList.remove('th-dung', 'th-sai');
+          if (s.value !== '' && +s.value === d.cau[s.dataset.i][1]) { diem++; li.classList.add('th-dung'); } else li.classList.add('th-sai');
+        });
+        ghi.push('Câu 1: đúng ' + diem + '/5 câu.' + (diem < 5 ? ' Mẹo: câu “Em là…” là Bối cảnh; câu có “mẫu” là Ví dụ; câu “Xong khi…” là Thế nào là xong.' : ''));
+        var chon = []; document.querySelectorAll('#th1b input:checked').forEach(function (x) { chon.push(+x.value); });
+        var d2 = d.thieu.length === chon.length && d.thieu.every(function (j) { return chon.indexOf(j) >= 0; });
+        ghi.push('Câu 2: ' + (d2 ? 'đúng. ' : 'chưa đúng. ') + d.giai);
+        var r = document.querySelector('#th1c input:checked'), d3 = !!r && +r.value === d.gyDung;
+        ghi.push('Câu 3: ' + (r ? (d3 ? '' : 'chưa đúng. ') + d.gy[+r.value][1] : 'chưa chọn.') + (d3 ? '' : ' Đáp án: “' + d.gy[d.gyDung][0] + '”'));
+        var tong = diem + (d2 ? 1 : 0) + (d3 ? 1 : 0);
+        var kq = $('th1Kq'); kq.innerHTML = ''; kq.hidden = false;
+        var dau = el('div', 'th-diem'); dau.append(el('b', '', tong + '/7'), el('span', '', tong === 7 ? 'Xuất sắc! Em đã nắm chắc năm phần.' : tong >= 5 ? 'Khá tốt. Xem giải thích các ý chưa đúng.' : 'Đọc lại phần “Năm phần của một lời giao việc” rồi làm lại nhé.'));
+        kq.appendChild(dau);
+        ghi.forEach(function (g) { kq.appendChild(el('p', '', g)); });
+      });
+      $('th1Lai').addEventListener('click', dung1);
+
+      /* ---------- BÀI 2 ---------- */
+      var o = document.querySelectorAll('#th2 .th-form textarea');
+      function dung2() {
+        var d = B2[k];
+        $('th2Ten').textContent = d.ten; $('th2Mo').textContent = d.mo; $('th2Goi').textContent = d.goi; $('th2Gy').placeholder = d.gyPh;
+        o.forEach(function (t) { t.value = ''; });
+        ['th2Kq', 'th2Ra', 'th2Vong2', 'th2GyKq'].forEach(function (id) { $(id).hidden = true; }); $('th2Gy').value = '';
+      }
+      $('th2Mau').addEventListener('click', function () { B2[k].mau.forEach(function (t, j) { o[j].value = t; }); $('th2Cham').click(); });
+      function dong(ul, ok, t) { ul.appendChild(el('li', ok ? 'th-dung' : 'th-sai', (ok ? '✓ ' : '✗ ') + t)); return ok; }
+      $('th2Cham').addEventListener('click', function () {
+        var v = [].map.call(o, function (t) { return t.value.trim(); });
+        var ul = $('th2Kq'); ul.innerHTML = ''; ul.hidden = false; var ok = 0;
+        ok += dong(ul, v[0].length >= 10, 'Bối cảnh: ' + (v[0].length >= 10 ? 'có nói em là ai, làm việc này để làm gì.' : 'còn trống hoặc quá ngắn. AI sẽ không biết em là ai.'));
+        ok += dong(ul, v[1].length >= 10, 'Mục tiêu: ' + (v[1].length >= 10 ? 'đã nói kết quả cần có.' : 'còn trống hoặc quá ngắn.'));
+        ok += dong(ul, v[2].length >= 8, 'Ràng buộc: ' + (v[2].length >= 8 ? 'đã có điều phải giữ.' : 'chưa có. Thử thêm “chỉ dùng…”, “không…”, “tối đa…”.'));
+        dong(ul, true, 'Ví dụ: ' + (v[3] ? 'có mẫu, AI dễ làm đúng ý hơn.' : 'bỏ trống cũng được, nhưng có một mẫu thì kết quả sát hơn.'));
+        var so = /\d/.test(v[4]);
+        ok += dong(ul, v[4].length >= 8 && so, 'Thế nào là xong: ' + (v[4].length < 8 ? 'còn trống. Đây là phần quan trọng nhất.' : so ? 'có con số, AI tự kiểm tra được.' : 'nên có một con số (bao nhiêu câu, bao nhiêu chữ, bao nhiêu mục…).'));
+        ul.appendChild(el('li', 'th-tong', 'Đạt ' + ok + '/4 tiêu chí bắt buộc.' + (ok === 4 ? ' Lời giao việc đã đủ, hãy chép và dùng thử.' : ' Sửa các dòng ✗ rồi bấm kiểm tra lại.')));
+        var ra = $('th2Ra'), txt = [];
+        v.forEach(function (t, j) { if (t) txt.push(PHAN[j] + ': ' + t); });
+        ra.querySelector('pre').textContent = txt.join('\n'); ra.hidden = ok < 4; $('th2Vong2').hidden = ok < 4;
+      });
+      $('th2Ra').querySelector('.gv-chep').addEventListener('click', function () {
+        var b = this, t = $('th2Ra').querySelector('pre').innerText;
+        var xong = function () { b.textContent = 'Đã chép'; setTimeout(function () { b.textContent = 'Chép'; }, 1500); };
+        var cu = function () { var a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); try { if (document.execCommand('copy')) xong(); } catch (e) {} a.remove(); };
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(xong, cu); else cu();
+      });
+      $('th2GyCham').addEventListener('click', function () {
+        var t = $('th2Gy').value.trim(), ul = $('th2GyKq'); ul.innerHTML = ''; ul.hidden = false;
+        if (!t) { dong(ul, false, 'Chưa viết lời góp ý.'); return; }
+        var so = /\d/.test(t);
+        dong(ul, so, so ? 'Có con số: AI biết chính xác cần sửa bao nhiêu.' : 'Chưa có con số. Ví dụ: “ngắn lại còn 100 chữ” thay vì “ngắn lại chút”.');
+        var nhieu = (t.match(/,|;| và | rồi | thêm nữa/g) || []).length;
+        dong(ul, nhieu <= 1, nhieu <= 1 ? 'Chỉ một thay đổi: dễ thấy góp ý này sửa được gì.' : 'Có vẻ gộp nhiều thay đổi. Tách mỗi thay đổi thành một tin nhắn riêng.');
+        dong(ul, !/hay hơn|đẹp hơn|tốt hơn|chút|xíu/i.test(t) || so, 'Tránh từ mơ hồ như “hay hơn”, “đẹp hơn chút” nếu không kèm con số.');
+      });
+
+      /* ---------- Chọn khối ---------- */
+      function chonKhoi(n) {
+        k = n; sec.dataset.k = n;
+        sec.querySelectorAll('.th-khoi button').forEach(function (b) { b.setAttribute('aria-selected', String(+b.dataset.k === n)); });
+        dung1(); dung2();
+      }
+      sec.querySelectorAll('.th-khoi button').forEach(function (b) { b.addEventListener('click', function () { chonKhoi(+b.dataset.k); }); });
+      chonKhoi(0);
     })();
     </script>
   </section>
