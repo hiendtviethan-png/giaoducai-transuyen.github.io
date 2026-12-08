@@ -4,7 +4,7 @@ var P = window.THUC_HANH = window.THUC_HANH || {};
 
 P["12-1"] = { ten: "Soi vòng đời AI và viết thư giải trình", thoiGian: "40 phút", hinhThuc: "Nhóm 4",
   mucTieu: "Tìm lỗ hổng trong 8 giai đoạn vòng đời AI và viết giải trình không đổ lỗi cho máy.",
-  chuanBi: ["Hồ sơ ca “Lộ Trình” và nhật kí hệ thống (giáo viên phát)", "Bảng 8 giai đoạn × 4 câu hỏi"],
+  chuanBi: ["Hồ sơ ca “Cổng Thông Minh” và nhật kí hệ thống (giáo viên phát)", "Bảng 8 giai đoạn × 4 câu hỏi"],
   nhiemVu: [
     ["Điền bảng", "Mỗi giai đoạn trả lời: ai dừng/sửa; ai chịu (chức danh); phản đối ở đâu; dừng thì làm gì."],
     ["Tìm lỗ hổng", "Tô đỏ ô bỏ trống hoặc ghi “hệ thống”. Chọn 2 lỗ hổng nghiêm trọng nhất."],
