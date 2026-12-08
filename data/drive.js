@@ -1,6 +1,13 @@
 /* Bảng tra mã Google Drive cho nút "Xem" (tự động tạo 06/12/2026). Thư mục kết thúc bằng "/". */
 window.DRIVE_ID = {
- "cong-cu/": "1bb2n6kGNTWvzt830mWXRxMhw695Iu9w8",
+  "tai-lieu/chung/": "1NeliOTsrFl_SEBceyQVrn5k-St6A6mNS",
+ "tai-lieu/chung/Chuyên đề 01 - 15 thành tựu nổi bật của AI.pptx": "1b2RBqnQyuTnY-jkP9LwyaUBkKjN7Hef7",
+ "tai-lieu/chung/Chuyên đề 02 - Hệ thống ứng dụng AI trong học tập các môn.pptx": "1HiTnfC6mnG-nIZ-QtGTM-wMD0f4PHL3v",
+ "tai-lieu/chung/Chuyên đề 03 - Học sinh THPT trong kỷ nguyên AI.pptx": "1KUhKLKTC5kgXU1eibhuDgmSTCa-POHaO",
+ "tai-lieu/lop-12/bai-01/KHBD - Lớp 12 Bài 01 (tình huống camera điểm danh).docx": "1bCra1C4_ikhbOJDZt9Rlj8GftNM7C3p8",
+ "tai-lieu/lop-12/bai-01/Phụ lục - Lớp 12 Bài 01 (tình huống camera điểm danh).docx": "1-9i5140EQKtoJkOyqfsQy4EK0mx-NOYT",
+ "tai-lieu/lop-12/bai-01/Slide - Lớp 12 Bài 01 - Ai giữ quyền kiểm soátv1.pptx": "101ngdQvSI1DqupFI6vrlZJyq9tJfBmF7",
+"cong-cu/": "1bb2n6kGNTWvzt830mWXRxMhw695Iu9w8",
  "cong-cu/huong-dan/": "1TzhNk5me1mGTXjJQ_0lnNyiVhlLGwvoo",
  "cong-cu/huong-dan/Giai-phap-va-Huong-dan-Chia-se-nop-bai-LAN.docx": "1MEl21pXxMgHC82saK1sybcvZgWylAp0u",
  "cong-cu/huong-dan/Huong-dan-Bo-cong-cu-PDF.docx": "12ggDwpZ3dz6zhzhE4K6dxQK3SKq0-sTK",
