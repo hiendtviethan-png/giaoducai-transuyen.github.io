@@ -4,8 +4,8 @@ var T = window.BAI_TAP_TH = window.BAI_TAP_TH || {};
 
 /* ---------------- Đợt 1: Bài 1–3 ---------------- */
 T["12-T1"] = { lop: 12, dot: 1, pham: "Bài 1–3", ten: "Tổng hợp đợt 1: Trách nhiệm, đạo đức và rủi ro", tn: [
-["Vụ Robodebt ở Úc và vụ trợ cấp ở Hà Lan có điểm chung nào?",
- "Kết quả có hiệu lực ngay, không ai xem lại, dân khó khiếu nại",
+["Phạt nguội gửi nhầm vì đọc sai biển số và video CLB bị mạng xã hội tự gỡ có điểm chung nào?",
+ "Kết quả của máy cần người xem lại và kênh khiếu nại rõ ràng",
  "Cả hai hệ thống đều chạy đúng nhưng người dân hiểu nhầm",
  "Cả hai chỉ ảnh hưởng tới vài người nên ít ai quan tâm",
  "Cả hai đều do học sinh lập trình trong giờ Tin học",
@@ -70,11 +70,11 @@ T["12-T1"] = { lop: 12, dot: 1, pham: "Bài 1–3", ten: "Tổng hợp đợt 1:
  "Trung bình, cần xin phép trước",
  "Không xếp được vì chưa có ai khiếu nại",
  "Hành vi pháp luật cấm thì xếp cao, dừng ngay (Bài 3)."],
-["Năm 2024, toà ở Canada buộc hãng hàng không bồi thường vì chatbot trả lời sai chính sách vé. Bài học là gì?",
+["Chatbot của một cửa hàng báo khách được giảm giá, rồi cửa hàng từ chối vì “do chatbot tự nói”. Bài học là gì?",
  "Bên triển khai chịu trách nhiệm về điều AI nói",
  "Khách hàng phải tự chịu vì đã tin chatbot",
  "Chatbot tự chịu trách nhiệm về câu trả lời",
- "Chỉ công ty làm chatbot phải bồi thường",
+ "Chỉ công ty làm chatbot phải chịu trách nhiệm",
  "Không thể nói “chatbot tự nói” (Bài 3; vai bên triển khai Bài 1)."],
 ["Trợ lí tuyển sinh trả lời sai hạn nộp hồ sơ. Nhà trường (bên triển khai) nên làm gì trước tiên để giảm rủi ro?",
  "Tắt trả lời tự động về hạn, dẫn link thông báo chính thức",
@@ -144,7 +144,7 @@ T["12-T1"] = { lop: 12, dot: 1, pham: "Bài 1–3", ten: "Tổng hợp đợt 1:
 
 /* ---------------- Đợt 2: Tổng hợp Bài 1–7 ---------------- */
 T["12-T2"] = { lop: 12, dot: 2, pham: "Bài 1–7", ten: "Tổng hợp cuối chuyên đề lớp 12", tn: [
-["Nghiên cứu cho thấy hơn 80% dự án AI thất bại, nguyên nhân hàng đầu là gì?",
+["Một nhóm làm chatbot giải Toán rồi mới biết lớp cần nhất là nhắc lịch kiểm tra. Nguyên nhân thất bại là gì?",
  "Hiểu sai bài toán ngay từ đầu",
  "Máy tính không đủ mạnh để chạy",
  "Thiếu người biết viết mã JavaScript",
